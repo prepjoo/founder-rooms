@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>삼지작법, 말잘러 삼장법사의 생존논리 · 창업자의 방</title>
+<title>창업자의 방 · BALANCE 5</title>
+<link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -19,7 +20,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR'
 button,input,textarea,select{font:inherit;color:inherit}
 .wrap{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 64px}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.brand{font-weight:900;font-size:15px;color:var(--green)}
+.brand{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:17px;letter-spacing:1.5px;color:var(--ink);text-decoration:none;line-height:1.2}
+.brand img{display:block}
+.tagline{margin:-2px 0 0 33px;line-height:1.15;font-size:13.5px;font-weight:700;color:light-dark(#8E1B1B,#f08a80);white-space:nowrap;letter-spacing:-.2px}
+@media(max-width:380px){.tagline{font-size:12px;margin-left:0}}
 .nav{display:flex;gap:6px;flex-wrap:wrap}
 .nav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .nav a{font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:40px;display:inline-flex;align-items:center}
@@ -136,7 +140,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 </head>
 <body>
 <div class="wrap">
-<header><span class="brand">인공지능 시대의 표현력 ① · 앱 시범판</span><nav class="nav" aria-label="메뉴"><a href="#home" id="nav-home">홈</a><a href="#room" id="nav-room">허사비스의 방</a><a href="#stamps" id="navst">내 도장</a><a href="#guide" id="nav-guide">길잡이</a></nav></header>
+<header><div><a href="#home" class="brand" aria-label="BALANCE 5 홈"><img src="logo.png" alt="" width="26" height="26">BALANCE&nbsp;5</a><p class="tagline">삼지작법, 말잘러 삼장법사의 생존논리</p></div><nav class="nav" aria-label="메뉴"><a href="#home" id="nav-home">홈</a><a href="#room" id="nav-room">허사비스의 방</a><a href="#stamps" id="navst">내 도장</a><a href="#guide" id="nav-guide">길잡이</a></nav></header>
 <main id="view" aria-live="polite"></main>
 <p class="small" style="margin-top:28px">시범판이에요. 기록은 이 기기의 브라우저에만 남고, 녹음은 화면을 닫으면 사라져요. 방은 1부 첫 창업자 한 곳만 열려 있어요.</p>
 </div>
@@ -171,8 +175,8 @@ const R = {};
 R.home = () => {
   const by = p => ROSTER.founders.filter(f => f.part === p.name);
   const done = Object.keys(S.done).length;
-  return `<p class="small" style="margin:0">인공지능 시대의 표현력 ① 내 아이디어 말하기 · 창업자의 방</p>
-  <h1>삼지작법, 말잘러 삼장법사의 생존논리</h1>
+  return `<p class="small" style="margin:0">인공지능 시대의 표현력 ① 내 아이디어 말하기</p>
+  <h1>창업자의 방</h1>
   <p class="lead">책에 나오는 창업자마다 방이 하나씩 있어요. 책의 QR을 찍으면 그 창업자의 방으로 바로 들어가고, 언제든 ‘홈’을 누르면 이 지도로 돌아와요.</p>
   <div class="mode" role="group" aria-label="단계"><button data-mode="elem" class="${S.mode==='elem'?'on':''}">초급</button><button data-mode="ms" class="${S.mode==='ms'?'on':''}">중급</button></div>
   ${S.mode==='ms' ? '<p class="small">중급 명단은 아직 정하는 중이에요. 지금은 초급과 같은 첫 방을 중급 문제로 열어 두었어요.</p>' : ''}

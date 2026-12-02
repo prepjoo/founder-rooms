@@ -62,7 +62,7 @@ h2{font-size:22px;margin:0 0 6px;font-weight:900}
 .beam{position:relative;height:120px;margin:6px auto 0;max-width:520px}
 .beam svg{width:100%;height:100%;overflow:visible}
 .pans{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:0 auto 12px}
-.pan{border:2px solid var(--gold);border-top:none;border-radius:0 0 26px 26px;min-height:110px;padding:8px 12px 12px;background:var(--card)}
+.balance{border:1px solid var(--line);border-radius:12px;padding:8px 12px 12px;margin:0}.balance legend{padding:0 6px;font-weight:700}label.pan{display:block;min-height:0;font-weight:700}@media (max-width:560px){.balance .pans{grid-template-columns:1fr}}.balance .pan{min-height:0}.pan{border:2px solid var(--gold);border-top:none;border-radius:0 0 26px 26px;min-height:110px;padding:8px 12px 12px;background:var(--card)}
 .pan h3{margin:0 0 4px;font-size:15px;color:var(--gold)}
 .pan .chip{display:block;font-size:14px;padding:4px 8px;margin:4px 0;border-radius:8px;background:light-dark(#f6edd9,#2b2516)}
 .sents{display:grid;gap:8px}
@@ -178,9 +178,10 @@ R.home = () => {
   return `<p class="small" style="margin:0">인공지능 시대의 표현력 ① 내 아이디어 말하기</p>
   <h1>창업자의 방</h1>
   <p class="lead">책에 나오는 창업자마다 방이 하나씩 있어요. 책의 QR을 찍으면 그 창업자의 방으로 바로 들어가고, 언제든 ‘홈’을 누르면 이 지도로 돌아와요.</p>
+  <p class="small">방마다 저울은 셋이에요. 그 부의 형식 저울 하나와, 모든 방에 함께 쓰는 마무리 저울 둘(고른 것과 버린 것 · 비포와 애프터)이에요. 저울은 점수를 매기지 않고, 두 접시를 다 채웠는지만 봐요.</p>
   <div class="mode" role="group" aria-label="단계"><button data-mode="elem" class="${S.mode==='elem'?'on':''}">초급</button><button data-mode="ms" class="${S.mode==='ms'?'on':''}">중급</button></div>
   ${S.mode==='ms' ? '<p class="small">중급 명단은 아직 정하는 중이에요. 지금은 초급과 같은 첫 방을 중급 문제로 열어 두었어요.</p>' : ''}
-  ${ROSTER.parts.map(p => `<section class="part"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.form)} · ${esc(p.use)} · 저울: ${esc(p.scales)}</p>
+  ${ROSTER.parts.map(p => `<section class="part"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.form)} · ${esc(p.use)} · 형식 저울: ${esc(p.scales)} · 마무리 저울: ${esc(ROSTER.closing)}</p>
     <div class="rooms">${by(p).map(f => f.id ? `<a class="roomtile open" href="#room"><b>${esc(f.name)}</b><span>${esc(f.co)} · ${done ? '진행 중 ' + done + '/4' : '열림'}</span></a>` : `<div class="roomtile soon" aria-disabled="true"><b>${esc(f.name)}</b><span>${esc(f.co)} · 준비 중</span></div>`).join('')}</div></section>`).join('')}`;
 };
 R.room = () => `
@@ -233,15 +234,16 @@ R.scale = () => {
   const ch = C.choose[S.mode];
   return `${steps('scale')}
   <h2>저울에 달아 봐요</h2>
-  ${monk(T('말을 들으면 나는 저울에 달아 본다네. 한쪽 접시만 채우면 저울이 기울지. 네 문장을 사실과 생각으로 나눠 보시게.','사실 접시를 비우고 생각 접시만 채운 말은 남을 설득하지 못하네. 네 문장을 나누어 보시게.'))}
-  <h3 class="sub"><span class="scale">가려내라</span>${T('정말 확인했어?','정말 확인했나?')}</h3>
+  ${monk(T('말을 들으면 나는 저울에 달아 본다네. 한쪽 접시만 채우면 저울이 기울지. 먼저 사실과 생각 저울일세. 네 문장을 나눠 보시게.','먼저 사실과 생각 저울일세. 사실 접시를 비우고 생각 접시만 채운 말은 남을 설득하지 못하네. 네 문장을 나누어 보시게.'))}
+  <h3 class="sub"><span class="scale">사실과 생각 저울</span>${T('정말 확인했어?','정말 확인했나?')}</h3>
   ${beam(fact, op)}
   <div class="pans"><div class="pan"><h3>사실</h3>${it.map((x,i) => sift.pick[i]===true ? `<span class="chip">${esc(x.text)}</span>` : '').join('')}</div><div class="pan"><h3>생각</h3>${it.map((x,i) => sift.pick[i]===false ? `<span class="chip">${esc(x.text)}</span>` : '').join('')}</div></div>
   <div class="sents">${it.map((x,i) => `<div class="sent"><span>${esc(x.text)}${sift.checked ? (sift.pick[i]===x.fact ? ' <span class="tag ok">OK</span>' : ' <span class="tag bug">다시</span>') : ''}</span><div class="row"><button data-sift="${i}:1" class="${sift.pick[i]===true?'on':''}" aria-pressed="${sift.pick[i]===true}">사실</button><button data-sift="${i}:0" class="${sift.pick[i]===false?'on':''}" aria-pressed="${sift.pick[i]===false}">생각</button></div></div>`).join('')}</div>
   <div class="row" style="margin-top:12px"><button class="btn gold" id="siftcheck" ${sift.pick.includes(null)?'disabled':''}>확인</button></div>
   ${sift.checked && !right ? `<div class="note"><div class="row"><img class="mascot" src="char/think.webp" alt="생각하는 저울 캐릭터"><span>${T('누가 확인해도 같은 것이 사실이에요. 숫자로 확인할 수 있나 살펴봐요.','누가 확인해도 같은 것만 사실이다. 숫자나 기록으로 확인되는지 보자.')}</span></div></div>` : ''}
   ${right ? `<div class="note" style="border-color:var(--ok)"><b>두 접시가 다 찼어요.</b> ${T('그런데 마지막 결론 “과학 문제에 써야 해요”는 사실일까요, 생각일까요? 증명은 게임에서의 사실뿐이에요.','그런데 “과학 문제에 써야 한다”는 결론은 어느 접시인가? 증명은 게임에서의 사실뿐이다.')}</div>
-  <h3 class="sub"><span class="scale">고르라</span>${esc(ch.q)}</h3>
+  <h3 class="sub"><span class="scale">고른 것과 버린 것 저울</span>${esc(ch.q)}</h3>
+  <div class="pans"><div class="pan"><h3>고른 것</h3><span class="chip">${esc(L().choose.chosen)}</span></div><div class="pan"><h3>버린 것</h3>${chose===ch.answer ? `<span class="chip">${esc(ch.options[ch.answer])}</span>` : '<span class="small">?</span>'}</div></div>
   <div class="opts" style="margin-top:8px">${ch.options.map((o,i) => `<button data-choose="${i}" class="${chose===null?'':(i===ch.answer?'right':(i===chose?'wrong':''))}">${esc(o)}</button>`).join('')}</div>
   ${chose !== null ? `<p class="small">${chose===ch.answer ? '' : '<span class="warn">다시 생각해 봐요.</span> '}${esc(ch.why)}</p>` : ''}
   ${chose === ch.answer ? `<h2 style="margin-top:22px">허사비스처럼 말해보기</h2><p class="lead">삼장법사의 첨삭 버전이에요. 앞에서 조립한 말과 견주어 보세요.</p>
@@ -255,7 +257,7 @@ R.speak = () => {
   const n = takes.length, timed = n >= 1;
   return `${steps('speak')}
   <h2>30초로 말해요</h2>
-  ${monk(T('허사비스의 말을 조립하고 저울에도 달아 보았지. 이번에는 자네 아이디어를 말해 볼 차례일세. 책 4쪽 ‘첫째’에 쓴 네 칸을 아래에 옮겨 적거나, 아직 안 썼다면 낱말만 적어 두시게. 처음에는 시간을 재지 않고, 두 번째부터 30초 안에 말해 보세.','허사비스의 주장을 조립하고 저울로 검증해 보았지. 이번에는 자네 아이디어를 주장할 차례일세. 책 4쪽에 쓴 네 칸을 아래에 옮기거나 낱말만 적어 두시게. 면접관이 “그렇게 생각하는 근거는?” 하고 물었다고 여기고, 처음에는 시간 없이, 두 번째부터 30초 안에 말해 보세.'))}
+  ${monk(T('허사비스의 말을 조립하고 저울에도 달아 보았지. 이번에는 자네 아이디어를 말해 볼 차례일세. 책 4쪽 ‘둘째’에 쓴 네 칸을 아래에 옮겨 적거나, 아직 안 썼다면 낱말만 적어 두시게. 처음에는 시간을 재지 않고, 두 번째부터 30초 안에 말해 보세.','허사비스의 주장을 조립하고 저울로 검증해 보았지. 이번에는 자네 아이디어를 주장할 차례일세. 책 4쪽에 쓴 네 칸을 아래에 옮기거나 낱말만 적어 두시게. 면접관이 “그렇게 생각하는 근거는?” 하고 물었다고 여기고, 처음에는 시간 없이, 두 번째부터 30초 안에 말해 보세.'))}
   <ol class="small" style="margin:0 0 12px;padding-left:20px"><li>네 칸에 낱말을 적는다</li><li>말하기를 누르고 네 칸을 차례로 말한다</li><li>녹음을 듣고, 한 번 더 말한다</li></ol>
   <div class="prompts">${CELLS.map((c,i) => `<label><b>${c}</b><input type="text" data-p="${i}" placeholder="${CUE[i]}" value="${esc((S.prompts||[])[i]||'')}"></label>`).join('')}</div>
   <p class="small">말할 때 이 낱말을 보면서 해요.</p>
@@ -271,6 +273,9 @@ R.speak = () => {
 function checkCard(f) {
   const out = [];
   if (/때문|왜냐하면/.test(f.claim)) out.push(T('내 아이디어 칸에 ‘때문’이 있어요. 까닭은 까닭 칸에 옮겨 봐요.','아이디어 칸에 까닭이 섞였다. 까닭 칸으로 옮기자.'));
+  if ((f.chosen && !f.dropped) || (!f.chosen && f.dropped)) out.push(T('고른 것과 버린 것 저울의 한쪽 접시가 비었어요. 버린 것과 그 까닭도 적어 봐요.','고른 것과 버린 것 저울의 한쪽 접시가 비었다. 버린 것과 까닭을 적자.'));
+  if (f.chosen && f.dropped && !/때문|서|까닭|니까|므로/.test(f.dropped)) out.push(T('버린 까닭이 보이지 않아요. 왜 버렸나요?','버린 까닭이 없다. 왜 버렸나?'));
+  if ((f.before && !f.after) || (!f.before && f.after)) out.push(T('비포와 애프터 저울의 한쪽 접시가 비었어요. 둘 다 채워야 저울이 기울지 않아요.','비포와 애프터 저울의 한쪽 접시가 비었다. 둘 다 채우자.'));
   if (f.fact && !/\d/.test(f.fact) && !/[“‘"]/.test(f.fact)) out.push(T('찾은 사실에 숫자가 없어요. 세어 본 수를 적어 볼까요?','찾은 사실에 숫자나 기록이 없다. 확인할 수 있는가?'));
   return out;
 }
@@ -278,18 +283,23 @@ R.card = () => `${steps('card')}
   <h2>경험카드</h2>
   ${monk(T('책 4쪽에 쓴 것을 여기 옮겨 두시게. 사실을 찾고 나서 아이디어가 바뀌어도 괜찮다네.','책에 쓴 것을 옮겨 두시게. 사실을 찾은 뒤 주장이 바뀌어도 된다네.'))}
   <form class="form card" id="cardf">
+    <fieldset class="balance"><legend><span class="tag" style="background:var(--gold);color:#fff">고른 것과 버린 것 저울</span> ${T('인공지능에게 받은 아이디어 세 가지 (어른과 함께)','인공지능에게 받은 제안 세 가지')}</legend>
+    <div class="pans"><label class="pan">고른 것<input type="text" name="chosen"></label><label class="pan">버린 것과 그 까닭<textarea name="dropped" rows="2"></textarea></label></div></fieldset>
     <label>내 아이디어<span>나는 ~라고 생각해요</span><input type="text" name="claim" required value="${esc((S.prompts||[])[0]||'')}"></label>
     <label>까닭<span>왜냐하면 ~</span><input type="text" name="why" value="${esc((S.prompts||[])[1]||'')}"></label>
     <label>찾은 사실<span>세어 보거나, 물어보거나, 찾아본 것</span><input type="text" name="fact" value="${esc((S.prompts||[])[2]||'')}"></label>
-    <label>해 본 일<span>일주일 동안 작게 해 본 것</span><textarea name="did"></textarea></label>
+    <fieldset class="balance"><legend><span class="tag" style="background:#2E6B3A;color:#fff">비포와 애프터 저울</span> ${T('일주일 동안 해 보고 견주어요','일주일 동안 실행하고 견준다')}</legend>
+    <label>해 본 일<span>${T('일주일 동안 작게 해 본 것','일주일 동안 실행한 것')}</span><input type="text" name="did"></label>
+    <div class="pans"><label class="pan">비포<span>${T('해 보기 전','실행 전')}</span><input type="text" name="before"></label><label class="pan">애프터<span>${T('해 본 뒤','실행 뒤')}</span><input type="text" name="after"></label></div>
+    <p class="small">${T('비포와 애프터는 같은 방법으로 세어요.','비포와 애프터는 같은 기준으로 잰다.')}</p></fieldset>
     <label>다음에 고칠 점<textarea name="next"></textarea></label>
     <div id="cardmsg"></div>
     <div class="row"><button class="btn" type="submit">${T('카드 저장하고 도장 받기','카드 저장')}</button></div>
   </form>
-  ${S.cards.length ? '<h2 style="margin-top:20px">저장한 경험카드</h2>' + S.cards.slice().reverse().map(c => `<dl class="saved"><dt>${esc(c.date)}</dt><dd><b>${esc(c.claim)}</b></dd>${c.why?`<dt>까닭</dt><dd>${esc(c.why)}</dd>`:''}${c.fact?`<dt>찾은 사실</dt><dd>${esc(c.fact)}</dd>`:''}${c.did?`<dt>해 본 일</dt><dd>${esc(c.did)}</dd>`:''}${c.next?`<dt>다음에 고칠 점</dt><dd>${esc(c.next)}</dd>`:''}</dl>`).join('') : ''}`;
+  ${S.cards.length ? '<h2 style="margin-top:20px">저장한 경험카드</h2>' + S.cards.slice().reverse().map(c => `<dl class="saved"><dt>${esc(c.date)}</dt><dd><b>${esc(c.claim)}</b></dd>${c.why?`<dt>까닭</dt><dd>${esc(c.why)}</dd>`:''}${c.fact?`<dt>찾은 사실</dt><dd>${esc(c.fact)}</dd>`:''}${c.chosen||c.dropped?`<dt>고른 것과 버린 것</dt><dd>${esc(c.chosen||'')} / ${esc(c.dropped||'')}</dd>`:''}${c.did?`<dt>해 본 일</dt><dd>${esc(c.did)}</dd>`:''}${c.before||c.after?`<dt>비포와 애프터</dt><dd>${esc(c.before||'')} → ${esc(c.after||'')}</dd>`:''}${c.next?`<dt>다음에 고칠 점</dt><dd>${esc(c.next)}</dd>`:''}</dl>`).join('') : ''}`;
 
-const PART1 = ['데미스 허사비스','래리 페이지·세르게이 브린','제임스 다이슨','살 칸','미첼 레스닉','올레 키르크 크리스티안센','빌 게이츠·폴 앨런','타지리 사토시','젠슨 황'];
-R.stamps = () => `<h2>${T('내 도장','내 기록')}</h2><p class="lead">1부 프렙 · 창업자 9명</p>
+const PART1 = ROSTER.founders.filter(f => f.part === '1부 프렙').map(f => f.name);
+R.stamps = () => `<h2>${T('내 도장','내 기록')}</h2><p class="lead">1부 프렙 · 창업자 ${PART1.length}명</p>
   <div class="stamps">${PART1.map((n,i) => `<div class="stamp ${i===0&&S.stamps.hassabis?'got':''}">${i===0&&S.stamps.hassabis ? T('프렙<br>허사비스<br>','허사비스<br>완료<br>')+esc(S.stamps.hassabis) : esc(n) + (i?'<br>(준비 중)':'')}</div>`).join('')}</div>
   <p class="small">시범판에는 첫 창업자만 열려 있어요.</p>`;
 
@@ -304,11 +314,12 @@ R.guide = () => {
   <div class="card"><b>${T('아이의 진행','학생의 진행')}</b><p style="margin:4px 0">${['build','scale','speak','card'].map((k,i) => `${i+1} ${['조립','저울','말하기','경험카드'][i]} ${S.done[k]?'✓':'·'}`).join(' &nbsp; ')}</p>
   <p class="small" style="margin:0">이번에 녹음한 것: ${takes.length}개${takes.length ? '' : ' (화면을 닫으면 녹음은 사라져요)'}</p>
   <div class="takes">${takes.map((k,i) => k.url ? `<div class="take"><b>${i+1}번째</b><audio controls src="${k.url}"></audio></div>` : '').join('')}</div></div>
+  <div class="card" style="margin-top:12px"><b>이 방의 저울 셋</b><p class="small" style="margin:4px 0">형식 저울: 사실과 생각 저울 · 마무리 저울: 고른 것과 버린 것 저울, 비포와 애프터 저울. 점수를 매기지 않고 두 접시를 다 채웠는지만 봐 주세요.</p></div>
   <div class="card" style="margin-top:12px"><b>물어볼 질문</b>
   <p class="small" style="margin:8px 0 2px">초급 · 3~4학년 권장</p><ol>${q.elem34.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
   <p class="small" style="margin:8px 0 2px">초급 · 5~6학년 권장</p><ol>${q.elem56.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
   <p class="small" style="margin:8px 0 2px">중급</p><ol>${q.ms.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
-  <div class="card" style="margin-top:12px"><b>${T('아이의 경험카드','학생의 경험카드')}</b>${S.cards.length ? S.cards.map(c => `<p style="margin:6px 0">${esc(c.date)} · ${esc(c.claim)}</p>`).join('') : '<p class="small">아직 없어요.</p>'}</div>
+  <div class="card" style="margin-top:12px"><b>${T('아이의 경험카드','학생의 경험카드')}</b>${S.cards.length ? S.cards.map(c => `<p style="margin:6px 0">${esc(c.date)} · ${esc(c.claim)}${c.chosen?` · 고른 것: ${esc(c.chosen)} / 버린 것: ${esc(c.dropped||'?')}`:''}${c.before||c.after?` · 비포 ${esc(c.before||'?')} → 애프터 ${esc(c.after||'?')}`:''}</p>`).join('') : '<p class="small">아직 없어요.</p>'}</div>
   <div class="card" style="margin-top:12px"><b>이 책의 약속</b><ul><li>밑줄은 삼장법사가 교육용으로 고친 곳이며, 창업자의 말이 아니에요.</li><li>이 책은 인물을 평가하지 않아요. 창업 당시의 아이디어와 그것을 말로 옮긴 한 장면만 다뤄요.</li><li>목소리는 서버에 보내지 않아요.</li></ul>
   <p class="small">출처: ${C.sources.map(u => `<a href="${esc(u)}">${esc(u.replace(/^https:\/\/(www\.)?/,'').split('/')[0])}</a>`).join(' · ')}</p></div>
   <div class="row" style="margin-top:12px"><button class="btn sub" id="wipe">이 기기의 기록 지우기</button><span class="small" id="wipemsg"></span></div>`;

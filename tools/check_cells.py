@@ -26,6 +26,24 @@ PROPOSE = re.compile(r'자[.]?$|해야|하겠|합시다|만들자|열자')
 REQUEST = re.compile(r'주세요|줄래|부탁|하자|해 주|달라')
 LOSS = re.compile(r'잃|놓치|못 |못하|어렵|줄어|늦|빼앗')
 NUM = re.compile(r'\d[\d,.]*')
+# 2026-12-03 저울 개정: 저울은 양쪽 접시 이름으로만 부른다. 예전 동사형 이름이 남으면 오류다.
+OLD_SCALES = ['고르라', '가려내라', '대비하라', '맞춰라', '움직여라']
+NEW_SCALES = ['사실과 생각', '이해와 행동', '손실과 이익', '고른 것과 버린 것', '비포와 애프터']
+FORM_SCALE = {'PREP': '사실과 생각', 'AHWA': '이해와 행동', 'CRIB': '손실과 이익'}
+
+
+def old_names(text, name=''):
+    """예전 저울 이름을 찾는다. 대응표처럼 일부러 적은 줄은 같은 줄에 '예전'이라고 표시하면 건너뛴다."""
+    out = []
+    for ln, line in enumerate(text.splitlines(), 1):
+        if '예전' in line:
+            continue
+        for n in OLD_SCALES:
+            k = line.find(n)
+            while k >= 0:
+                out.append(f'{name}:{ln} 예전 저울 이름 "{n}"이 남아 있다: …{line[max(0, k - 15):k + 15]}…')
+                k = line.find(n, k + 1)
+    return out
 
 
 def plain(t):
@@ -60,7 +78,7 @@ def check(form, cells, story_text='', added=(), name=''):
                 if REASON.search(p): E(i, '까닭(때문·왜냐하면)이 들어 있다. 근거 칸으로 옮긴다.')
                 if HEDGE.search(p): E(i, '평가·단서(다만·아직·가설)가 들어 있다. 주장의 범위를 좁히려면 주장 문장 자체를 고친다.')
                 if ACTION.search(p): E(i, '할 일(확인하자·물어보자)이 들어 있다. 프렙의 결론은 주장이지 행동 계획이 아니다.')
-                if CONTRAST.search(p): E(i, '고른 것과 버린 것을 견준다. 이것은 "왜 이걸 골랐지?"(고르라 저울)에 대한 답이므로 근거 칸에 까닭으로 쓴다.')
+                if CONTRAST.search(p): E(i, '고른 것과 버린 것을 견준다. 이것은 "왜 이걸 골랐지?"(고른 것과 버린 것 저울)에 대한 답이므로 근거 칸에 까닭으로 쓴다.')
                 if NUM.search(p): W(i, '숫자가 있다. 주장 내용의 숫자(“10분 늘리자”)는 괜찮지만, 주장을 받치는 사실로 쓰였다면 증명 칸으로 옮긴다.')
                 if len(ss) > 1: W(i, f'문장이 {len(ss)}개다. 결론은 한 문장이 원칙이다.')
             if i == 1:
@@ -87,8 +105,21 @@ def check(form, cells, story_text='', added=(), name=''):
 
 
 def check_file(fn):
-    d = json.load(open(fn, encoding='utf-8'))
-    allE, allW = [], []
+    raw = open(fn, encoding='utf-8').read()
+    d = json.loads(raw)
+    allE, allW = old_names(raw, d.get('id', fn)), []
+    sc = d.get('scales')
+    if isinstance(sc, dict):
+        if sc.get('form') != FORM_SCALE.get(d['form']):
+            allE.append(f"{d['id']} 형식 저울이 {sc.get('form')}이다. {d['form']}의 형식 저울은 {FORM_SCALE.get(d['form'])}이다.")
+        if sc.get('closing') != ['고른 것과 버린 것', '비포와 애프터']:
+            allE.append(f"{d['id']} 마무리 저울은 고른 것과 버린 것, 비포와 애프터 둘이어야 한다.")
+    else:
+        allE.append(f"{d['id']} scales 항목이 없다(형식 저울 하나 + 마무리 저울 둘).")
+    for lv in ('elem', 'ms'):
+        for a in d.get(lv, {}).get('added', []):
+            if a.get('scale') not in NEW_SCALES:
+                allE.append(f"{d['id']}/{lv} 밑줄 \"{a['text']}\"의 저울 이름 \"{a.get('scale')}\"은 새 다섯 저울이 아니다.")
     for lv in ('elem', 'ms'):
         if lv not in d: continue
         b = d[lv]
@@ -113,8 +144,18 @@ REGRESS = [  # 지난 실수. 검사기가 이것을 다시 잡지 못하면 실
 ]
 
 if __name__ == '__main__':
+    if '--names' in sys.argv:  # 아무 파일(HTML·MD·JSON)에서나 예전 저울 이름을 찾는다
+        hits = []
+        for fn in sys.argv[sys.argv.index('--names') + 1:]:
+            hits += old_names(open(fn, encoding='utf-8', errors='ignore').read(), fn)
+        for h in hits: print('오류', h)
+        print(f'예전 저울 이름 {len(hits)}곳')
+        sys.exit(1 if hits else 0)
     if '--test' in sys.argv:
         ok = True
+        n = old_names('“정말 확인했어?”(가려내라) 저울에 달아 보자', '회귀')
+        print(('통과' if n else '실패'), '예전 저울 이름 "가려내라"를 잡는다')
+        ok &= bool(n)
         for form, cells, must in REGRESS:
             e, _ = check(form, cells, name='회귀')
             hit = {CELLS[form].index(re.search(r'\[(.*?)\]', x).group(1)) for x in e}

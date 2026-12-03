@@ -28,7 +28,9 @@ LOSS = re.compile(r'잃|놓치|못 |못하|어렵|줄어|늦|빼앗|값을 내|�
 NUM = re.compile(r'\d[\d,.]*')
 # 2026-12-03 저울 개정: 저울은 양쪽 접시 이름으로만 부른다. 예전 동사형 이름이 남으면 오류다.
 OLD_SCALES = ['고르라', '가려내라', '대비하라', '맞춰라', '움직여라']
-NEW_SCALES = ['사실과 생각', '이해와 행동', '손실과 이익', '고른 것과 버린 것', '비포와 애프터']
+# 2026-12-04 세 저울 개정: 저울은 형식마다 하나씩 셋뿐이다. '고른 것과 버린 것'은 저울이 아니라 활동이고, 비포와 애프터는 없앴다.
+NEW_SCALES = ['사실과 생각', '이해와 행동', '손실과 이익']
+OLD_PHRASES = ['다섯 저울', '다섯저울', '마무리 저울', '고른 것과 버린 것 저울', '비포와 애프터', '저울 셋', '저울은 셋']
 FORM_SCALE = {'PREP': '사실과 생각', 'AHWA': '이해와 행동', 'CRIB': '손실과 이익'}
 
 
@@ -38,7 +40,7 @@ def old_names(text, name=''):
     for ln, line in enumerate(text.splitlines(), 1):
         if '예전' in line:
             continue
-        for n in OLD_SCALES:
+        for n in OLD_SCALES + OLD_PHRASES:
             k = line.find(n)
             while k >= 0:
                 out.append(f'{name}:{ln} 예전 저울 이름 "{n}"이 남아 있다: …{line[max(0, k - 15):k + 15]}…')
@@ -78,7 +80,7 @@ def check(form, cells, story_text='', added=(), name=''):
                 if REASON.search(p): E(i, '까닭(때문·왜냐하면)이 들어 있다. 근거 칸으로 옮긴다.')
                 if HEDGE.search(p): E(i, '평가·단서(다만·아직·가설)가 들어 있다. 주장의 범위를 좁히려면 주장 문장 자체를 고친다.')
                 if ACTION.search(p): E(i, '할 일(확인하자·물어보자)이 들어 있다. 프렙의 결론은 주장이지 행동 계획이 아니다.')
-                if CONTRAST.search(p): E(i, '고른 것과 버린 것을 견준다. 이것은 "왜 이걸 골랐지?"(고른 것과 버린 것 저울)에 대한 답이므로 근거 칸에 까닭으로 쓴다.')
+                if CONTRAST.search(p): E(i, '고른 것과 버린 것을 견준다. 이것은 "왜 이걸 골랐지?"(고른 것과 버린 것)에 대한 답이므로 근거 칸에 까닭으로 쓴다.')
                 if NUM.search(p): W(i, '숫자가 있다. 주장 내용의 숫자(“10분 늘리자”)는 괜찮지만, 주장을 받치는 사실로 쓰였다면 증명 칸으로 옮긴다.')
                 if len(ss) > 1: W(i, f'문장이 {len(ss)}개다. 결론은 한 문장이 원칙이다.')
             if i == 1:
@@ -112,14 +114,14 @@ def check_file(fn):
     if isinstance(sc, dict):
         if sc.get('form') != FORM_SCALE.get(d['form']):
             allE.append(f"{d['id']} 형식 저울이 {sc.get('form')}이다. {d['form']}의 형식 저울은 {FORM_SCALE.get(d['form'])}이다.")
-        if sc.get('closing') != ['고른 것과 버린 것', '비포와 애프터']:
-            allE.append(f"{d['id']} 마무리 저울은 고른 것과 버린 것, 비포와 애프터 둘이어야 한다.")
+        if 'closing' in sc:
+            allE.append(f"{d['id']} 마무리 저울(closing)은 2026-12-04 개정으로 없앴다.")
     else:
-        allE.append(f"{d['id']} scales 항목이 없다(형식 저울 하나 + 마무리 저울 둘).")
+        allE.append(f"{d['id']} scales 항목이 없다(형식 저울 하나).")
     for lv in ('elem', 'ms'):
         for a in d.get(lv, {}).get('added', []):
             if a.get('scale') not in NEW_SCALES:
-                allE.append(f"{d['id']}/{lv} 밑줄 \"{a['text']}\"의 저울 이름 \"{a.get('scale')}\"은 새 다섯 저울이 아니다.")
+                allE.append(f"{d['id']}/{lv} 밑줄 \"{a['text']}\"의 저울 이름 \"{a.get('scale')}\"은 세 저울(사실과 생각·이해와 행동·손실과 이익)이 아니다.")
     for lv in ('elem', 'ms'):
         if lv not in d: continue
         b = d[lv]
@@ -153,7 +155,7 @@ if __name__ == '__main__':
         sys.exit(1 if hits else 0)
     if '--test' in sys.argv:
         ok = True
-        n = old_names('“정말 확인했어?”(가려내라) 저울에 달아 보자', '회귀')
+        n = old_names('“정말 확인했어?”(가려내라) 저울에 달아 보자', '회귀') and old_names('마무리 저울 둘을 함께 써요', '회귀')
         print(('통과' if n else '실패'), '예전 저울 이름 "가려내라"를 잡는다')
         ok &= bool(n)
         for form, cells, must in REGRESS:

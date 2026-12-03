@@ -23,7 +23,7 @@ ACTION = re.compile(r'하자|보자|묻자|물어보|물어봐|확인하며|넓�
 CONTRAST = re.compile(r'말고|대신|보다는|버린|고르지 않')
 META = re.compile(r'(까닭|근거|증명|주장|이유|사례)(이다|이에요|예요|입니다|도 |는 |은 |가 |를 )')
 PROPOSE = re.compile(r'자[.]?$|해야|하겠|합시다|만들자|열자')
-REQUEST = re.compile(r'주세요|줄래|부탁|하자|해 주|달라')
+REQUEST = re.compile(r'주세요|주십시오|줄래|부탁|하자|해 주|써 주|달라')
 LOSS = re.compile(r'잃|놓치|못 |못하|어렵|줄어|늦|빼앗')
 NUM = re.compile(r'\d[\d,.]*')
 # 2026-12-03 저울 개정: 저울은 양쪽 접시 이름으로만 부른다. 예전 동사형 이름이 남으면 오류다.
@@ -98,7 +98,7 @@ def check(form, cells, story_text='', added=(), name=''):
             if i == 3 and ACTION.search(p): E(i, '할 일이 들어 있다. 이익 근거는 "누가 무엇을 얻나"에만 답한다. 행동은 아하의 방법·요청 칸의 일이다.')
             if i == 3 and REASON.search(p) is None and '얻' not in p and '수 있' not in p: W(i, '얻는 것이 분명하지 않다.')
         if form == 'AHWA':
-            if i == 0 and not PROPOSE.search(p): W(i, '행동 제안 꼴이 아니다.')
+            if i == 0 and not (PROPOSE.search(p) or REQUEST.search(p) or '하세요' in p or '십시오' in p): W(i, '행동 제안 꼴이 아니다.')
             if i == 1 and ACTION.search(p): E(i, '할 일이 들어 있다. 이유 칸은 "왜"에만 답한다.')
             if i == 3 and not REQUEST.search(p): W(i, '요청(언제, 누가, 무엇을)이 보이지 않는다.')
     return errs, warns

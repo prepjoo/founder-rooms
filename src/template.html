@@ -199,7 +199,7 @@ function storyBox() {
 const R = {};
 R.home = () => {
   const by = p => ROSTER.founders.filter(f => f.part === p.name);
-    return `<p class="small" style="margin:0">인공지능 시대의 표현력 ① 내 아이디어 말하기</p>
+    return `<p class="small" style="margin:0">${T('창업자처럼 말하는 아이','삼지작법으로 창업자처럼 말하기')} · 삼장법사에게 배우는 AI시대 말하기의 기술</p>
   <h1>창업자의 방</h1>
   <p class="lead">책에 나오는 창업자마다 방이 하나씩 있어요. 책의 QR을 찍으면 그 창업자의 방으로 바로 들어가고, 언제든 ‘홈’을 누르면 이 지도로 돌아와요.</p>
   <p class="small">방마다 저울은 셋이에요. 그 부의 형식 저울 하나와, 모든 방에 함께 쓰는 마무리 저울 둘(고른 것과 버린 것 · 비포와 애프터)이에요. 저울은 점수를 매기지 않고, 두 접시를 다 채웠는지만 봐요.</p>
@@ -277,7 +277,7 @@ R.scale = () => {
   ${chose === ch.answer ? `<h2 style="margin-top:22px">${esc(C.short)}처럼 말해보기</h2><p class="lead">삼장법사의 첨삭 버전이에요. 앞에서 조립한 말과 견주어 보세요.</p>
   <div class="fix">${L().cells.map((c,i) => `<div><b>${CELLS[i]}</b><span>${U(c)}</span></div>`).join('')}</div>
   <div class="note"><b>밑줄은 삼장법사가 고친 곳이에요. 꼭 필요한 곳만 고쳤어요.</b><ul>${L().added.map(a => `<li><u>${esc(a.text)}</u> <span class="tag" style="background:var(--gold);color:#fff">${esc(a.scale)}</span> ${esc(a.why)}</li>`).join('')}</ul></div>
-  <div class="row" style="margin-top:12px"><a class="btn" href="#speak" style="text-decoration:none;display:inline-flex;align-items:center">말하러 가기</a></div>` : ''}` : ''}`;
+  <div class="row" style="margin-top:12px;justify-content:flex-end">${S.kept ? `<span class="tag ok" style="align-self:center">${T('내 경험카드에 담았어요','경험카드에 담았다')} · ${esc(S.kept)}</span>` : `<button class="btn sub" id="keep">${T(`${C.short}의 말하기를 내 경험카드에 담기`,`${C.short}의 말하기를 경험카드에 담기`)}</button>`}<a class="btn" href="#speak" style="text-decoration:none;display:inline-flex;align-items:center">말하러 가기</a></div>` : ''}` : ''}`;
 };
 
 let rec = null, timer = null, t0 = 0, mediaRec = null, chunks = [], micOK = null;
@@ -307,6 +307,8 @@ function checkCard(f) {
   if (f.fact && !/\d/.test(f.fact) && !/[“‘"]/.test(f.fact)) out.push(T('찾은 사실에 숫자가 없어요. 세어 본 수를 적어 볼까요?','찾은 사실에 숫자나 기록이 없다. 확인할 수 있는가?'));
   return out;
 }
+const keptAll = () => ROSTER.founders.filter(f => f.id && ALL[f.id]).map(f => ({id: f.id, date: (f.id === CUR ? S : loadOf(f.id) || {}).kept})).filter(x => x.date);
+const keptHTML = () => { const K = keptAll(); return K.length ? `<h2 style="margin-top:20px">${T('창업자에게 배운 말하기','창업자에게 배운 말하기')}</h2><p class="small">삼장법사의 첨삭 버전이에요. <u>밑줄</u>은 삼장법사가 고친 곳이며, 창업자가 실제로 한 말이 아니에요.</p>` + K.map(k => { const D = ALL[k.id], F = FORMS[D.form]; return `<dl class="saved"><dt>${esc(k.date)} · ${F.ko}</dt><dd><b>${esc(D.name)}</b> · ${esc(D.title[S.mode].main)}</dd>${D[S.mode].cells.map((c,i) => `<dt>${F.cells[i]}</dt><dd>${U(c)}</dd>`).join('')}</dl>`; }).join('') : ''; };
 const DV = (k, alt='') => esc((S.draft || {})[k] ?? alt);
 R.card = () => `${steps('card')}
   <h2>경험카드</h2>
@@ -325,6 +327,7 @@ R.card = () => `${steps('card')}
     <div id="cardmsg"></div>
     <div class="row"><button class="btn sub" type="button" id="draft">${T('비포까지 저장하고 일주일 뒤에 오기','비포까지 저장 (일주일 뒤 이어 쓰기)')}</button><button class="btn" type="submit">${T('카드 완성하고 도장 받기','카드 완성')}</button></div>
   </form>
+  ${keptHTML()}
   ${S.cards.length ? '<h2 style="margin-top:20px">저장한 경험카드</h2>' + S.cards.slice().reverse().map(c => `<dl class="saved"><dt>${esc(c.date)}</dt><dd><b>${esc(c.claim)}</b></dd>${c.why?`<dt>까닭</dt><dd>${esc(c.why)}</dd>`:''}${c.fact?`<dt>찾은 사실</dt><dd>${esc(c.fact)}</dd>`:''}${c.chosen||c.dropped?`<dt>고른 것과 버린 것</dt><dd>${esc(c.chosen||'')} / ${esc(c.dropped||'')}</dd>`:''}${c.did?`<dt>해 본 일</dt><dd>${esc(c.did)}</dd>`:''}${c.before||c.after?`<dt>비포와 애프터</dt><dd>${esc(c.before||'')} → ${esc(c.after||'')}</dd>`:''}${c.next?`<dt>다음에 고칠 점</dt><dd>${esc(c.next)}</dd>`:''}</dl>`).join('') : ''}`;
 
 const stampOf = id => id === CUR ? (S.stamps || {})[id] : ((loadOf(id) || {}).stamps || {})[id];
@@ -348,7 +351,7 @@ R.guide = () => {
   <p class="small" style="margin:8px 0 2px">초급 · 3~4학년 권장</p><ol>${q.elem34.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
   <p class="small" style="margin:8px 0 2px">초급 · 5~6학년 권장</p><ol>${q.elem56.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
   <p class="small" style="margin:8px 0 2px">중급</p><ol>${q.ms.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
-  <div class="card" style="margin-top:12px"><b>${T('아이의 경험카드','학생의 경험카드')}</b>${S.draft ? `<p style="margin:6px 0">작성 중 · 비포 ${esc(S.draft.bdate)}: ${esc(S.draft.before)} → 애프터 (일주일 뒤)</p>` : ''}${S.cards.length ? S.cards.map(c => `<p style="margin:6px 0">${esc(c.date)} · ${esc(c.claim)}${c.chosen?` · 고른 것: ${esc(c.chosen)} / 버린 것: ${esc(c.dropped||'?')}`:''}${c.before||c.after?` · 비포 ${esc(c.before||'?')} → 애프터 ${esc(c.after||'?')}`:''}</p>`).join('') : '<p class="small">아직 없어요.</p>'}</div>
+  <div class="card" style="margin-top:12px"><b>${T('아이의 경험카드','학생의 경험카드')}</b>${keptAll().length ? `<p style="margin:6px 0">담아 둔 창업자의 말하기: ${keptAll().map(k => esc(ALL[k.id].short)).join(', ')}</p>` : ''}${S.draft ? `<p style="margin:6px 0">작성 중 · 비포 ${esc(S.draft.bdate)}: ${esc(S.draft.before)} → 애프터 (일주일 뒤)</p>` : ''}${S.cards.length ? S.cards.map(c => `<p style="margin:6px 0">${esc(c.date)} · ${esc(c.claim)}${c.chosen?` · 고른 것: ${esc(c.chosen)} / 버린 것: ${esc(c.dropped||'?')}`:''}${c.before||c.after?` · 비포 ${esc(c.before||'?')} → 애프터 ${esc(c.after||'?')}`:''}</p>`).join('') : '<p class="small">아직 없어요.</p>'}</div>
   <div class="card" style="margin-top:12px"><b>이 책의 약속</b><ul><li>밑줄은 삼장법사가 교육용으로 고친 곳이며, 창업자의 말이 아니에요.</li><li>이 책은 인물을 평가하지 않아요. 창업 당시의 아이디어와 그것을 말로 옮긴 한 장면만 다뤄요.</li><li>목소리는 서버에 보내지 않아요.</li></ul>
   <p class="small">출처: ${C.sources.map(u => `<a href="${esc(u)}">${esc(u.replace(/^https:\/\/(www\.)?/,'').split('/')[0])}</a>`).join(' · ')}</p></div>
   <div class="row" style="margin-top:12px"><button class="btn sub" id="wipe">이 기기의 기록 지우기</button><span class="small" id="wipemsg"></span></div>`;
@@ -384,6 +387,7 @@ view.addEventListener('click', async e => {
   if (t.dataset.choose !== undefined) { chose = +t.dataset.choose; if (chose === C.choose[S.mode].answer) { S.done.scale = true; save(); } show(); return; }
   if (t.id === 'go') return startTake();
   if (t.id === 'stop') return endTake();
+  if (t.id === 'keep') { const d = new Date(); S.kept = `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`; save(); show(false); return; }
   if (t.id === 'draft') {
     const fm = document.getElementById('cardf'), f = Object.fromEntries(new FormData(fm)), box = document.getElementById('cardmsg');
     if (!f.before) { box.innerHTML = `<div class="note">${T('비포 칸을 먼저 채워요. 해 보기 전의 모습을 세어서 적어요.','비포 칸을 먼저 채우자. 실행 전의 상태를 재어 적는다.')}</div>`; return; }

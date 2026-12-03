@@ -68,7 +68,8 @@ h2{font-size:22px;margin:0 0 6px;font-weight:900}
 .sents{display:grid;gap:8px}
 .sent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .sent .row button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:700}
-.sent .row button.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.sent .row button.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.okc{background:var(--ok)}
 .mascot{width:84px;height:auto;flex:none}
 .sub{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:20px;font-weight:900;margin:26px 0 8px}
 .sub .scale{background:var(--gold);color:#fff;padding:3px 14px;border-radius:999px;font-size:16px}
@@ -264,13 +265,15 @@ R.scale = () => {
   ${beam(fact, op)}
   <div class="pans"><div class="pan"><h3>${C.pans[0]}</h3>${it.map((x,i) => sift.pick[i]===true ? `<span class="chip">${esc(x.text)}</span>` : '').join('')}</div><div class="pan"><h3>${C.pans[1]}</h3>${it.map((x,i) => sift.pick[i]===false ? `<span class="chip">${esc(x.text)}</span>` : '').join('')}</div></div>
   <div class="sents">${it.map((x,i) => `<div class="sent"><span>${esc(x.text)}${sift.checked ? (sift.pick[i]===x.fact ? ' <span class="tag ok">OK</span>' : ' <span class="tag bug">다시</span>') : ''}</span><div class="row"><button data-sift="${i}:1" class="${sift.pick[i]===true?'on':''}" aria-pressed="${sift.pick[i]===true}">${C.pans[0]}</button><button data-sift="${i}:0" class="${sift.pick[i]===false?'on':''}" aria-pressed="${sift.pick[i]===false}">${C.pans[1]}</button></div></div>`).join('')}</div>
-  <div class="row" style="margin-top:12px"><button class="btn gold" id="siftcheck" ${sift.pick.includes(null)?'disabled':''}>확인</button></div>
+  <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn okc" id="siftcheck" ${sift.pick.includes(null)?'disabled':''}>확인</button></div>
   ${sift.checked && !right ? `<div class="note"><div class="row"><img class="mascot" src="char/think.webp" alt="생각하는 저울 캐릭터"><span>${T(...(SCALEHINT[C.scales.form] || ['','']))}</span></div></div>` : ''}
   ${right ? `<div class="note" style="border-color:var(--ok)"><b>두 접시가 다 찼어요.</b> ${esc(C.scaleNote[S.mode])}</div>
   <h3 class="sub"><span class="scale">고른 것과 버린 것 저울</span>${esc(ch.q)}</h3>
   <div class="pans"><div class="pan"><h3>고른 것</h3><span class="chip">${esc(L().choose.chosen)}</span></div><div class="pan"><h3>버린 것</h3>${chose===ch.answer ? `<span class="chip">${esc(ch.options[ch.answer])}</span>` : '<span class="small">?</span>'}</div></div>
   <div class="opts" style="margin-top:8px">${ch.options.map((o,i) => `<button data-choose="${i}" class="${chose===null?'':(i===ch.answer?'right':(i===chose?'wrong':''))}">${esc(o)}</button>`).join('')}</div>
-  ${chose !== null ? `<p class="small">${chose===ch.answer ? '' : '<span class="warn">다시 생각해 봐요.</span> '}${esc(ch.why)}</p>` : ''}
+  ${chose === null ? '' : chose === ch.answer
+    ? `<div class="note" style="border-color:var(--ok)"><b>${T('두 접시가 다 찼어요.','두 접시가 다 찼다.')}</b> ${esc(ch.why)}</div>`
+    : `<div class="note"><div class="row"><img class="mascot" src="char/think.webp" alt="생각하는 저울 캐릭터"><span>${T('버린 것 접시가 아직 비었어요. 이야기에서 정주영이 하지 않은 쪽을 다시 찾아봐요.','버린 것 접시가 아직 비었다. 이야기에서 하지 않은 쪽을 다시 찾자.').replace('정주영', C.short)}</span></div></div>`}
   ${chose === ch.answer ? `<h2 style="margin-top:22px">${esc(C.short)}처럼 말해보기</h2><p class="lead">삼장법사의 첨삭 버전이에요. 앞에서 조립한 말과 견주어 보세요.</p>
   <div class="fix">${L().cells.map((c,i) => `<div><b>${CELLS[i]}</b><span>${U(c)}</span></div>`).join('')}</div>
   <div class="note"><b>밑줄은 삼장법사가 고친 곳이에요. 꼭 필요한 곳만 고쳤어요.</b><ul>${L().added.map(a => `<li><u>${esc(a.text)}</u> <span class="tag" style="background:var(--gold);color:#fff">${esc(a.scale)}</span> ${esc(a.why)}</li>`).join('')}</ul></div>

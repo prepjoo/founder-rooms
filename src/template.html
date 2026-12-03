@@ -219,7 +219,7 @@ R.room = () => `
   ${monk(T('책에서 쓴 네 칸을 여기서 조립하고, 저울에 달고, 30초로 말해 보시게. 답은 알려 주지 않는다네.','책에서 쓴 네 칸을 조립하고, 저울로 검증하고, 30초로 말해 보시게. 답은 주지 않는다네.'))}
   <div class="mode" role="group" aria-label="단계"><button data-mode="elem" class="${S.mode==='elem'?'on':''}">초급</button><button data-mode="ms" class="${S.mode==='ms'?'on':''}">중급</button></div>
   <div class="row"><a class="btn" href="#build" style="text-decoration:none;display:inline-flex;align-items:center">${Object.keys(S.done).length ? '이어서 하기' : '시작하기'}</a></div>
-  <p class="small">책 4쪽의 QR을 찍으면 이 방이 바로 열려요. 한 방에 10분 안팎이 걸려요.</p>`;
+  <p class="small">책 4쪽의 QR을 찍으면 창업자의 방 지도가 열려요. 거기서 이 방을 찾아 들어오면 돼요. 한 방에 10분 안팎이 걸려요.</p>`;
 
 R.build = () => {
   const b = L().blocks;
@@ -360,6 +360,7 @@ function show(toTop) {
   const grp = k === 'home' ? 'home' : k === 'stamps' ? 'navst' : k === 'guide' ? 'nav-guide' : 'nav-room';
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.id === (grp === 'home' ? 'nav-home' : grp)));
   view.innerHTML = (R[k] || R.home)();
+  document.getElementById('nav-room').textContent = ['home','stamps'].includes(k) || !R[k] ? '창업자의 방' : `${C.short}의 방`;
   const st = document.getElementById('navst'); if (st) st.textContent = T('내 도장','내 기록');
   if (k !== 'speak') stopAll();
   window.scrollTo(0, toTop ? 0 : y);

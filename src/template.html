@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>창업자의 방 · BALANCE 3</title>
+<title>창업자처럼 말하기 · BALANCE 3</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -141,7 +141,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 </head>
 <body>
 <div class="wrap">
-<header><div><a href="#home" class="brand" aria-label="BALANCE 3 홈"><img src="logo.png" alt="" width="26" height="26">BALANCE&nbsp;3</a><p class="tagline">삼지작법, 말잘러 삼장법사의 생존논리</p></div><nav class="nav" aria-label="메뉴"><a href="#home" id="nav-home">홈</a><a href="#room" id="nav-room">창업자의 방</a><a href="#stamps" id="navst">내 도장</a><a href="#guide" id="nav-guide">길잡이</a></nav></header>
+<header><div><a href="#home" class="brand" aria-label="BALANCE 3 홈"><img src="logo.png" alt="" width="26" height="26">BALANCE&nbsp;3</a><p class="tagline">창업자처럼 말하기</p></div><nav class="nav" aria-label="메뉴"><a href="#home" id="nav-home">홈</a><a href="#room" id="nav-room">창업자 지도</a><a href="#stamps" id="navst">내 도장</a><a href="#guide" id="nav-guide">길잡이</a></nav></header>
 <main id="view" aria-live="polite"></main>
 <p class="small" style="margin-top:28px">시범판이에요. 기록은 이 기기의 브라우저에만 남고, 녹음은 화면을 닫으면 사라져요. 방은 열린 창업자만 들어갈 수 있어요.</p>
 </div>
@@ -199,12 +199,12 @@ function storyBox() {
 const R = {};
 R.home = () => {
   const by = p => ROSTER.founders.filter(f => f.part === p.name);
-    return `<p class="small" style="margin:0">삼장법사에게 배우는 AI시대 말하기의 기술 · 삼지작법으로 창업자처럼 말하기</p>
-  <h1>창업자의 방</h1>
-  <p class="lead">책에 나오는 창업자마다 방이 하나씩 있어요. 책의 QR을 찍으면 그 창업자의 방으로 바로 들어가고, 언제든 ‘홈’을 누르면 이 지도로 돌아와요.</p>
+    return `<p class="small" style="margin:0">BALANCE 3 · 삼장법사에게 배우는 AI시대 말하기의 기술</p>
+  <h1>창업자처럼 말하기</h1>
+  <p class="lead">책에 나오는 창업자 9명마다 방이 하나씩 있어요. 책의 QR을 찍으면 그 창업자의 방으로 바로 들어가고, 언제든 ‘홈’을 누르면 이 지도로 돌아와요.</p>
   <p class="small">삼지작법 하나에 저울이 하나씩 있어요. 방마다 그 부의 저울로 창업자의 말을 달아 봐요. 저울은 점수를 매기지 않고, 두 접시를 다 채웠는지만 봐요.</p>
   <div class="mode" role="group" aria-label="단계"><button data-mode="elem" class="${S.mode==='elem'?'on':''}">초급</button><button data-mode="ms" class="${S.mode==='ms'?'on':''}">중급</button></div>
-  ${S.mode==='ms' ? '<p class="small">중급 명단은 아직 정하는 중이에요. 지금은 초급과 같은 방을 중급 문제로 열어 두었어요.</p>' : ''}
+  ${S.mode==='ms' ? '<p class="small">중급 원고는 허사비스·정주영·이병철의 방만 준비되어 있어요. 다른 방은 중급을 골라도 초급 내용으로 열려요.</p>' : ''}
   ${ROSTER.parts.map(p => `<section class="part"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.form)} · ${esc(p.use)} · 저울: ${esc(p.scales)}</p>
     <div class="rooms">${by(p).map(f => f.id && ALL[f.id] ? `<a class="roomtile open" href="#room" data-room="${f.id}"><b>${esc(f.name)}</b><span>${esc(f.co)} · ${(n => n ? '진행 중 ' + n + '/4' : '열림')(Object.keys((f.id === CUR ? S : loadOf(f.id) || {}).done || {}).length)}</span></a>` : `<div class="roomtile soon" aria-disabled="true"><b>${esc(f.name)}</b><span>${esc(f.co)} · 준비 중</span></div>`).join('')}</div></section>`).join('')}`;
 };
@@ -219,7 +219,7 @@ R.room = () => `
   ${monk(T('책에서 쓴 네 칸을 여기서 조립하고, 저울에 달고, 30초로 말해 보시게. 답은 알려 주지 않는다네.','책에서 쓴 네 칸을 조립하고, 저울로 검증하고, 30초로 말해 보시게. 답은 주지 않는다네.'))}
   <div class="mode" role="group" aria-label="단계"><button data-mode="elem" class="${S.mode==='elem'?'on':''}">초급</button><button data-mode="ms" class="${S.mode==='ms'?'on':''}">중급</button></div>
   <div class="row"><a class="btn" href="#build" style="text-decoration:none;display:inline-flex;align-items:center">${Object.keys(S.done).length ? '이어서 하기' : '시작하기'}</a></div>
-  <p class="small">책 4쪽의 QR을 찍으면 창업자의 방 지도가 열려요. 거기서 이 방을 찾아 들어오면 돼요. 한 방에 10분 안팎이 걸려요.</p>`;
+  <p class="small">책 5쪽의 QR을 찍으면 ‘창업자처럼 말하기’ 지도가 열려요. 거기서 이 방을 찾아 들어오면 돼요. 한 방에 10분 안팎이 걸려요.</p>`;
 
 R.build = () => {
   const b = L().blocks;
@@ -287,7 +287,7 @@ R.speak = () => {
   const n = takes.length, timed = n >= 1;
   return `${steps('speak')}
   <h2>30초로 말해요</h2>
-  ${monk(T(`${C.short}의 말을 조립하고 저울에도 달아 보았지. 이번에는 자네 아이디어를 ${FM().ko} 네 칸으로 말해 볼 차례일세. 책 4쪽 ‘둘째’에 쓴 네 칸을 아래에 옮겨 적거나, 아직 안 썼다면 낱말만 적어 두시게. 처음에는 시간을 재지 않고, 두 번째부터 30초 안에 말해 보세.`,`${C.short}의 말을 조립하고 저울로 검증해 보았지. 이번에는 자네 아이디어를 ${FM().ko} 네 칸으로 말할 차례일세. 책 4쪽에 쓴 네 칸을 아래에 옮기거나 낱말만 적어 두시게. 면접관 앞이라고 여기고, 처음에는 시간 없이, 두 번째부터 30초 안에 말해 보세.`))}
+  ${monk(T(`${C.short}의 말을 조립하고 저울에도 달아 보았지. 이번에는 자네 아이디어를 ${FM().ko} 네 칸으로 말해 볼 차례일세. 책 5쪽 ‘둘째’에 쓴 네 칸을 아래에 옮겨 적거나, 아직 안 썼다면 낱말만 적어 두시게. 처음에는 시간을 재지 않고, 두 번째부터 30초 안에 말해 보세.`,`${C.short}의 말을 조립하고 저울로 검증해 보았지. 이번에는 자네 아이디어를 ${FM().ko} 네 칸으로 말할 차례일세. 책 4쪽에 쓴 네 칸을 아래에 옮기거나 낱말만 적어 두시게. 면접관 앞이라고 여기고, 처음에는 시간 없이, 두 번째부터 30초 안에 말해 보세.`))}
   <ol class="small" style="margin:0 0 12px;padding-left:20px"><li>네 칸에 낱말을 적는다</li><li>말하기를 누르고 네 칸을 차례로 말한다</li><li>녹음을 듣고, 한 번 더 말한다</li></ol>
   <div class="prompts">${CELLS.map((c,i) => `<label><b>${c}</b><input type="text" data-p="${i}" placeholder="${CUE[i]}" value="${esc((S.prompts||[])[i]||'')}"></label>`).join('')}</div>
   <p class="small">말할 때 이 낱말을 보면서 해요.</p>
@@ -314,7 +314,7 @@ const keptHTML = () => { const K = keptAll(); return K.length ? `<h2 style="marg
 const DV = (k, alt='') => esc((S.draft || {})[k] ?? alt);
 R.card = () => `${steps('card')}
   <h2>경험카드</h2>
-  ${monk(T('책 4쪽에 쓴 것을 여기 옮겨 두시게. 사실을 찾고 나서 아이디어가 바뀌어도 괜찮다네.','책에 쓴 것을 옮겨 두시게. 사실을 찾은 뒤 주장이 바뀌어도 된다네.'))}
+  ${monk(T('책 5쪽에 쓴 것을 여기 옮겨 두시게. 사실을 찾고 나서 아이디어가 바뀌어도 괜찮다네.','책에 쓴 것을 옮겨 두시게. 사실을 찾은 뒤 주장이 바뀌어도 된다네.'))}
   <form class="form card" id="cardf">
     <fieldset class="balance"><legend><span class="tag" style="background:var(--gold);color:#fff">고른 것과 버린 것</span> ${T('인공지능에게 받은 아이디어 세 가지 (어른과 함께)','인공지능에게 받은 제안 세 가지')}</legend>
     <div class="pans"><label class="pan">고른 것<input type="text" name="chosen" value="${DV('chosen')}"></label><label class="pan">버린 것과 그 까닭<textarea name="dropped" rows="2">${DV('dropped')}</textarea></label></div></fieldset>
@@ -363,7 +363,7 @@ function show(toTop) {
   const grp = k === 'home' ? 'home' : k === 'stamps' ? 'navst' : k === 'guide' ? 'nav-guide' : 'nav-room';
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.id === (grp === 'home' ? 'nav-home' : grp)));
   view.innerHTML = (R[k] || R.home)();
-  document.getElementById('nav-room').textContent = ['home','stamps'].includes(k) || !R[k] ? '창업자의 방' : `${C.short}의 방`;
+  document.getElementById('nav-room').textContent = ['home','stamps'].includes(k) || !R[k] ? '창업자 지도' : `${C.short}의 방`;
   const st = document.getElementById('navst'); if (st) st.textContent = T('내 도장','내 기록');
   if (k !== 'speak') stopAll();
   window.scrollTo(0, toTop ? 0 : y);

@@ -7,7 +7,13 @@ print(r.stdout.strip().splitlines()[-1])
 if r.returncode: print(r.stdout); sys.exit('칸 검사 오류가 있어 앱을 만들지 않았다.')
 d = {}
 for f in FILES:
-    x = json.load(open(f, encoding='utf-8')); d[x['id']] = x
+    x = json.load(open(f, encoding='utf-8'))
+    if 'ms' not in x:  # 중급 원고가 아직 없는 방은 초급 내용으로 연다
+        x['ms'] = x['elem']
+        for key in ('title', 'idea', 'scaleNote', 'choose'):
+            x[key]['ms'] = x[key]['elem']
+    x.pop('book', None)
+    d[x['id']] = x
 t = open('src/template.html', encoding='utf-8').read()
 html = t.replace('/*CONTENT*/null', json.dumps(d, ensure_ascii=False).replace('</', '<\\/'))
 ros = json.load(open('content/roster.json', encoding='utf-8'))

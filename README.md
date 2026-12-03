@@ -13,8 +13,9 @@
 | 주소 | 화면 |
 | --- | --- |
 | `/` | 홈: 창업자의 방 지도 (초급 30명) |
-- 책 4쪽 QR: https://founder-rooms.vercel.app/ (창업자의 방 지도). 방으로 바로 가는 주소 `?f=hassabis`, `?f=chung`, `?f=leebc` 도 쓸 수 있다. 중급은 `&lv=m`.
-| `/?f=hassabis&lv=m` | 책 QR(중급) |
+| `/` | 책 4쪽 QR: 창업자의 방 지도 (https://founder-rooms.vercel.app/) |
+| `/?f=hassabis`, `/?f=chung`, `/?f=leebc` | 그 창업자의 방으로 바로 |
+| `&lv=m` | 중급으로 열기 |
 | `/#guide` | 길잡이 화면(부모·교사·멘토용, 곱셈 잠금) |
 
 ## 원고 고치기 (책과 앱이 같은 원고)

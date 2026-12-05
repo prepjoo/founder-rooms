@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>창업자처럼 말하기 · BALANCE 3</title>
-<meta name="description" content="『삼장법사에게 배우는 AI시대 말하기의 기술』과 짝인 앱. 창업자의 방에서 읽기·찾기·견주기·달기·말하기·남기기 여섯 단계를 걸어요.">
+<meta name="description" content="『삼장법사의 삼지작법으로 창업자처럼 말하기』와 짝인 앱. 창업자의 방에서 읽기·찾기·견주기·달기·말하기·남기기 여섯 단계를 걸어요.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -179,7 +179,7 @@ img,svg,audio,video{max-width:100%}
 <div class="wrap">
 <header><div><a href="#home" class="brand" aria-label="BALANCE 3 홈"><img src="logo.png" alt="" width="26" height="26">BALANCE&nbsp;3</a><p class="tagline">창업자처럼 말하기</p></div><nav class="nav" aria-label="메뉴"><a href="#home" id="nav-home">창업자 지도</a><a href="#lib" id="nav-read">읽을거리</a><a href="#stamps" id="navst">내 도장</a><a href="#guide" id="nav-guide">길잡이</a></nav></header>
 <main id="view" aria-live="polite"></main>
-<p class="small" style="margin-top:32px">『삼장법사에게 배우는 AI시대 말하기의 기술』(초급)과 짝인 앱이에요. 기록은 이 기기의 브라우저에만 남고, 녹음은 화면을 닫으면 사라져요.</p>
+<p class="small" style="margin-top:32px">『삼장법사의 삼지작법으로 창업자처럼 말하기』(초급)와 짝인 앱이에요. 기록은 이 기기의 브라우저에만 남고, 녹음은 화면을 닫으면 사라져요.</p>
 </div>
 <script>
 {
@@ -189,7 +189,7 @@ const READING = /*READING*/null;
 const FORMS = {
   PREP: {ko:'프렙', en:'PREP', cells:['결론(주장)','근거','증명(사례)','결론(다시 주장)'], cue:['나는 ~라고 생각해요','왜냐하면 ~','예를 들면 ~','그래서 ~'], said:['주장','근거','증명','다시 주장'], purpose:'내 주장을 먼저 한 줄 적고, 그것이 맞는지 확인할 사실을 얻으려고 물어요.', ex:'“우리 반에서 바꾸면 좋을 규칙 세 가지를 알려 줘.”', chk:'내 증명 칸에 누가 확인해도 같은 사실이 있나요?'},
   AHWA: {ko:'아하', en:'AWHA', cells:['결론(행동 제안)','이유','방법','결론(행동 요청)'], cue:['~해 주세요','왜냐하면 ~','이렇게 하면 ~','그러니 언제 ~'], said:['행동 제안','이유','방법','행동 요청'], purpose:'할 일을 정하려고 물어요. 할 일이 정해지면 질문을 멈춰요.', ex:'“우리 가족이 함께하면 좋을 일 세 가지를 알려 줘.”', chk:'내 마지막 칸에 언제, 무엇을 할지 있나요?'},
-  CRIB: {ko:'크립', en:'CRIB', cells:['문제 상황','손실 근거','결론(아이디어)','이익 근거'], cue:['지금 ~이 불편해요','그대로 두면 ~','그래서 ~하자','그러면 ~'], said:['문제','손실','아이디어','이익'], purpose:'아이디어를 찾으려고 물어요. 문제 상황과 잃는 것을 함께 알려 줘요.', ex:'“우리 동네에서 사람들이 불편해하는 것 세 가지를 알려 줘.”', chk:'내 손실 칸에 듣는 사람이 잃는 것이 있나요?'}};
+  CRIB: {ko:'크립', en:'CRIB', cells:['문제 상황','손실 근거','결론(아이디어)','이익 근거'], cue:['지금 ~이 불편해요','그대로 두면 ~','그래서 ~하자','그러면 ~'], said:['문제','손실','아이디어','이익'], purpose:'아이디어를 찾으려고 물어요. 문제 상황과 잃는 것을 함께 알려 줘요. 잃는 것은 사실 그대로 말하고, 겁을 주거나 부풀리지 않아요.', ex:'“우리 동네에서 사람들이 불편해하는 것 세 가지를 알려 줘.”', chk:'내 손실 칸에 듣는 사람이 잃는 것이 있나요?'}};
 const SCALEQ = {'사실과 생각':['정말 확인했어?','정말 확인했나?'], '이해와 행동':['그래서 나는 뭘 하면 돼?','그래서 내가 무엇을 하면 되는가?'], '손실과 이익':['그게 나와 무슨 상관이야?','그것이 나와 무슨 상관인가?']};
 const SCALEHINT = {'사실과 생각':['누가 확인해도 같은 것이 사실이에요. 숫자로 확인할 수 있나 살펴봐요.','누가 확인해도 같은 것만 사실이다. 숫자나 기록으로 확인되는지 보자.'],
   '이해와 행동':['듣는 사람이 알게 되는 말은 이해, 듣는 사람이 하게 되는 말은 행동이에요. ‘~해 주세요’를 찾아봐요.','듣는 사람이 알게 되는 것은 이해, 하게 되는 것은 행동이다. 요청하는 문장을 찾자.'],
@@ -228,7 +228,7 @@ const L = () => C[S.mode];
 const T = (e, m) => S.mode === 'elem' ? e : m;
 const BK = () => C.book || {};
 const doneN = id => STEPS.filter(([k]) => ((id === CUR ? S : loadOf(id) || {}).done || {})[k]).length;
-const pageOf = (k) => { const p = BK().page; if (!p) return ''; const o = {read:[0,2], find:[3,3], compare:[4,4], weigh:[5,5], speak:[6,6], keep:[7,7]}[k]; return o[0] === o[1] ? `책 ${p+o[0]}쪽` : `책 ${p+o[0]}~${p+o[1]}쪽`; };
+const pageOf = (k) => { const p = BK().page; if (!p) return ''; const o = {read:[0,2], find:[3,3], compare:[4,5], weigh:[6,6], speak:[7,8], keep:[9,9]}[k]; return o[0] === o[1] ? `책 ${p+o[0]}쪽` : `책 ${p+o[0]}~${p+o[1]}쪽`; };
 const view = document.getElementById('view');
 const today = () => { const d = new Date(); return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`; };
 
@@ -245,7 +245,7 @@ const R = {};
 R.home = () => {
   const by = p => ROSTER.founders.filter(f => f.part === p.name && ALL[f.id]);
   const nb = ROSTER.founders.filter(f => f.book).length, na = ROSTER.founders.length - nb;
-  return `<div class="hero"><div><p class="kick">BALANCE 3 · 삼장법사에게 배우는 AI시대 말하기의 기술</p>
+  return `<div class="hero"><div><p class="kick">BALANCE 3 · AI시대 말하기의 기술</p>
   <h1>창업자처럼 말하기</h1>
   <p class="promise">인공지능이 답을 대신 써 주는 시대,<br>내 생각을 내 말로.</p></div><img src="char/think.webp" alt="저울을 든 캐릭터가 생각하는 모습"></div>
   <p class="lead">책에 나오는 창업자 ${nb}명의 방과, 앱에만 있는 방 ${na}개가 있어요. 방마다 책과 똑같은 여섯 단계(읽기 · 찾기 · 견주기 · 달기 · 말하기 · 남기기)를 걸어요.</p>
@@ -324,6 +324,7 @@ R.compare = () => { const b = BK(), sp = S.pre || {}, ag = S.again || [];
     <p style="margin:4px 0 0;font-size:14.5px">그 생각을 이제 네 칸으로 다시 말해 봐요. 처음과 무엇이 달라졌나요?</p>
     <div class="prompts">${CELLS.map((c,i) => `<label><b>${c}</b><input type="text" data-s="again.${i}" placeholder="${CUE[i]}" value="${esc(ag[i])}"></label>`).join('')}</div></div>
   ${b.more ? `<div class="more"><b>한 걸음 더</b><p style="margin:2px 0 8px">${esc(b.more)}</p><input type="text" data-s="more" value="${esc(S.more)}" placeholder="내 생각을 한 줄로"></div>` : ''}
+  ${b.game ? `<div class="more"><b>놀이 · ${esc(b.game[0])}</b><p style="margin:2px 0 0">${esc(b.game[1])}</p></div>` : ''}
   <div class="row end">${S.kept ? `<span class="tag ok">${T('내 경험카드에 담았어요','경험카드에 담았다')} · ${esc(S.kept)}</span>` : `<button class="btn sub" id="keep">${esc(C.short)}의 네 칸을 내 경험카드에 담기</button>`}<a class="btn fc" href="#weigh" data-done="1">4단계 달기로</a></div>`; };
 
 function beam(l, r) {
@@ -362,8 +363,9 @@ R.speak = () => {
   return `${steps('speak')}<h2>내 아이디어 말하기</h2>
   <p class="intro">${T(`이번에는 내 차례예요. ${C.short}${C.josa} 처음 아이디어를 말로 꺼냈듯, 나도 내 아이디어를 ${FM().ko} 네 칸으로 짜서 소리 내어 말해 봐요. 글은 인공지능이 대신 써 줄 수 있어도, 마주 앉아 하는 말은 내가 해야 해요.`,`이번에는 내 차례다. 내 아이디어를 ${FM().ko} 네 칸으로 짜서 소리 내어 말한다.`)}</p>
   <div class="split"><div><div class="sec3"><h3>첫째, 아이디어를 골라요</h3>
-    <p class="small" style="margin:0 0 8px"><b>묻기 전에 목적부터.</b> ${FM().purpose} 인공지능은 묻는 만큼 답해요. 예시 ${FM().ex} 인공지능 서비스는 대부분 만 13세가 넘어야 혼자 쓸 수 있으니 어른과 함께 물어보세요.</p>
-    <div class="form"><label>나는 무엇을 하려고 묻나요?<input type="text" data-s="pick.purpose" value="${esc(pk.purpose)}"></label>
+    <p class="small" style="margin:0 0 8px"><b>먼저 내 아이디어를 한 줄 적어요.</b> 그다음 인공지능에게 아이디어 세 가지를 물어 내 것과 견주어 보고, 넷 가운데 하나를 골라요. <b>묻기 전에 목적부터.</b> ${FM().purpose} 인공지능은 묻는 만큼 답해요. 예시 ${FM().ex} 인공지능 서비스는 대부분 만 13세가 넘어야 혼자 쓸 수 있으니 어른과 함께 물어보세요.</p>
+    <div class="form"><label>내 아이디어<input type="text" data-s="pick.mine" value="${esc(pk.mine)}"></label>
+    <label>나는 무엇을 하려고 묻나요?<input type="text" data-s="pick.purpose" value="${esc(pk.purpose)}"></label>
     <label>고른 것<input type="text" data-s="pick.chosen" value="${esc(pk.chosen)}"></label>
     <label>버린 것과 그 까닭<input type="text" data-s="pick.dropped" value="${esc(pk.dropped)}"></label></div></div>
   <div class="sec3 t"><h3>둘째, ${FM().ko} 네 칸으로 써요</h3>

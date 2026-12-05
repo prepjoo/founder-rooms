@@ -1,6 +1,6 @@
 {
- "source": "초급 확장본 7명 (2026-12-05) + 앱에만 있는 방 3",
- "bookPages": 76,
+ "source": "초급 확장본 6명 (2026-12-05) + 앱에만 있는 방 4",
+ "bookPages": 87,
  "parts": [
   {
    "name": "1부 믿게 하는 말",
@@ -9,7 +9,7 @@
    "use": "내 생각이 옳다고 말할 때",
    "scale": "사실과 생각",
    "ask": "“왜 그렇게 생각해?”",
-   "page": 13
+   "page": 16
   },
   {
    "name": "2부 움직이게 하는 말",
@@ -27,7 +27,7 @@
    "use": "문제를 찾아서 알릴 때",
    "scale": "손실과 이익",
    "ask": "“그게 왜 문제야?”",
-   "page": 57
+   "page": 62
   }
  ],
  "founders": [
@@ -37,15 +37,15 @@
    "co": "DeepMind",
    "id": "hassabis",
    "book": true,
-   "page": 15
+   "page": 19
   },
   {
    "part": "1부 믿게 하는 말",
    "name": "제임스 다이슨",
    "co": "Dyson 다이슨",
    "id": "dyson",
-   "book": true,
-   "page": 23
+   "book": false,
+   "page": null
   },
   {
    "part": "1부 믿게 하는 말",
@@ -53,7 +53,7 @@
    "co": "SK 선경직물",
    "id": "choi",
    "book": true,
-   "page": 31
+   "page": 29
   },
   {
    "part": "1부 믿게 하는 말",
@@ -69,7 +69,7 @@
    "co": "현대 울산조선소(현 HD현대중공업)",
    "id": "chung",
    "book": true,
-   "page": 41
+   "page": 42
   },
   {
    "part": "2부 움직이게 하는 말",
@@ -77,7 +77,7 @@
    "co": "The Ocean Cleanup 오션 클린업",
    "id": "slat",
    "book": true,
-   "page": 49
+   "page": 52
   },
   {
    "part": "2부 움직이게 하는 말",
@@ -93,7 +93,7 @@
    "co": "제일제당(현 CJ제일제당)",
    "id": "leebc",
    "book": true,
-   "page": 59
+   "page": 65
   },
   {
    "part": "3부 귀 기울이게 하는 말",
@@ -101,7 +101,7 @@
    "co": "닛신식품",
    "id": "ando",
    "book": true,
-   "page": 67
+   "page": 75
   },
   {
    "part": "3부 귀 기울이게 하는 말",

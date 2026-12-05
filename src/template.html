@@ -250,9 +250,10 @@ function openRoom(id) {
 }
 const L = () => C[S.mode];
 const T = (e, m) => S.mode === 'elem' ? e : m;
-const BK = () => C.book || {};
+const MSB = () => S.mode === 'ms' && C.bookMs;
+const BK = () => MSB() ? C.bookMs : (C.book || {});
 const doneN = id => STEPS.filter(([k]) => ((id === CUR ? S : loadOf(id) || {}).done || {})[k]).length;
-const pageOf = (k) => { const p = BK().page; if (!p) return ''; const o = {read:[0,2], find:[3,3], compare:[4,5], weigh:[6,6], speak:[7,8], keep:[9,9]}[k]; return o[0] === o[1] ? `책 ${p+o[0]}쪽` : `책 ${p+o[0]}~${p+o[1]}쪽`; };
+const pageOf = (k) => { const p = BK().page; if (!p) return ''; const o = {read:[0,2], find:[3,3], compare:[4,5], weigh:[6,6], speak:[7,8], keep:[9,9]}[k]; const bk = MSB() ? '중급 책' : '책'; return o[0] === o[1] ? `${bk} ${p+o[0]}쪽` : `${bk} ${p+o[0]}~${p+o[1]}쪽`; };
 const view = document.getElementById('view');
 const today = () => { const d = new Date(); return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`; };
 
@@ -298,12 +299,14 @@ R.room = () => { const b = BK(), p = partInfo(C.id), started = Object.keys(S.don
 
 R.read = () => { const b = BK(), pre = b.pre, sp = S.pre || {};
   return `${steps('read')}<h2>이야기 읽기</h2>
-  ${pre ? `<div class="pre"><div class="row" style="justify-content:space-between"><h3>읽기 전에</h3><span class="small">정답은 없어요. 떠오르는 대로 한두 줄이면 돼요.</span></div>
+  ${pre ? `<div class="pre"><div class="row" style="justify-content:space-between"><h3>읽기 전에</h3><span class="small">${T('정답은 없어요. 떠오르는 대로 한두 줄이면 돼요.', pre.options.length ? '정답은 없다. 떠오르는 대로 한두 줄이면 된다.' : '보기는 주지 않는다. 내 선택지를 직접 만든다.')}</span></div>
     <p style="margin:4px 0 0;font-weight:700">${esc(pre.q)}</p>
+    ${pre.options.length ? '' : `<div class="form">${[1,2,3].map(n => `<label>내 선택지 ${'①②③'[n-1]}<input type="text" data-s="pre.o${n}" value="${esc(sp['o'+n])}"></label>`).join('')}</div>`}
     <div class="choice">${pre.options.map((o,i) => `<button data-pre="${i}" class="${sp.pick===i?'on':''}" aria-pressed="${sp.pick===i}">${esc(o)}</button>`).join('')}</div>
     <label class="small" for="prewhy" style="font-weight:700">나는 이렇게 생각해. 왜냐하면</label><input type="text" id="prewhy" data-s="pre.why" value="${esc(sp.why)}" placeholder="책에 적었다면 그대로 옮겨 적어요"></div>` : ''}
   ${b.words ? `<p class="words"><b style="color:var(--fc)">미리 알아 두기</b>　${b.words.map(w => `<b>${esc(w[0])}</b> ${esc(w[1])}`).join(' · ')}</p>` : ''}
   ${scenes()}
+  ${b.rebuts ? `<div class="know"><b>반대쪽 접시 · 반론과 대답</b>${b.rebuts.map(r => `<p style="margin:6px 0 0"><b>${esc(r[0])}</b> (${esc(r[1])}) → ${esc(r[2])} · <span class="small">${esc(r[3])}</span></p>`).join('')}</div>` : ''}
   ${b.timeline ? `<h3 style="margin-top:0">한눈에 보는 이야기</h3><div class="tl">${b.timeline.map(t => `<div><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('')}</div>` : ''}
   ${b.know ? `<div class="know"><b>지식 상자 · ${esc(b.know[0])}</b><br>${esc(b.know[1])}</div>` : ''}
   ${b.adult ? `<div class="note" style="border-color:var(--gold)"><b style="color:var(--gold)">함께 이야기해요</b><ul>${b.adult.slice(0,2).map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>` : ''}
@@ -345,7 +348,7 @@ R.compare = () => { const b = BK(), sp = S.pre || {}, ag = S.again || [];
   <div class="note"><b><u>밑줄</u>은 삼장법사가 교육용으로 고친 곳이에요. 창업자가 실제로 한 말이 아니에요.</b><ul>${L().added.map(a => `<li><u>${esc(a.text)}</u> <span class="tag" style="background:var(--gold);color:#fff">${esc(a.scale)}</span> ${esc(a.why)}</li>`).join('')}</ul></div>
   ${b.real ? `<div class="two"><div><b>실제로 한 일</b>${esc(b.real)}</div><div style="border-color:var(--gold)"><b style="color:var(--gold)">삼장법사가 고친 곳</b>${esc(b.fixed)}</div></div>` : ''}
   <div class="again"><h3>읽기 전 내 생각, 네 칸으로 다시 말하기</h3>
-    <p class="small" style="margin:0">${b.pre && sp.pick !== undefined ? `읽기 전에 고른 것: <b>${esc(b.pre.options[sp.pick])}</b>${sp.why ? ` · 왜냐하면 ${esc(sp.why)}` : ''}` : '읽기 전에 적은 내 생각을 떠올려 보세요.'}</p>
+    <p class="small" style="margin:0">${b.pre && b.pre.options[sp.pick] !== undefined ? `읽기 전에 고른 것: <b>${esc(b.pre.options[sp.pick])}</b>${sp.why ? ` · 왜냐하면 ${esc(sp.why)}` : ''}` : b.pre && !b.pre.options.length && (sp.o1 || sp.why) ? `읽기 전 내 선택지: ${[sp.o1, sp.o2, sp.o3].filter(Boolean).map(esc).join(' / ')}${sp.why ? ` · 왜냐하면 ${esc(sp.why)}` : ''}` : T('읽기 전에 적은 내 생각을 떠올려 보세요.', '읽기 전에 적은 내 생각을 떠올려 보자.')}</p>
     <p style="margin:4px 0 0;font-size:14.5px">그 생각을 이제 네 칸으로 다시 말해 봐요. 처음과 무엇이 달라졌나요?</p>
     <div class="prompts">${CELLS.map((c,i) => `<label><b>${c}</b><input type="text" data-s="again.${i}" placeholder="${CUE[i]}" value="${esc(ag[i])}"></label>`).join('')}</div></div>
   ${b.more ? `<div class="more"><b>한 걸음 더</b><p style="margin:2px 0 8px">${esc(b.more)}</p><input type="text" data-s="more" value="${esc(S.more)}" placeholder="내 생각을 한 줄로"></div>` : ''}
@@ -387,12 +390,17 @@ R.speak = () => {
   const n = takes.length, timed = n >= 1, pk = S.pick || {};
   return `${steps('speak')}<h2>내 아이디어 말하기</h2>
   <p class="intro">${T(`이번에는 내 차례예요. ${C.short}${C.josa} 처음 아이디어를 말로 꺼냈듯, 나도 내 아이디어를 ${FM().ko} 네 칸으로 짜서 소리 내어 말해 봐요. 글은 인공지능이 대신 써 줄 수 있어도, 마주 앉아 하는 말은 내가 해야 해요.`,`이번에는 내 차례다. 내 아이디어를 ${FM().ko} 네 칸으로 짜서 소리 내어 말한다.`)}</p>
-  <div class="split"><div><div class="sec3"><h3>첫째, 아이디어를 골라요</h3>
+  <div class="split"><div>${MSB() ? `<div class="sec3"><h3>첫째, 내 제안을 세우고 반론을 받는다</h3>
+    <p class="small" style="margin:0 0 8px"><b>먼저 내가 권할 일을 한 줄로 세운다.</b> 그다음 인공지능에게 “이 제안에 나올 반론 세 가지를 알려 줘.”라고 묻고, 받은 반론도 사실인지 따진다. 그 가운데 가장 센 반론 하나를 골라 답을 준비한다.</p>
+    <div class="form"><label>A 내가 권할 일<input type="text" data-s="pick.mine" value="${esc(pk.mine)}"></label>
+    ${[1,2,3].map(n => `<label>인공지능의 반론 ${'①②③'[n-1]}<input type="text" data-s="pick.r${n}" value="${esc(pk['r'+n])}"></label>`).join('')}
+    <label>가장 센 반론과 고른 까닭<input type="text" data-s="pick.chosen" value="${esc(pk.chosen)}"></label>
+    <label>반론에 답하는 한 칸<input type="text" data-s="pick.dropped" value="${esc(pk.dropped)}"></label></div></div>` : `<div class="sec3"><h3>첫째, 아이디어를 골라요</h3>
     <p class="small" style="margin:0 0 8px"><b>먼저 내 아이디어를 한 줄 적어요.</b> 그다음 인공지능에게 아이디어 세 가지를 물어 내 것과 견주어 보고, 넷 가운데 하나를 골라요. <b>묻기 전에 목적부터.</b> ${FM().purpose} 인공지능은 묻는 만큼 답해요. 예시 ${FM().ex} 인공지능 서비스는 대부분 만 13세가 넘어야 혼자 쓸 수 있으니 어른과 함께 물어보세요.</p>
     <div class="form"><label>내 아이디어<input type="text" data-s="pick.mine" value="${esc(pk.mine)}"></label>
     <label>나는 무엇을 하려고 묻나요?<input type="text" data-s="pick.purpose" value="${esc(pk.purpose)}"></label>
     <label>고른 것<input type="text" data-s="pick.chosen" value="${esc(pk.chosen)}"></label>
-    <label>버린 것과 그 까닭<input type="text" data-s="pick.dropped" value="${esc(pk.dropped)}"></label></div></div>
+    <label>버린 것과 그 까닭<input type="text" data-s="pick.dropped" value="${esc(pk.dropped)}"></label></div></div>`}
   <div class="sec3 t"><h3>둘째, ${FM().ko} 네 칸으로 써요</h3>
     <p class="small" style="margin:0">책 말하기 쪽에 쓴 네 칸을 옮겨 적거나, 낱말만 적어 두어도 돼요. 말할 때 이 낱말을 보면서 해요.</p>
     <div class="prompts">${CELLS.map((c,i) => `<label><b>${c}</b><input type="text" data-p="${i}" placeholder="${CUE[i]}" value="${esc((S.prompts||[])[i]||'')}"></label>`).join('')}</div>
@@ -490,7 +498,7 @@ R.guide = () => {
   const q = C.adult, sp = S.pre || {}, b = BK();
   return `<h1>길잡이 화면</h1><p class="lead">${esc(C.name)}의 방 · ${b.page ? `책 ${b.page}~${b.page+7}쪽` : '앱에만 있는 방'}</p>
   <div class="card"><b>${T('아이의 진행','학생의 진행')}</b><p style="margin:4px 0">${STEPS.map(([k,n],i) => `${i+1} ${n} ${S.done[k]?'✓':'·'}`).join(' &nbsp; ')}</p>
-  ${b.pre && sp.pick !== undefined ? `<p class="small" style="margin:0">읽기 전 생각: ${esc(b.pre.options[sp.pick])}${sp.why ? ' · 왜냐하면 ' + esc(sp.why) : ''}</p>` : ''}
+  ${b.pre && b.pre.options[sp.pick] !== undefined ? `<p class="small" style="margin:0">읽기 전 생각: ${esc(b.pre.options[sp.pick])}${sp.why ? ' · 왜냐하면 ' + esc(sp.why) : ''}</p>` : ''}
   ${(S.again||[]).some(Boolean) ? `<p class="small" style="margin:0">다시 말한 네 칸: ${(S.again||[]).map(esc).join(' / ')}</p>` : ''}
   <p class="small" style="margin:0">이번에 녹음한 것: ${takes.length}개${takes.length ? '' : ' (화면을 닫으면 녹음은 사라져요)'}</p>
   <div class="takes">${takes.map((k,i) => k.url ? `<div class="take"><b>${i+1}번째</b><audio controls src="${k.url}"></audio></div>` : '').join('')}</div></div>

@@ -13,7 +13,7 @@ for f in FILES:
         for key in ('title', 'idea', 'scaleNote', 'choose'):
             x[key]['ms'] = x[key]['elem']
     bk = x.pop('book', None) or {}
-    x['book'] = {k: bk[k] for k in ('oneliner', 'words', 'know', 'pre', 'more', 'page', 'timeline', 'real', 'fixed', 'adult', 'src') if k in bk}
+    x['book'] = {k: bk[k] for k in ('oneliner', 'words', 'know', 'pre', 'more', 'page', 'timeline', 'real', 'fixed', 'adult', 'src', 'game') if k in bk}
     d[x['id']] = x
 t = open('src/template.html', encoding='utf-8').read()
 html = t.replace('/*CONTENT*/null', json.dumps(d, ensure_ascii=False).replace('</', '<\\/'))

@@ -42,7 +42,7 @@ h3{font-size:17px;margin:18px 0 6px;font-weight:900}
 input[type=text],textarea{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
 textarea{min-height:64px;resize:vertical}
 .monk{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px}
-.monk .face{flex:none;width:54px;height:54px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:11px;color:var(--quiet);text-align:center;line-height:1.2}
+.monk .face{flex:none;width:54px;height:54px;border-radius:50%;object-fit:cover}
 .monk p{margin:0;background:var(--tA);border-radius:4px 16px 16px 16px;padding:10px 14px;font-weight:500}
 .intro{margin:0 0 14px;padding-left:14px;border-left:3px solid var(--fc)}
 /* 책과 같은 여섯 단계 띠 */
@@ -62,7 +62,7 @@ textarea{min-height:64px;resize:vertical}
 .lv{display:inline-flex;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
 .lv button{border:0;background:none;font:inherit;font-size:13.5px;font-weight:800;color:var(--quiet);padding:7px 13px;min-height:36px;border-radius:999px;cursor:pointer}
 .lv button.on{background:var(--cP);color:light-dark(#fff,#14181a)}
-body{--lc:var(--cP)}body[data-lv=ms]{--lc:var(--green)}body[data-lv=adv]{--lc:light-dark(#8a6a1f,#d9ac4c)}
+body{--lc:var(--green)}body[data-lv=elem]{--bg:light-dark(#eef4ef,#121a16)}body[data-lv=ms]{--lc:var(--cP);--bg:light-dark(#eef2f8,#12161d)}body[data-lv=adv]{--lc:light-dark(#8a6a1f,#d9ac4c);--bg:light-dark(#f7f1e3,#1a1813)}
 .lv button.on{background:var(--lc)}
 .hero2{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;background:light-dark(#fff,#1d2326);border:1px solid var(--line);border-radius:22px;padding:28px 30px 0;margin:4px 0 26px;overflow:hidden}
 .hero2 .lvpill{display:inline-block;padding:4px 14px;border-radius:999px;background:var(--lc);color:light-dark(#fff,#14181a);font-weight:900;font-size:14px}
@@ -146,7 +146,7 @@ u{text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline
 .stamp{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--quiet);padding:8px}
 .stamp.got{border:3px solid var(--red);color:var(--red);font-weight:900;transform:rotate(-8deg);background:light-dark(#fff3f1,#2a1a18)}
 .saved{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--card)}.saved dt{font-size:13px;color:var(--quiet)}.saved dd{margin:0 0 6px}
-/* 읽을거리 */
+/* 생각 서재 */
 .read{font-size:16.5px;line-height:1.9}.read p{margin:0 0 14px}.read h3{margin:22px 0 8px;font-size:19px}
 .read blockquote{margin:14px 0;padding:4px 0 4px 18px;border-left:5px solid var(--gold);font-size:19px;font-weight:900;line-height:1.5;color:var(--gold)}
 .read .rbox,.read .eg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:15.5px}.read .eg{border-left:4px solid var(--gold)}
@@ -199,7 +199,7 @@ img,svg,audio,video{max-width:100%}
 </head>
 <body>
 <div class="wrap">
-<header><a href="#home" class="brand" aria-label="처음 화면"><img src="logo.png" alt="" width="28" height="28"><span class="bt"><b>BALANCE&nbsp;3</b><small>삼장법사의 AI시대 말하기 기술</small></span></a><div class="hright"><div class="lv" role="group" aria-label="단계 고르기"><button type="button" data-lv="elem">초급</button><button type="button" data-lv="ms">중급</button><button type="button" data-lv="adv">고급</button></div><nav class="nav" aria-label="메뉴"><a href="#home" id="nav-home">창업자 목록</a><a href="#lib" id="nav-read">읽을거리</a><a href="#stamps" id="navst">내 기록</a><a href="#guide" id="nav-guide">길잡이</a></nav></div></header>
+<header><a href="#home" class="brand" aria-label="처음 화면"><img src="logo.png" alt="" width="28" height="28"><span class="bt"><b>BALANCE&nbsp;3</b><small>삼장법사의 AI시대 말하기 기술</small></span></a><div class="hright"><div class="lv" role="group" aria-label="단계 고르기"><button type="button" data-lv="elem">초급</button><button type="button" data-lv="ms">중급</button><button type="button" data-lv="adv">고급</button></div><nav class="nav" aria-label="메뉴"><a href="#lib/together" id="nav-tog">함께 쓰는 법</a><a href="#lib" id="nav-read">생각 서재</a><a href="#stamps" id="navst">내 기록</a><a href="#guide" id="nav-guide">길잡이</a></nav></div></header>
 <main id="view" aria-live="polite"></main>
 <p class="small" style="margin-top:32px">『삼지작법으로 창업자처럼 말하기』(초급)와 짝인 앱이에요. 기록은 이 기기의 브라우저에만 남고, 녹음은 화면을 닫으면 사라져요.</p>
 </div>
@@ -262,7 +262,7 @@ function steps(cur) {
   <nav class="steps" aria-label="여섯 단계">${STEPS.map(([k,n],i) => `<a href="#${k}" class="${k===cur?'on':''} ${S.done[k]?'done':''}" ${k===cur?'aria-current="step"':''}><i>${i+1} </i>${n}${S.done[k]&&k!==cur?' ✓':''}</a>`).join('')}</nav>`;
 }
 const next = (k, label, ok = true) => `<div class="row end">${ok ? `<a class="btn fc" href="#${k}" data-done="1">${label}</a>` : `<button class="btn fc" disabled>${label}</button>`}</div>`;
-function monk(t) { return `<div class="monk"><div class="face" aria-hidden="true">삼장법사<br>그림</div><p>${t}</p></div>`; }
+function monk(t) { return `<div class="monk"><img class="face" src="char/samjang_icon.webp" alt="" aria-hidden="true"><p>${t}</p></div>`; }
 const scenes = () => L().story.map((s,i) => `<div class="scene"><h3>${i+1}. ${esc(s.title || '')}</h3><p>${esc(s.text)}</p></div>`).join('');
 
 const R = {};
@@ -276,7 +276,7 @@ R.home = () => {
     ms: ['중급 · 중고등학생', '근거로 설득하고, 반박에 답한다.', '창업자가 고른 것과 버린 것을 따지고, 반대쪽 주장까지 세워 본 뒤 내 말로 정리한다.', `<div class="tags">${tags}</div>`, '중급 원고는 허사비스·정주영·이병철의 방에 먼저 열렸다. 다른 방은 초급 원고로 열린다.'],
     adv: ['고급 · 대학생 · 취업 준비생', '꼬리 질문에도 흔들리지 않는 말.', '면접과 발표에서 이어지는 꼬리 질문에 삼지작법으로 답하고, 다섯 개의 저울로 내 경험을 증명한다.', '<ul class="tags"><li>사실과 생각</li><li>이해와 행동</li><li>손실과 이익</li><li>고른 것과 버린 것</li><li>비포와 애프터</li></ul>', '고급 원고는 준비 중이다. 지금은 아래 방에서 중급 원고로 연습할 수 있다.']}[LV];
   const hero = `<section class="hero2"><div><span class="lvpill">${H[0]}</span><h1>삼지작법으로<br>창업자처럼 말하기</h1><div class="rule"></div>
-    <p class="promise2">${H[1]}</p><p>${H[2]}</p>${H[3]}${H[4] ? `<p class="note2">${H[4]}</p>` : ''}<a class="go" href="#lib/together">책과 앱 함께 쓰는 법 →</a></div>
+    <p class="promise2">${H[1]}</p><p>${H[2]}</p>${H[3]}${H[4] ? `<p class="note2">${H[4]}</p>` : ''}</div>
     <img src="char/samjang.webp" alt="저울 지팡이를 든 삼장법사"></section>`;
   return `${hero}
   ${ROSTER.parts.map(p => `<section class="part f${p.key[0]}"><div class="ph"><h2>${esc(p.name)}</h2><span>${esc(p.use)}${p.page ? ` · 책 ${p.page}쪽` : ''}</span><span class="buddy">길동무 ${BUDDY[p.key][0]}</span><img class="picon" src="char/${BUDDY[p.key][1]}_icon.webp" alt=""></div>
@@ -292,7 +292,7 @@ R.room = () => { const b = BK(), p = partInfo(C.id), started = Object.keys(S.don
     <h1>${esc(C.title[S.mode].main)}</h1><p class="sub2">— ${esc(C.title[S.mode].sub)}</p>
     ${b.oneliner ? `<p class="lead" style="margin-top:8px">${esc(b.oneliner)}</p>` : ''}</div>
   ${monk(T('책에서 읽고 쓴 것을 여기서 맞춰 보고, 저울에 달고, 30초로 말해 보시게. 답은 알려 주지 않는다네.','책에서 읽고 쓴 것을 여기서 검증하고, 30초로 말해 보시게. 답은 주지 않는다네.'))}
-  <div class="row"><a class="btn fc" href="#${nx}">${started ? '이어서 하기' : '1단계 읽기부터 시작하기'}</a><a class="btn sub" href="#home">창업자 목록</a></div>
+  <div class="row"><a class="btn fc" href="#${nx}">${started ? '이어서 하기' : '1단계 읽기부터 시작하기'}</a><a class="btn sub" href="#home">처음 화면</a></div>
   <p class="small" style="margin-top:12px">책 남기기 쪽의 QR을 찍으면 이 앱의 창업자 목록이 열려요. 한 방에 15분 안팎이 걸리고, 하루에 한두 단계씩 해도 괜찮아요.</p></div>
   <div class="road">${STEPS.map(([k,n],i) => `<a href="#${k}" class="${S.done[k]?'done':''}"><span class="n">${S.done[k]?'✓':i+1}</span><span><b>${n}</b><span>${STEPDESC[k][0]}</span></span><span class="small">${pageOf(k)}</span></a>`).join('')}</div></div>`; };
 
@@ -449,7 +449,7 @@ R.stamps = () => `<h1>내 기록</h1><p class="lead">방의 여섯 단계를 마
   ${keptHTML()}`;
 
 R.reading = (id) => {
-  if (id === 'together') return `<p class="kick">읽을거리</p><h1>책과 앱 함께 쓰는 법</h1>
+  if (id === 'together') return `<p class="kick">책과 앱</p><h1>책과 앱 함께 쓰는 법</h1>
     <div class="read"><p>책은 <b>읽고 손으로 쓰는 곳</b>이고, 앱은 <b>맞춰 보고 소리 내어 말하는 곳</b>이에요. 둘은 똑같은 여섯 단계로 짜여 있어서, 책의 쪽 맨 위에 있는 단계 표시와 앱의 단계 띠가 서로 짝이에요. 책 없이 앱만 써도 끝까지 할 수 있어요.</p>
     <div class="tblw"><table><tr><th>단계</th><th>책에서</th><th>앱에서</th></tr>
     <tr><td><b>1 읽기</b></td><td>‘읽기 전에’에 내 생각을 한두 줄 적고, 이야기 세 쪽을 읽어요.</td><td>같은 질문에 답을 고르고 이야기를 다시 읽어요. 출처 링크도 열어 볼 수 있어요.</td></tr>
@@ -470,12 +470,12 @@ R.reading = (id) => {
     <tr><td><b class="cP">프렙 PREP</b> · 1부</td><td>사실과 생각 저울</td><td>사실 · 생각</td><td>증명이 누가 확인해도 같은 사실인가요, 내 생각인가요?</td></tr>
     <tr><td><b class="cA">아하 AWHA</b> · 2부</td><td>이해와 행동 저울</td><td>이해 · 행동</td><td>듣는 사람이 알아듣기만 하나요, 움직이게 되나요?</td></tr>
     <tr><td><b class="cC">크립 CRIB</b> · 3부</td><td>손실과 이익 저울</td><td>손실 · 이익</td><td>듣는 사람이 잃는 것과 얻는 것을 나누어 말했나요?</td></tr></table></div></div>
-    <div class="prevnext"><a class="btn sub" href="#lib">읽을거리 목록</a><a class="btn" href="#home">창업자 목록으로</a></div>`;
+    <div class="prevnext"><a class="btn sub" href="#lib">생각 서재 목록</a><a class="btn" href="#home">처음 화면으로</a></div>`;
   const i = READING.sections.findIndex(s => s.id === id);
-  if (i < 0) return `<h1>읽을거리</h1>${LV !== 'elem' ? '<p class="note2 small" style="margin:0 0 8px">지금 읽을거리는 초급 책에서 옮긴 것이에요. 중급과 고급 책의 읽을거리는 원고가 나오면 더해져요.</p>' : ''}<p class="lead">책의 서문과 삼장법사 이야기를 그대로 옮겼어요. 왜 말하기인지, 왜 삼지작법과 저울인지, 왜 창업자인지 궁금할 때 읽어 보세요.</p>
+  if (i < 0) return `<h1>생각 서재</h1>${LV !== 'elem' ? '<p class="note2 small" style="margin:0 0 8px">지금 생각 서재의 글은 초급 책에서 옮긴 것이에요. 중급과 고급 책의 글은 원고가 나오면 더해져요.</p>' : ''}<p class="lead">책의 서문과 삼장법사 이야기를 그대로 옮겼어요. 왜 말하기인지, 왜 삼지작법과 저울인지, 왜 창업자인지 궁금할 때 읽어 보세요.</p>
     ${readList()}<h2 style="margin-top:24px">책과 앱</h2><div class="rlist"><a href="#lib/together"><span class="n">★</span><span><b>책과 앱 함께 쓰는 법</b><span>여섯 단계를 책과 앱에서 어떻게 나눠 하는지</span></span><span class="small">처음이라면 여기부터</span></a></div>`;
   const s = READING.sections[i], pv = READING.sections[i-1], nx = READING.sections[i+1];
-  return `<div class="libw"><aside class="toc" aria-label="읽을거리 목차"><p class="kick">읽을거리</p>${READING.sections.map((x,j) => `<a href="#lib/${x.id}" class="${j===i?'on':''}" ${j===i?'aria-current="page"':''}>${j+1}. ${esc(x.title)}</a>`).join('')}<a href="#lib/together">★ 책과 앱 함께 쓰는 법</a></aside><article><p class="kick">읽을거리 ${i+1} / ${READING.sections.length} · ${esc(s.who)}</p><h1>${esc(s.title)}</h1><p class="lead">${esc(s.sub)}</p>
+  return `<div class="libw"><aside class="toc" aria-label="생각 서재 목차"><p class="kick">생각 서재</p>${READING.sections.map((x,j) => `<a href="#lib/${x.id}" class="${j===i?'on':''}" ${j===i?'aria-current="page"':''}>${j+1}. ${esc(x.title)}</a>`).join('')}<a href="#lib/together">★ 책과 앱 함께 쓰는 법</a></aside><article><p class="kick">생각 서재 ${i+1} / ${READING.sections.length} · ${esc(s.who)}</p><h1>${esc(s.title)}</h1><p class="lead">${esc(s.sub)}</p>
     <div class="read">${s.html.replace(/<table>/g,'<div class="tblw"><table>').replace(/<\/table>/g,'</table></div>')}</div>
     <div class="prevnext">${pv ? `<a class="btn sub" href="#lib/${pv.id}">← ${esc(pv.title)}</a>` : '<a class="btn sub" href="#lib">목록</a>'}${nx ? `<a class="btn" href="#lib/${nx.id}">${esc(nx.title)} →</a>` : '<a class="btn" href="#lib/together">책과 앱 함께 쓰는 법 →</a>'}</div></article></div>`;
 };
@@ -485,7 +485,7 @@ R.guide = () => {
   if (!adultOpen) {
     lockQ = lockQ || [6 + Math.floor(Math.random()*4), 7 + Math.floor(Math.random()*3)];
     return `<h1>길잡이 화면</h1><p class="lead">부모님, 선생님, 멘토처럼 곁에서 이끄는 분을 위한 화면이에요.</p><form class="card form" id="lock"><label>${lockQ[0]} × ${lockQ[1]} = ?<input type="text" inputmode="numeric" name="a" autocomplete="off"></label><div class="row"><button class="btn">열기</button></div><p class="small" id="lockmsg"></p></form>
-    <p class="small" style="margin-top:14px">책의 서문은 <a href="#lib">읽을거리</a>에서 잠금 없이 읽을 수 있어요.</p>`;
+    <p class="small" style="margin-top:14px">책의 서문은 <a href="#lib">생각 서재</a>에서 잠금 없이 읽을 수 있어요.</p>`;
   }
   const q = C.adult, sp = S.pre || {}, b = BK();
   return `<h1>길잡이 화면</h1><p class="lead">${esc(C.name)}의 방 · ${b.page ? `책 ${b.page}~${b.page+7}쪽` : '앱에만 있는 방'}</p>
@@ -514,10 +514,9 @@ function show(toTop) {
   else html = (R[k] || (k = 'home', R.home))();
   const inRoom = ROOMK.includes(k);
   document.body.dataset.form = inRoom ? C.form : '';
-  const grp = k === 'reading' ? 'nav-read' : k === 'stamps' ? 'navst' : k === 'guide' ? 'nav-guide' : 'nav-home';
+  const grp = k === 'reading' ? (arg === 'together' ? 'nav-tog' : 'nav-read') : k === 'stamps' ? 'navst' : k === 'guide' ? 'nav-guide' : 'nav-home';
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.id === grp));
   document.querySelectorAll('.lv button').forEach(b => { const on = b.dataset.lv === LV; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  document.getElementById('nav-home').textContent = inRoom ? '← 창업자 목록' : '창업자 목록';
   view.className = 'v-' + k; document.body.dataset.view = k; document.body.dataset.lv = LV;
   view.innerHTML = html;
   

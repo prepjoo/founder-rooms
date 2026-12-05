@@ -58,6 +58,26 @@ textarea{min-height:64px;resize:vertical}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
 .how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.55}.how b{display:block;font-size:15px}
 .mode{display:flex;gap:8px;margin:12px 0}.mode button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}.mode button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hright{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.lv{display:inline-flex;padding:3px;border-radius:999px;background:var(--card);border:1px solid var(--line)}
+.lv button{border:0;background:none;font:inherit;font-size:13.5px;font-weight:800;color:var(--quiet);padding:7px 13px;min-height:36px;border-radius:999px;cursor:pointer}
+.lv button.on{background:var(--cP);color:light-dark(#fff,#14181a)}
+.cover{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:8px;background:light-dark(#fff,#1d2326);border:1px solid var(--line);border-radius:22px;padding:30px 30px 0;overflow:hidden;margin-bottom:18px}
+.cover .bal{margin:0;font-size:15px;font-weight:900;letter-spacing:4px;color:var(--ink)}
+.cover .kick2{margin:2px 0 0;font-size:16px;font-weight:800;color:light-dark(#8E1B1B,#f08a80)}
+.cover .lvpill{display:inline-block;margin:24px 0 12px;padding:5px 18px;border-radius:999px;background:var(--cP);color:light-dark(#fff,#14181a);font-weight:900;font-size:16px}
+.cover h1{margin:0;color:var(--cP);font-size:clamp(28px,4.6vw,44px);line-height:1.22;font-weight:900;letter-spacing:-1px}
+.cover .rule{width:60px;height:4px;background:var(--cP);margin:18px 0 16px;border-radius:2px}
+.cover .promise2{margin:0 0 12px;color:var(--cP);font-size:18px;font-weight:900;line-height:1.5}
+.cover .blurb{margin:0 0 14px;font-size:15px;line-height:1.8}
+.cover .forms{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin-bottom:8px}.cover .forms .pill{font-size:14px;padding:4px 14px}.cover .forms .pill small{font-size:10.5px;letter-spacing:.5px;margin-left:3px}
+.cover .forms em{font-style:normal;font-size:13px;color:var(--quiet);margin-left:4px}
+.cover .lvnote{margin:6px 0 0;font-size:13.5px;color:var(--quiet)}
+.cover .motto{margin:18px 0 26px;font-size:13px;font-weight:700;color:light-dark(#8E1B1B,#f08a80)}
+.cover .monk{align-self:end;width:230px;height:auto;display:block}
+body[data-view=home] .tagline{visibility:hidden}
+.part .ph .picon{width:40px;height:40px;border-radius:50%;align-self:center}.part .ph .buddy{margin-left:auto;font-size:12.5px;color:var(--quiet)}
+@media(max-width:640px){.cover{grid-template-columns:minmax(0,1fr);padding:22px 20px 0}.cover .monk{width:150px;justify-self:end;margin-top:0}.cover .lvpill{margin-top:16px}.cover .motto{margin-bottom:6px}.hright{gap:6px}.lv button{padding:6px 10px;font-size:13px}}
 .part{margin:22px 0 0}.part .ph{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:6px;border-bottom:2.5px solid var(--fc)}
 .part .ph h2{margin:0;color:var(--fc);font-size:21px}.part .ph span{font-size:13.5px;color:var(--quiet)}
 .part .ask{margin:8px 0;font-size:14px}.pill{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--fc);color:var(--bg);font-weight:900;font-size:13.5px}
@@ -177,7 +197,7 @@ img,svg,audio,video{max-width:100%}
 </head>
 <body>
 <div class="wrap">
-<header><div><a href="#home" class="brand" aria-label="BALANCE 3 홈"><img src="logo.png" alt="" width="26" height="26">BALANCE&nbsp;3</a><p class="tagline">창업자처럼 말하기</p></div><nav class="nav" aria-label="메뉴"><a href="#home" id="nav-home">창업자 지도</a><a href="#lib" id="nav-read">읽을거리</a><a href="#stamps" id="navst">내 도장</a><a href="#guide" id="nav-guide">길잡이</a></nav></header>
+<header><div><a href="#home" class="brand" aria-label="BALANCE 3 홈"><img src="logo.png" alt="" width="26" height="26">BALANCE&nbsp;3</a><p class="tagline">AI시대 말하기의 기술</p></div><div class="hright"><div class="lv" role="group" aria-label="단계 고르기"><button type="button" data-lv="elem">초급</button><button type="button" data-lv="ms">중급</button><button type="button" data-lv="adv">고급</button></div><nav class="nav" aria-label="메뉴"><a href="#home" id="nav-home">창업자 목록</a><a href="#lib" id="nav-read">읽을거리</a><a href="#stamps" id="navst">내 도장</a><a href="#guide" id="nav-guide">길잡이</a></nav></div></header>
 <main id="view" aria-live="polite"></main>
 <p class="small" style="margin-top:32px">『삼장법사의 삼지작법으로 창업자처럼 말하기』(초급)와 짝인 앱이에요. 기록은 이 기기의 브라우저에만 남고, 녹음은 화면을 닫으면 사라져요.</p>
 </div>
@@ -212,7 +232,9 @@ const keyOf = id => `${id}-room-v1`;
 const migrate = v => { if (v && v.done) { const d = v.done; if (d.build) { d.find = true; d.read = true; } if (d.scale) { d.weigh = true; d.compare = true; } if (d.card) d.keep = true; delete d.build; delete d.scale; delete d.card; } return v; };
 const loadOf = id => { try { return migrate(JSON.parse(localStorage.getItem(keyOf(id)))) || null; } catch (e) { return null; } };
 const blank = mode => ({mode, done:{}, cards:[], stamps:{}});
-let S = blank('elem');
+let LV = 'elem'; try { LV = localStorage.getItem('founder-rooms-level') || 'elem'; } catch (e) {}
+const modeOf = v => v === 'elem' ? 'elem' : 'ms';
+let S = blank(modeOf(LV));
 { const v = loadOf(CUR); if (v) S = Object.assign(S, v); }
 const save = () => { try { localStorage.setItem(keyOf(CUR), JSON.stringify(S)); localStorage.setItem('founder-rooms-cur', CUR); } catch (e) {} };
 const takes = [];
@@ -242,18 +264,26 @@ function monk(t) { return `<div class="monk"><div class="face" aria-hidden="true
 const scenes = () => L().story.map((s,i) => `<div class="scene"><h3>${i+1}. ${esc(s.title || '')}</h3><p>${esc(s.text)}</p></div>`).join('');
 
 const R = {};
+const BUDDY = {PREP:['저팔계','palgye'], AHWA:['손오공','ogong'], CRIB:['사오정','ojeong']};
 R.home = () => {
   const by = p => ROSTER.founders.filter(f => f.part === p.name && ALL[f.id]);
   const nb = ROSTER.founders.filter(f => f.book).length, na = ROSTER.founders.length - nb;
-  return `<div class="hero"><div><p class="kick">BALANCE 3 · AI시대 말하기의 기술</p>
-  <h1>창업자처럼 말하기</h1>
-  <p class="promise">인공지능이 답을 대신 써 주는 시대,<br>내 생각을 내 말로.</p></div><img src="char/think.webp" alt="저울을 든 캐릭터가 생각하는 모습"></div>
+  const LVN = {elem:'초급', ms:'중급', adv:'고급'}[LV];
+  const note = LV === 'ms' ? '중급 원고는 허사비스·정주영·이병철의 방에 준비되어 있어요. 다른 방은 초급 내용으로 열려요.' : LV === 'adv' ? '고급(대학생·취업 준비생, 면접과 꼬리 질문)은 준비 중이에요. 지금은 중급 원고로 열려요.' : '';
+  return `<section class="cover" aria-label="책 표지"><div><p class="bal">BALANCE 3</p><p class="kick2">AI시대 말하기의 기술</p>
+  <span class="lvpill">${LVN}</span>
+  <h1>삼장법사의 삼지작법으로<br>창업자처럼 말하기</h1><div class="rule"></div>
+  <p class="promise2">인공지능이 답을 대신 써 주는 시대,<br>내 생각을 내 말로 설명하는 아이로.</p>
+  <p class="blurb">생각과 글이 사라지는 AI 시대, 이제는 <b>문제를 정의</b>하고 <b>말로 증명</b>하는 힘이 필요해요. 세상을 바꾼 창업자의 <b>생각과 선택</b>을 <b>삼지작법</b> 네 칸으로 읽고, 내 아이디어를 30초로 말해 봐요.</p>
+  <div class="forms">${['PREP','AHWA','CRIB'].map(k => `<span class="pill f${k[0]}">${FORMS[k].ko}<small>${FORMS[k].en}</small></span>`).join('')}<em>세 가지 삼지작법 · 세 개의 저울</em></div>
+  ${note ? `<p class="lvnote">${note}</p>` : ''}
+  <p class="motto">삼지작법, 말잘러 삼장법사의 생존논리</p></div>
+  <img class="monk" src="char/samjang.webp" alt="저울 지팡이를 든 삼장법사"></section>
+  <h2 id="list" style="margin:26px 0 4px">창업자 목록</h2>
   <p class="lead">책에 나오는 창업자 ${nb}명의 방과, 앱에만 있는 방 ${na}개가 있어요. 방마다 책과 똑같은 여섯 단계(읽기 · 찾기 · 견주기 · 달기 · 말하기 · 남기기)를 걸어요.</p>
-  <div class="how"><div><b>① 책으로 읽고 써요</b>창업자 이야기를 읽고 네 칸을 손으로 적어요.</div><div><b>② 앱으로 맞춰 봐요</b>블록 조립과 저울로 내 답을 확인해요.</div><div><b>③ 소리 내어 말해요</b>30초로 말하고 경험카드와 도장을 남겨요.</div></div>
+  <div class="how"><div><b>① 책으로 읽고 써요</b>창업자 이야기를 읽고 네 칸을 손으로 적어요.</div><div><b>② 앱으로 맞춰 봐요</b>찾기 · 견주기 · 달기로 내 답을 확인해요.</div><div><b>③ 소리 내어 말해요</b>30초로 말하고 경험카드와 도장을 남겨요.</div></div>
   <div class="row"><a class="btn sub" href="#lib/together">책과 앱 함께 쓰는 법</a><a class="btn sub" href="#lib">읽을거리</a></div>
-  <div class="mode" role="group" aria-label="단계 고르기"><button data-mode="elem" class="${S.mode==='elem'?'on':''}">초급</button><button data-mode="ms" class="${S.mode==='ms'?'on':''}">중급</button></div>
-  ${S.mode==='ms' ? '<p class="small">중급 원고는 허사비스·정주영·이병철의 방만 준비되어 있어요. 다른 방은 중급을 골라도 초급 내용으로 열려요.</p>' : ''}
-  ${ROSTER.parts.map(p => `<section class="part f${p.key[0]}"><div class="ph"><h2>${esc(p.name)}</h2><span>${esc(p.use)}${p.page ? ` · 책 ${p.page}쪽` : ''}</span></div>
+  ${ROSTER.parts.map(p => `<section class="part f${p.key[0]}"><div class="ph"><h2>${esc(p.name)}</h2><span>${esc(p.use)}${p.page ? ` · 책 ${p.page}쪽` : ''}</span><span class="buddy">길동무 ${BUDDY[p.key][0]}</span><img class="picon" src="char/${BUDDY[p.key][1]}_icon.webp" alt=""></div>
     <p class="ask"><span class="pill">${esc(p.ko)} ${FORMS[p.key].en}</span> ${esc(p.ask)}에 답하는 말 · <b>${esc(p.scale)} 저울</b></p>
     <div class="rooms">${by(p).map(f => { const D = ALL[f.id], n = doneN(f.id); return `<a class="roomtile" href="#room" data-room="${f.id}"><b>${esc(f.name)}</b><em>${esc(D.title[S.mode].main)}</em><span>${esc(f.co)}</span><span class="meta"><span>${f.book ? `책 ${f.page}쪽` : '앱에만 있는 방'}</span><span class="dots" aria-label="여섯 단계 가운데 ${n}단계 마침">${STEPS.map((_,i) => `<i class="${i<n?'on':''}"></i>`).join('')}</span></span></a>`; }).join('')}</div></section>`).join('')}
   <h2 style="margin-top:28px">읽을거리</h2><p class="lead">책의 서문과 삼장법사 이야기를 앱에서도 읽을 수 있어요.</p>${readList(3)}
@@ -267,8 +297,8 @@ R.room = () => { const b = BK(), p = partInfo(C.id), started = Object.keys(S.don
     <h1>${esc(C.title[S.mode].main)}</h1><p class="sub2">— ${esc(C.title[S.mode].sub)}</p>
     ${b.oneliner ? `<p class="lead" style="margin-top:8px">${esc(b.oneliner)}</p>` : ''}</div>
   ${monk(T('책에서 읽고 쓴 것을 여기서 맞춰 보고, 저울에 달고, 30초로 말해 보시게. 답은 알려 주지 않는다네.','책에서 읽고 쓴 것을 여기서 검증하고, 30초로 말해 보시게. 답은 주지 않는다네.'))}
-  <div class="row"><a class="btn fc" href="#${nx}">${started ? '이어서 하기' : '1단계 읽기부터 시작하기'}</a><a class="btn sub" href="#home">창업자 지도</a></div>
-  <p class="small" style="margin-top:12px">책 남기기 쪽의 QR을 찍으면 이 앱의 지도가 열려요. 한 방에 15분 안팎이 걸리고, 하루에 한두 단계씩 해도 괜찮아요.</p></div>
+  <div class="row"><a class="btn fc" href="#${nx}">${started ? '이어서 하기' : '1단계 읽기부터 시작하기'}</a><a class="btn sub" href="#home">창업자 목록</a></div>
+  <p class="small" style="margin-top:12px">책 남기기 쪽의 QR을 찍으면 이 앱의 창업자 목록이 열려요. 한 방에 15분 안팎이 걸리고, 하루에 한두 단계씩 해도 괜찮아요.</p></div>
   <div class="road">${STEPS.map(([k,n],i) => `<a href="#${k}" class="${S.done[k]?'done':''}"><span class="n">${S.done[k]?'✓':i+1}</span><span><b>${n}</b><span>${STEPDESC[k][0]}</span></span><span class="small">${pageOf(k)}</span></a>`).join('')}</div></div>`; };
 
 R.read = () => { const b = BK(), pre = b.pre, sp = S.pre || {};
@@ -432,7 +462,7 @@ R.reading = (id) => {
     <h3>이렇게 해 보세요</h3>
     <ul><li><b>책이 먼저, 앱이 다음.</b> 책에서 한 단계를 하고 나서 앱의 같은 단계를 열어 맞춰 보세요. 앱 화면 오른쪽 위에 그 단계가 책 몇 쪽인지 적혀 있어요.</li>
     <li><b>하루에 한두 단계.</b> 창업자 한 명을 일주일에 걸쳐 천천히 해도 좋아요. 앱은 어디까지 했는지 기억해요.</li>
-    <li><b>QR로 바로 오기.</b> 책 남기기 쪽의 QR을 찍으면 이 앱의 창업자 지도가 열려요.</li>
+    <li><b>QR로 바로 오기.</b> 책 남기기 쪽의 QR을 찍으면 이 앱의 창업자 목록이 열려요.</li>
     <li><b>앱에만 있는 방.</b> 책에 없는 창업자의 방도 있어요. 책을 다 한 뒤에 더 연습할 때 써요. 방은 앞으로도 더해져요.</li>
     <li><b>기록은 이 기기에만.</b> 적은 글과 도장은 이 기기의 브라우저에만 남고, 녹음은 화면을 닫으면 사라져요.</li></ul>
     <h3>함께 읽는 어른께</h3>${READING.together}
@@ -441,7 +471,7 @@ R.reading = (id) => {
     <tr><td><b class="cP">프렙 PREP</b> · 1부</td><td>사실과 생각 저울</td><td>사실 · 생각</td><td>증명이 누가 확인해도 같은 사실인가요, 내 생각인가요?</td></tr>
     <tr><td><b class="cA">아하 AWHA</b> · 2부</td><td>이해와 행동 저울</td><td>이해 · 행동</td><td>듣는 사람이 알아듣기만 하나요, 움직이게 되나요?</td></tr>
     <tr><td><b class="cC">크립 CRIB</b> · 3부</td><td>손실과 이익 저울</td><td>손실 · 이익</td><td>듣는 사람이 잃는 것과 얻는 것을 나누어 말했나요?</td></tr></table></div></div>
-    <div class="prevnext"><a class="btn sub" href="#lib">읽을거리 목록</a><a class="btn" href="#home">창업자 지도로</a></div>`;
+    <div class="prevnext"><a class="btn sub" href="#lib">읽을거리 목록</a><a class="btn" href="#home">창업자 목록으로</a></div>`;
   const i = READING.sections.findIndex(s => s.id === id);
   if (i < 0) return `<p class="kick">BALANCE 3</p><h1>읽을거리</h1><p class="lead">책의 서문과 삼장법사 이야기를 그대로 옮겼어요. 왜 말하기인지, 왜 삼지작법과 저울인지, 왜 창업자인지 궁금할 때 읽어 보세요.</p>
     ${readList()}<h2 style="margin-top:24px">책과 앱</h2><div class="rlist"><a href="#lib/together"><span class="n">★</span><span><b>책과 앱 함께 쓰는 법</b><span>여섯 단계를 책과 앱에서 어떻게 나눠 하는지</span></span><span class="small">처음이라면 여기부터</span></a></div>`;
@@ -487,8 +517,9 @@ function show(toTop) {
   document.body.dataset.form = inRoom ? C.form : '';
   const grp = k === 'reading' ? 'nav-read' : k === 'stamps' ? 'navst' : k === 'guide' ? 'nav-guide' : 'nav-home';
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.id === grp));
-  document.getElementById('nav-home').textContent = inRoom ? '← 창업자 지도' : '창업자 지도';
-  view.className = 'v-' + k;
+  document.querySelectorAll('.lv button').forEach(b => { const on = b.dataset.lv === LV; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  document.getElementById('nav-home').textContent = inRoom ? '← 창업자 목록' : '창업자 목록';
+  view.className = 'v-' + k; document.body.dataset.view = k;
   view.innerHTML = html;
   const st = document.getElementById('navst'); if (st) st.textContent = T('내 도장','내 기록');
   if (k !== 'speak') stopAll();
@@ -573,7 +604,8 @@ function endTake() {
 
 
 addEventListener('hashchange', () => show(true));
-try { const q = new URLSearchParams(location.search); if (q.get('lv') === 'm') S.mode = 'ms'; if (q.get('f') && ALL[q.get('f')] && !location.hash) location.replace('#room'); } catch (e) {}
+document.querySelector('.lv').addEventListener('click', e => { const b = e.target.closest('button[data-lv]'); if (!b) return; LV = b.dataset.lv; try { localStorage.setItem('founder-rooms-level', LV); } catch (er) {} S.mode = modeOf(LV); build = null; sift = null; chose = null; storyOpen = false; save(); show(); });
+try { const q = new URLSearchParams(location.search); if (q.get('lv') === 'm') LV = 'ms'; S.mode = modeOf(LV); if (q.get('f') && ALL[q.get('f')] && !location.hash) location.replace('#room'); } catch (e) {}
 show(true);
 }
 </script>

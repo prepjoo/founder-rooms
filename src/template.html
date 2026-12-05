@@ -107,7 +107,7 @@ u{text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline
 .pan h3{margin:0 0 4px;font-size:15px;color:var(--gold)}.pan .chip{display:block;font-size:14px;padding:4px 8px;margin:4px 0;border-radius:8px;background:var(--tA)}
 .sents{display:grid;gap:8px}.sent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .sent .row button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:700}.sent .row button.on{background:var(--ok);border-color:var(--ok);color:#fff}
-.sub{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:19px;font-weight:900;margin:24px 0 8px}.scale{background:var(--gold);color:#fff;padding:3px 14px;border-radius:999px;font-size:15px;font-weight:900}
+.subh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:19px;font-weight:900;margin:24px 0 8px}.scale{background:var(--gold);color:#fff;padding:3px 14px;border-radius:999px;font-size:15px;font-weight:900}
 .opts{display:grid;gap:8px}.opts button{text-align:left;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 12px;cursor:pointer}
 .opts button.right{border-color:var(--ok);border-width:2px}.opts button.wrong{border-color:var(--red)}
 /* 말하기 */
@@ -134,6 +134,43 @@ u{text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline
 .prevnext{display:flex;justify-content:space-between;gap:8px;margin-top:22px}
 details summary{cursor:pointer;font-weight:700;padding:6px 0}
 @media(max-width:600px){.slot,.fix div,.prompts label{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.hero img{width:104px;justify-self:center;grid-row:1}.how,.read .three,.two{grid-template-columns:minmax(0,1fr)}.pans{gap:8px}}
+/* 반응형 */
+.btn{font-size:15.5px;line-height:1.35;text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:0 28px}
+.toc{display:none}
+img,svg,audio,video{max-width:100%}
+@media(max-width:640px){
+  header{margin-bottom:10px}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:light-dark(rgba(255,253,248,.96),rgba(29,35,38,.96));border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+  .nav a{justify-content:center;border:0;border-radius:12px;font-size:13px;padding:6px 2px;min-height:46px;text-align:center;line-height:1.25}
+  .nav a.on{background:var(--ink);color:var(--bg)}
+  .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  h1{font-size:clamp(25px,7.4vw,32px)}
+  .row.end .btn,.prevnext .btn{flex:1 1 auto}
+  .prevnext{flex-direction:column-reverse}
+}
+@media(max-width:360px){.steps{gap:3px}.steps a{font-size:11.5px;padding:6px 0}.crumb{font-size:12px}.road a{grid-template-columns:30px minmax(0,1fr)}.road a>.small{display:none}}
+@media(min-width:641px) and (max-width:899px){.wrap{max-width:820px}.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:900px){
+  .wrap{max-width:1160px;padding-left:32px;padding-right:32px}
+  .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  .split>.stick{position:sticky;top:14px}
+  .v-room .split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 40px}.v-room .road{margin-top:4px}
+  .v-read,.v-compare,.v-keep,.v-guide,.v-stamps{max-width:820px;margin:0 auto}
+  .v-read .steps,.v-compare .steps,.v-keep .steps{max-width:820px}
+  .v-home .rooms{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .v-home .hero{grid-template-columns:minmax(0,1fr) 170px}.v-home .hero img{width:170px}
+  .v-home .rlist{grid-template-columns:repeat(3,minmax(0,1fr))}.v-home .rlist a{grid-template-columns:34px minmax(0,1fr)}.v-home .rlist a>.small{display:none}
+  .v-reading .libw{display:grid;grid-template-columns:230px minmax(0,760px);gap:44px;justify-content:center}
+  .toc{display:flex;flex-direction:column;gap:2px;position:sticky;top:14px;align-self:start}
+  .toc a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--quiet);font-size:14px;line-height:1.4}
+  .toc a:hover{background:var(--card)}.toc a.on{background:var(--ink);color:var(--bg);font-weight:700}
+  .v-reading>h1,.v-reading>.kick,.v-reading>.lead,.v-reading>.rlist,.v-reading>h2,.v-reading>.read,.v-reading>.prevnext{max-width:820px;margin-left:auto;margin-right:auto}
+  .v-speak .clock{width:200px}
+  .v-home .mode,.v-room .mode{max-width:360px}
+}
+@media(min-width:1200px){.v-home .rooms{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(hover:hover){.roomtile:hover,.road a:hover,.rlist a:hover{border-color:var(--fc);transform:translateY(-1px)}.roomtile,.road a,.rlist a{transition:transform .15s,border-color .15s}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .tilt{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
 </style>
@@ -224,15 +261,15 @@ R.home = () => {
 };
 const readList = n => `<div class="rlist">${READING.sections.slice(0, n || 99).map((s,i) => `<a href="#lib/${s.id}"><span class="n">${i+1}</span><span><b>${esc(s.title)}</b><span>${esc(s.sub)}</span></span><span class="small">${esc(s.who)}</span></a>`).join('')}</div>`;
 R.room = () => { const b = BK(), p = partInfo(C.id), started = Object.keys(S.done).length, nx = (STEPS.find(([k]) => !S.done[k]) || STEPS[0])[0];
-  return `<div class="fhero"><p class="crumb" style="margin:0"><span><b>${esc(p.name || '')}</b> · ${FM().ko} ${FM().en}</span><span class="pg">${b.page ? `책 ${b.page}~${b.page+7}쪽` : '앱에만 있는 방'}</span></p>
+  return `<div class="split"><div><div class="fhero"><p class="crumb" style="margin:0"><span><b>${esc(p.name || '')}</b> · ${FM().ko} ${FM().en}</span><span class="pg">${b.page ? `책 ${b.page}~${b.page+7}쪽` : '앱에만 있는 방'}</span></p>
     <p class="co"><span class="pill">${esc(C.company)}</span>${C.year}년 · ${esc(C.country)} · ${esc(C.field)}</p>
     <p style="margin:6px 0 0;font-weight:900;color:var(--quiet)">${esc(C.name)}</p>
     <h1>${esc(C.title[S.mode].main)}</h1><p class="sub2">— ${esc(C.title[S.mode].sub)}</p>
     ${b.oneliner ? `<p class="lead" style="margin-top:8px">${esc(b.oneliner)}</p>` : ''}</div>
   ${monk(T('책에서 읽고 쓴 것을 여기서 맞춰 보고, 저울에 달고, 30초로 말해 보시게. 답은 알려 주지 않는다네.','책에서 읽고 쓴 것을 여기서 검증하고, 30초로 말해 보시게. 답은 주지 않는다네.'))}
-  <div class="road">${STEPS.map(([k,n],i) => `<a href="#${k}" class="${S.done[k]?'done':''}"><span class="n">${S.done[k]?'✓':i+1}</span><span><b>${n}</b><span>${STEPDESC[k][0]}</span></span><span class="small">${pageOf(k)}</span></a>`).join('')}</div>
   <div class="row"><a class="btn fc" href="#${nx}">${started ? '이어서 하기' : '1단계 읽기부터 시작하기'}</a><a class="btn sub" href="#home">창업자 지도</a></div>
-  <p class="small" style="margin-top:12px">책 남기기 쪽의 QR을 찍으면 이 앱의 지도가 열려요. 한 방에 15분 안팎이 걸리고, 하루에 한두 단계씩 해도 괜찮아요.</p>`; };
+  <p class="small" style="margin-top:12px">책 남기기 쪽의 QR을 찍으면 이 앱의 지도가 열려요. 한 방에 15분 안팎이 걸리고, 하루에 한두 단계씩 해도 괜찮아요.</p></div>
+  <div class="road">${STEPS.map(([k,n],i) => `<a href="#${k}" class="${S.done[k]?'done':''}"><span class="n">${S.done[k]?'✓':i+1}</span><span><b>${n}</b><span>${STEPDESC[k][0]}</span></span><span class="small">${pageOf(k)}</span></a>`).join('')}</div></div>`; };
 
 R.read = () => { const b = BK(), pre = b.pre, sp = S.pre || {};
   return `${steps('read')}<h2>이야기 읽기</h2>
@@ -268,11 +305,11 @@ R.find = () => {
   ${monk(T('블록을 누르면 빈칸에 차례로 들어간다네. 칸에 들어간 블록을 누르면 다시 빠지지. 함정 블록 넷이 섞여 있으니 잘 살피시게.','블록을 누르면 빈칸에 차례로 들어가네. 함정 블록 넷이 섞여 있으니, 칸마다 어느 질문의 답인지 따져 보시게.'))}
   <div class="row" style="margin-bottom:10px"><button class="btn sub" id="story" aria-expanded="${storyOpen}">${storyOpen ? '이야기 닫기' : '이야기 다시 보기'}</button></div>
   ${storyOpen ? `<div class="card storybody" style="margin-bottom:14px">${scenes()}</div>` : ''}
-  <div class="slots">${g.slots.map((p,i) => `<div class="slot ${res ? (res[i]?'ok':'bug') : ''}"><b>${CELLS[i]}</b><div class="in ${p!==null?'full':''}" ${p!==null?`role="button" tabindex="0" data-out="${i}"`:''}>${res ? `<span class="tag ${res[i]?'ok':'bug'}">${res[i]?'OK':'버그'}</span>` : ''}${p!==null ? esc(g.pool[p].t) : CUE[i]}</div></div>`).join('')}</div>
+  <div class="split"><div class="stick"><div class="slots">${g.slots.map((p,i) => `<div class="slot ${res ? (res[i]?'ok':'bug') : ''}"><b>${CELLS[i]}</b><div class="in ${p!==null?'full':''}" ${p!==null?`role="button" tabindex="0" data-out="${i}"`:''}>${res ? `<span class="tag ${res[i]?'ok':'bug'}">${res[i]?'OK':'버그'}</span>` : ''}${p!==null ? esc(g.pool[p].t) : CUE[i]}</div></div>`).join('')}</div></div><div>
   <div class="box" aria-label="블록 상자">${g.pool.map((x,i) => `<button class="blk" data-in="${i}" ${g.slots.includes(i)||all?'disabled':''}>${esc(x.t)}</button>`).join('')}</div>
   <div class="row" style="margin-top:14px"><button class="btn gold" id="check">논리 체크</button><button class="btn sub" id="reset">다시하기</button>${g.checked && !all ? `<button class="btn sub" id="hint">${g.hint<2?'힌트 '+(g.hint+1):'풀이 보기'}</button>` : ''}</div>
   ${notes.length ? `<div class="note"><b>논리 체크 결과</b><ul>${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>${g.hint ? `<p><b>${g.hint<3?'힌트':'풀이'}</b><br>${g.hint<3 ? b.map((x,i) => res[i] ? '' : `${CELLS[i]}: ${esc(x.hint[g.hint-1])}`).filter(Boolean).join('<br>') : b.map((x,i)=>`${CELLS[i]}: ${esc(x.right)}`).join('<br>')}</p>` : ''}</div>` : ''}
-  ${all ? `<div class="note" style="border-color:var(--ok)"><div class="row"><img class="mascot" src="char/joy.webp" alt="기뻐하는 저울 캐릭터"><div><b>버그 없음!</b><br>${T(`${C.short}의 ${FM().ko} 네 칸을 다 찾았어요. 이제 삼장법사의 네 칸과 견주어 봐요.`,`${C.short}의 ${FM().ko}를 조립했다. 삼장법사의 네 칸과 견주자.`)}</div></div></div>${next('compare','3단계 견주기로')}` : ''}`;
+  ${all ? `<div class="note" style="border-color:var(--ok)"><div class="row"><img class="mascot" src="char/joy.webp" alt="기뻐하는 저울 캐릭터"><div><b>버그 없음!</b><br>${T(`${C.short}의 ${FM().ko} 네 칸을 다 찾았어요. 이제 삼장법사의 네 칸과 견주어 봐요.`,`${C.short}의 ${FM().ko}를 조립했다. 삼장법사의 네 칸과 견주자.`)}</div></div></div>${next('compare','3단계 견주기로')}` : ''}</div></div>`;
 };
 
 R.compare = () => { const b = BK(), sp = S.pre || {}, ag = S.again || [];
@@ -301,14 +338,14 @@ R.weigh = () => {
   const ch = C.choose[S.mode];
   return `${steps('weigh')}<h2>저울에 달기</h2>
   ${monk(T(`이번에는 ${C.scales.form} 저울일세. 저울은 점수를 매기지 않는다네. 어느 접시가 비었는지만 알려 주지. 네 문장을 두 접시에 나눠 보시게.`,`${C.scales.form} 저울일세. 한쪽 접시만 채운 말은 남을 움직이지 못하네. 네 문장을 나누어 보시게.`))}
-  <h3 class="sub"><span class="scale">${esc(C.scales.form)} 저울</span>${T(...(SCALEQ[C.scales.form] || ['','']))}</h3>
+  <div class="split"><div class="stick"><h3 class="subh"><span class="scale">${esc(C.scales.form)} 저울</span>${T(...(SCALEQ[C.scales.form] || ['','']))}</h3>
   ${beam(fact, op)}
   <div class="pans"><div class="pan"><h3>${C.pans[0]}</h3>${it.map((x,i) => sift.pick[i]===true ? `<span class="chip">${esc(x.text)}</span>` : '').join('')}</div><div class="pan"><h3>${C.pans[1]}</h3>${it.map((x,i) => sift.pick[i]===false ? `<span class="chip">${esc(x.text)}</span>` : '').join('')}</div></div>
-  <div class="sents">${it.map((x,i) => `<div class="sent"><span>${esc(x.text)}${sift.checked ? (sift.pick[i]===x.fact ? ' <span class="tag ok">OK</span>' : ' <span class="tag bug">다시</span>') : ''}</span><div class="row"><button data-sift="${i}:1" class="${sift.pick[i]===true?'on':''}" aria-pressed="${sift.pick[i]===true}">${C.pans[0]}</button><button data-sift="${i}:0" class="${sift.pick[i]===false?'on':''}" aria-pressed="${sift.pick[i]===false}">${C.pans[1]}</button></div></div>`).join('')}</div>
+  </div><div><div class="sents">${it.map((x,i) => `<div class="sent"><span>${esc(x.text)}${sift.checked ? (sift.pick[i]===x.fact ? ' <span class="tag ok">OK</span>' : ' <span class="tag bug">다시</span>') : ''}</span><div class="row"><button data-sift="${i}:1" class="${sift.pick[i]===true?'on':''}" aria-pressed="${sift.pick[i]===true}">${C.pans[0]}</button><button data-sift="${i}:0" class="${sift.pick[i]===false?'on':''}" aria-pressed="${sift.pick[i]===false}">${C.pans[1]}</button></div></div>`).join('')}</div>
   <div class="row end" style="margin-top:12px"><button class="btn okc" id="siftcheck" ${sift.pick.includes(null)?'disabled':''}>확인</button></div>
-  ${sift.checked && !right ? `<div class="note"><div class="row"><img class="mascot" src="char/think.webp" alt="생각하는 저울 캐릭터"><span>${T(...(SCALEHINT[C.scales.form] || ['','']))}</span></div></div>` : ''}
+  ${sift.checked && !right ? `<div class="note"><div class="row"><img class="mascot" src="char/think.webp" alt="생각하는 저울 캐릭터"><span>${T(...(SCALEHINT[C.scales.form] || ['','']))}</span></div></div>` : ''}</div></div>
   ${right ? `<div class="note" style="border-color:var(--ok)"><b>두 접시가 다 찼어요.</b> ${esc(C.scaleNote[S.mode])}</div>
-  <h3 class="sub">고른 것과 버린 것</h3>
+  <h3 class="subh">고른 것과 버린 것</h3>
   <p class="lead" style="margin:0 0 8px">${T(`${C.short}${C.josa} 고른 것과 버린 것이 무엇인지 생각해 보세요. 인공지능 시대에는 무엇을 고르고 무엇을 버릴지 정하는 기준이 매우 중요해져요.`,`${C.short}${C.josa} 고른 것과 버린 것이 무엇인지 생각해 보자. 인공지능 시대에는 선택의 기준이 매우 중요한 가치가 된다.`)}</p>
   <p style="margin:0 0 6px"><b>고른 길</b> ${esc(L().choose.chosen)}</p>
   <p style="margin:0 0 6px"><b>${esc(ch.q)}</b></p>
@@ -324,7 +361,7 @@ R.speak = () => {
   const n = takes.length, timed = n >= 1, pk = S.pick || {};
   return `${steps('speak')}<h2>내 아이디어 말하기</h2>
   <p class="intro">${T(`이번에는 내 차례예요. ${C.short}${C.josa} 처음 아이디어를 말로 꺼냈듯, 나도 내 아이디어를 ${FM().ko} 네 칸으로 짜서 소리 내어 말해 봐요. 글은 인공지능이 대신 써 줄 수 있어도, 마주 앉아 하는 말은 내가 해야 해요.`,`이번에는 내 차례다. 내 아이디어를 ${FM().ko} 네 칸으로 짜서 소리 내어 말한다.`)}</p>
-  <div class="sec3"><h3>첫째, 아이디어를 골라요</h3>
+  <div class="split"><div><div class="sec3"><h3>첫째, 아이디어를 골라요</h3>
     <p class="small" style="margin:0 0 8px"><b>묻기 전에 목적부터.</b> ${FM().purpose} 인공지능은 묻는 만큼 답해요. 예시 ${FM().ex} 인공지능 서비스는 대부분 만 13세가 넘어야 혼자 쓸 수 있으니 어른과 함께 물어보세요.</p>
     <div class="form"><label>나는 무엇을 하려고 묻나요?<input type="text" data-s="pick.purpose" value="${esc(pk.purpose)}"></label>
     <label>고른 것<input type="text" data-s="pick.chosen" value="${esc(pk.chosen)}"></label>
@@ -333,7 +370,7 @@ R.speak = () => {
     <p class="small" style="margin:0">책 말하기 쪽에 쓴 네 칸을 옮겨 적거나, 낱말만 적어 두어도 돼요. 말할 때 이 낱말을 보면서 해요.</p>
     <div class="prompts">${CELLS.map((c,i) => `<label><b>${c}</b><input type="text" data-p="${i}" placeholder="${CUE[i]}" value="${esc((S.prompts||[])[i]||'')}"></label>`).join('')}</div>
     <p class="small" style="margin:0"><b class="scale" style="font-size:12.5px">${esc(C.scales.form)} 저울</b> ${FM().chk}</p></div>
-  <div class="sec3"><h3>셋째, 소리 내어 말하고 들어 봐요</h3>
+  </div><div class="stick"><div class="sec3"><h3>셋째, 소리 내어 말하고 들어 봐요</h3>
     <p class="small" style="margin:0">처음에는 시간을 재지 않고, 두 번째부터 30초 안에 말해요.</p>
     <div class="clock"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="var(--fc)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="${timed?0:276.5}"/></svg><div class="t"><div><strong id="sec">${timed?30:0}</strong><br><span id="cap">${timed?'초 남음':'시간 재지 않아요'}</span></div></div></div>
     <div class="cue" id="cue">${FM().said.map(c => `<div>${c}</div>`).join('')}</div>
@@ -342,7 +379,7 @@ R.speak = () => {
     <div class="row" style="justify-content:center"><label class="btn sub">녹음 파일 올리기<input type="file" accept="audio/*" capture="user" id="file" hidden></label></div>
     <div class="takes">${takes.map((k,i) => `<div class="take"><b>${i+1}번째</b><span class="small">${k.sec ? k.sec+'초' : '시간 기록 없음'}</span>${k.url ? `<audio controls src="${k.url}"></audio>` : '<span class="small">녹음 없음</span>'}</div>`).join('')}</div>
     <p class="small" style="margin:12px 0 4px">가족이나 친구 한 명에게도 말해 보고, 들은 사람에게 물어보세요.</p><div class="asks">${LISTEN.map(q => `<span>“${q}”</span>`).join('')}</div>
-    <label class="small" style="display:block;margin-top:12px;font-weight:700"><b style="color:var(--ink)">크리에이터처럼.</b> 이 말을 영상이나 글로 많은 사람에게 내놓는다면, 첫 문장을 어떻게 시작할까요?<input type="text" data-s="first" value="${esc(S.first)}"></label></div>
+    <label class="small" style="display:block;margin-top:12px;font-weight:700"><b style="color:var(--ink)">크리에이터처럼.</b> 이 말을 영상이나 글로 많은 사람에게 내놓는다면, 첫 문장을 어떻게 시작할까요?<input type="text" data-s="first" value="${esc(S.first)}"></label></div></div></div>
   ${n >= 2 ? `<div class="note">${T('두 번 말해 봤어요. 두 번째가 더 짧고 또렷했나요? 네 칸을 다 말했나요?','두 녹음을 견주자. 네 칸을 다 말했나? 한쪽 접시만 채우지 않았나?')}</div>${next('keep','6단계 남기기로')}` : ''}`;
 };
 
@@ -407,9 +444,9 @@ R.reading = (id) => {
   if (i < 0) return `<p class="kick">BALANCE 3</p><h1>읽을거리</h1><p class="lead">책의 서문과 삼장법사 이야기를 그대로 옮겼어요. 왜 말하기인지, 왜 삼지작법과 저울인지, 왜 창업자인지 궁금할 때 읽어 보세요.</p>
     ${readList()}<h2 style="margin-top:24px">책과 앱</h2><div class="rlist"><a href="#lib/together"><span class="n">★</span><span><b>책과 앱 함께 쓰는 법</b><span>여섯 단계를 책과 앱에서 어떻게 나눠 하는지</span></span><span class="small">처음이라면 여기부터</span></a></div>`;
   const s = READING.sections[i], pv = READING.sections[i-1], nx = READING.sections[i+1];
-  return `<p class="kick">읽을거리 ${i+1} / ${READING.sections.length} · ${esc(s.who)}</p><h1>${esc(s.title)}</h1><p class="lead">${esc(s.sub)}</p>
+  return `<div class="libw"><aside class="toc" aria-label="읽을거리 목차"><p class="kick">읽을거리</p>${READING.sections.map((x,j) => `<a href="#lib/${x.id}" class="${j===i?'on':''}" ${j===i?'aria-current="page"':''}>${j+1}. ${esc(x.title)}</a>`).join('')}<a href="#lib/together">★ 책과 앱 함께 쓰는 법</a></aside><article><p class="kick">읽을거리 ${i+1} / ${READING.sections.length} · ${esc(s.who)}</p><h1>${esc(s.title)}</h1><p class="lead">${esc(s.sub)}</p>
     <div class="read">${s.html.replace(/<table>/g,'<div class="tblw"><table>').replace(/<\/table>/g,'</table></div>')}</div>
-    <div class="prevnext">${pv ? `<a class="btn sub" href="#lib/${pv.id}">← ${esc(pv.title)}</a>` : '<a class="btn sub" href="#lib">목록</a>'}${nx ? `<a class="btn" href="#lib/${nx.id}">${esc(nx.title)} →</a>` : '<a class="btn" href="#lib/together">책과 앱 함께 쓰는 법 →</a>'}</div>`;
+    <div class="prevnext">${pv ? `<a class="btn sub" href="#lib/${pv.id}">← ${esc(pv.title)}</a>` : '<a class="btn sub" href="#lib">목록</a>'}${nx ? `<a class="btn" href="#lib/${nx.id}">${esc(nx.title)} →</a>` : '<a class="btn" href="#lib/together">책과 앱 함께 쓰는 법 →</a>'}</div></article></div>`;
 };
 
 let lockQ = null;
@@ -449,6 +486,7 @@ function show(toTop) {
   const grp = k === 'reading' ? 'nav-read' : k === 'stamps' ? 'navst' : k === 'guide' ? 'nav-guide' : 'nav-home';
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.id === grp));
   document.getElementById('nav-home').textContent = inRoom ? '← 창업자 지도' : '창업자 지도';
+  view.className = 'v-' + k;
   view.innerHTML = html;
   const st = document.getElementById('navst'); if (st) st.textContent = T('내 도장','내 기록');
   if (k !== 'speak') stopAll();

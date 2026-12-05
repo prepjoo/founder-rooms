@@ -4,159 +4,162 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>창업자처럼 말하기 · BALANCE 3</title>
+<meta name="description" content="『삼장법사에게 배우는 AI시대 말하기의 기술』과 짝인 앱. 창업자의 방에서 읽기·찾기·견주기·달기·말하기·남기기 여섯 단계를 걸어요.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* VOICE: 조용한 공부방. 아이에게는 다정하게, 어른에게는 담백하게.
-   IDEA: 절의 경상(책상) 위에 놓인 놋쇠 양팔저울과 공책.
-   PICTURE: 각 단계의 일하는 물건 자체(블록 네 칸, 기우는 저울, 30초 원형 시계, 카드).
-   COLOUR and TYPE: 종이색 바탕, 짙은 초록(저울 캐릭터), 놋쇠 금색, 프렙 남색. Noto Sans KR.
-   LAYOUT: 한 열, 위에 단계 막대, 가운데 일하는 물건, 아래에 큰 버튼. */
-:root{color-scheme:light dark;--bg:light-dark(#f6f1e6,#14181a);--card:light-dark(#fffdf8,#1d2326);--ink:light-dark(#1e2422,#ece6da);--quiet:light-dark(#5c625f,#a7a99f);--line:light-dark(#d9d0bd,#3a4245);--green:light-dark(#1d6a47,#56b38a);--gold:light-dark(#9a6b12,#d9ac4c);--prep:light-dark(#26467a,#8fb0e6);--prept:light-dark(#e9eff8,#1e2a3b);--red:light-dark(#b3261e,#f08a80);--ok:light-dark(#1d6a47,#6fcf97)}
+/* VOICE: 책 옆에 펴 놓는 공책. 아이에게는 다정하게, 어른에게는 담백하게.
+   IDEA: 책의 쪽을 그대로 넘기듯 여섯 단계를 걷는다. 책의 색(프렙 남색, 아하 놋쇠색, 크립 보라)이 방마다 바뀐다.
+   LAYOUT: 한 열. 위에 책과 같은 여섯 단계 띠, 가운데 일하는 물건, 아래에 다음 단계 버튼. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f1e6,#14181a);--card:light-dark(#fffdf8,#1d2326);--ink:light-dark(#1e2422,#ece6da);--quiet:light-dark(#5c625f,#a7a99f);--line:light-dark(#d9d0bd,#3a4245);--green:light-dark(#1d6a47,#56b38a);--gold:light-dark(#8a520f,#d9ac4c);--red:light-dark(#b3261e,#f08a80);--ok:light-dark(#1d6a47,#6fcf97);
+--cP:light-dark(#26467a,#8fb0e6);--tP:light-dark(#ecf1f8,#1e2a3b);--cA:light-dark(#8a520f,#d9ac4c);--tA:light-dark(#fbf2e4,#2a2418);--cC:light-dark(#6e3a80,#c9a0dc);--tC:light-dark(#f5eef8,#2a1f30);--fc:var(--cP);--ft:var(--tP)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-form=AHWA]{--fc:var(--cA);--ft:var(--tA)}body[data-form=CRIB]{--fc:var(--cC);--ft:var(--tC)}
+.fP{--fc:var(--cP);--ft:var(--tP)}.fA{--fc:var(--cA);--ft:var(--tA)}.fC{--fc:var(--cC);--ft:var(--tC)}
+.cP{color:var(--cP)}.cA{color:var(--cA)}.cC{color:var(--cC)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
 button,input,textarea,select{font:inherit;color:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:16px max(4vw,14px) 64px}
-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.wrap{max-width:760px;margin:0 auto;padding:14px max(4vw,14px) 72px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
 .brand{display:inline-flex;align-items:center;gap:7px;font-weight:800;font-size:17px;letter-spacing:1.5px;color:var(--ink);text-decoration:none;line-height:1.2}
-.brand img{display:block}
-.tagline{margin:-2px 0 0 33px;line-height:1.15;font-size:13.5px;font-weight:700;color:light-dark(#8E1B1B,#f08a80);white-space:nowrap;letter-spacing:-.2px}
-@media(max-width:380px){.tagline{font-size:12px;margin-left:0}}
+.tagline{margin:-2px 0 0 33px;line-height:1.15;font-size:13.5px;font-weight:700;color:light-dark(#8E1B1B,#f08a80);white-space:nowrap}
 .nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav a{font-size:14px;padding:8px 13px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:40px;display:inline-flex;align-items:center;font-weight:500}
 .nav a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.nav a{font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:40px;display:inline-flex;align-items:center}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 18px}
-.steps a{text-align:center;padding:8px 4px;border-radius:10px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--quiet);font-size:14px;font-weight:700}
-.steps a.done{color:var(--green)}
-.steps a.on{background:var(--green);color:#fff;border-color:var(--green)}
-h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:4px 0 8px;font-weight:900;text-wrap:balance}
-h2{font-size:22px;margin:0 0 6px;font-weight:900}
-.lead{color:var(--quiet);margin:0 0 14px}
+h1{font-size:clamp(27px,6vw,38px);line-height:1.2;margin:4px 0 8px;font-weight:900;letter-spacing:-.5px;text-wrap:balance}
+h2{font-size:23px;margin:0 0 8px;font-weight:900;letter-spacing:-.3px}
+h3{font-size:17px;margin:18px 0 6px;font-weight:900}
+.kick{font-size:13px;font-weight:900;color:var(--gold);letter-spacing:.5px;margin:0}
+.lead{color:var(--quiet);margin:0 0 14px}.small{font-size:13px;color:var(--quiet)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
-.monk{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px}
-.monk .face{flex:none;width:54px;height:54px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:11px;color:var(--quiet);text-align:center;line-height:1.2}
-.monk p{margin:0;background:light-dark(#fbf2e4,#2a2418);border-radius:4px 16px 16px 16px;padding:10px 14px;font-weight:500}
-.btn{border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-weight:700;cursor:pointer;background:var(--green);color:#fff}
-.btn.sub{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.gold{background:var(--gold)}
+.btn{border:0;border-radius:12px;padding:12px 18px;min-height:48px;font-weight:700;cursor:pointer;background:var(--green);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.sub{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.gold{background:var(--gold)}.btn.fc{background:var(--fc)}.btn.okc{background:var(--ok)}
 .btn:disabled{opacity:.45;cursor:default}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.end{justify-content:flex-end;margin-top:16px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-/* 조립 */
-.slots{display:grid;gap:8px;margin-bottom:14px}
-.slot{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center;background:var(--prept);border-radius:12px;padding:10px 12px;min-height:58px}
-.slot b{color:var(--prep);font-size:14px}
-.slot .in{border:2px dashed var(--line);border-radius:10px;padding:8px 10px;min-height:40px;color:var(--quiet);font-size:15px}
-.slot .in.full{border-style:solid;border-color:var(--prep);background:var(--card);color:var(--ink);cursor:pointer}
-.slot.bug .in{border-color:var(--red)}.slot.ok .in{border-color:var(--ok)}
-.tag{font-size:12px;font-weight:900;padding:1px 8px;border-radius:999px;margin-right:6px}
-.tag.bug{background:var(--red);color:#fff}.tag.ok{background:var(--ok);color:#fff}
-.box{display:grid;gap:8px}
-.blk{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:48px;box-shadow:0 2px 0 var(--line)}
-.blk[disabled]{opacity:.3;cursor:default;box-shadow:none}
-.note{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
-.note li{margin:4px 0}
-/* 저울 */
-.beam{position:relative;height:120px;margin:6px auto 0;max-width:520px}
-.beam svg{width:100%;height:100%;overflow:visible}
-.pans{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:0 auto 12px}
-.balance{border:1px solid var(--line);border-radius:12px;padding:8px 12px 12px;margin:0}.balance legend{padding:0 6px;font-weight:700}label.pan{display:block;min-height:0;font-weight:700}@media (max-width:560px){.balance .pans{grid-template-columns:1fr}}.balance .pan{min-height:0}.pan{border:2px solid var(--gold);border-top:none;border-radius:0 0 26px 26px;min-height:110px;padding:8px 12px 12px;background:var(--card)}
-.pan h3{margin:0 0 4px;font-size:15px;color:var(--gold)}
-.pan .chip{display:block;font-size:14px;padding:4px 8px;margin:4px 0;border-radius:8px;background:light-dark(#f6edd9,#2b2516)}
-.sents{display:grid;gap:8px}
-.sent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
-.sent .row button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:700}
-.sent .row button.on{background:var(--ok);border-color:var(--ok);color:#fff}
-.btn.okc{background:var(--ok)}
-.mascot{width:84px;height:auto;flex:none}
-.sub{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:20px;font-weight:900;margin:26px 0 8px}
-.sub .scale{background:var(--gold);color:#fff;padding:3px 14px;border-radius:999px;font-size:16px}
-.storybody{margin:0 0 18px}
-.fix{background:var(--prept);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
-.fix div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px}
-.fix b{color:var(--prep);font-size:14px}
-u{text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
-.opts{display:grid;gap:8px}
-.opts button{text-align:left;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 12px;cursor:pointer}
-.opts button.right{border-color:var(--ok);border-width:2px}.opts button.wrong{border-color:var(--red)}
-/* 말하기 */
-.clock{position:relative;width:min(240px,64vw);aspect-ratio:1;margin:8px auto}
-.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
-.clock .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
-.clock .t strong{font-size:clamp(40px,12vw,56px);line-height:1;font-weight:900}
-.clock .t span{font-size:14px;color:var(--quiet)}
-.cue{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 12px}
-.cue div{border-radius:10px;padding:6px;text-align:center;font-size:13px;background:var(--prept);color:var(--prep);font-weight:700}
-.cue div.now{background:var(--prep);color:#fff}
-.prompts{display:grid;gap:8px;margin-bottom:12px}
-.prompts label{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:center}
-.prompts label b{color:var(--prep);font-size:14px}
 input[type=text],textarea{width:100%;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
 textarea{min-height:64px;resize:vertical}
-.takes{display:grid;gap:8px;margin-top:10px}
-.take{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card)}
-.take audio{max-width:100%;height:36px}
-.small{font-size:13px;color:var(--quiet)}
-.warn{color:var(--red);font-weight:700}
-/* 카드·도장 */
-.form{display:grid;gap:10px}
-.form label{display:grid;gap:4px;font-weight:700;font-size:15px}
-.form label span{font-weight:400;font-size:13px;color:var(--quiet)}
+.monk{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px}
+.monk .face{flex:none;width:54px;height:54px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:11px;color:var(--quiet);text-align:center;line-height:1.2}
+.monk p{margin:0;background:var(--tA);border-radius:4px 16px 16px 16px;padding:10px 14px;font-weight:500}
+.intro{margin:0 0 14px;padding-left:14px;border-left:3px solid var(--fc)}
+/* 책과 같은 여섯 단계 띠 */
+.crumb{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--quiet);margin-bottom:6px}
+.crumb b{color:var(--fc)}.pg{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 18px}
+.steps a{text-align:center;padding:7px 2px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--quiet);font-size:13px;font-weight:700;white-space:nowrap;background:var(--card)}
+.steps a.done{color:var(--ink);border-color:var(--quiet)}.steps a.on{background:var(--fc);color:var(--bg);border-color:var(--fc)}
+@media(max-width:430px){.steps a{font-size:12px}.steps a i{display:none}}.steps a i{font-style:normal}
+/* 홈 */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:14px;align-items:center}.hero img{width:132px;height:auto}
+.promise{margin:8px 0 12px;padding:4px 0 4px 16px;border-left:5px solid var(--gold);font-size:18px;font-weight:900;line-height:1.5;color:var(--gold)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.55}.how b{display:block;font-size:15px}
+.mode{display:flex;gap:8px;margin:12px 0}.mode button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}.mode button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.part{margin:22px 0 0}.part .ph{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:6px;border-bottom:2.5px solid var(--fc)}
+.part .ph h2{margin:0;color:var(--fc);font-size:21px}.part .ph span{font-size:13.5px;color:var(--quiet)}
+.part .ask{margin:8px 0;font-size:14px}.pill{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--fc);color:var(--bg);font-weight:900;font-size:13.5px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.roomtile{display:flex;flex-direction:column;gap:2px;border:1px solid var(--line);border-left:5px solid var(--fc);border-radius:14px;padding:12px 14px;background:var(--card);text-decoration:none;color:var(--ink)}
+.roomtile b{font-size:16px}.roomtile em{font-style:normal;font-weight:700;font-size:14.5px;line-height:1.4}.roomtile span{font-size:12.5px;color:var(--quiet)}
+.roomtile .meta{display:flex;justify-content:space-between;gap:6px;margin-top:6px;align-items:center}
+.dots{display:inline-flex;gap:3px}.dots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--fc)}.dots i.on{background:var(--fc)}
+.rlist{display:grid;gap:8px}.rlist a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.rlist a .n{width:34px;height:34px;border-radius:50%;background:var(--tA);color:var(--gold);display:grid;place-items:center;font-weight:900}.rlist b{display:block}.rlist span{font-size:13px;color:var(--quiet)}
+/* 방 첫 화면 */
+.fhero .co{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13.5px;color:var(--quiet)}
+.fhero .sub2{margin:0;color:var(--gold);font-weight:700;font-size:17px}
+.road{display:grid;gap:6px;margin:14px 0}.road a{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.road .n{width:34px;height:34px;border-radius:50%;border:2px solid var(--fc);color:var(--fc);display:grid;place-items:center;font-weight:900}.road a.done .n{background:var(--fc);color:var(--bg)}
+.road b{display:block;line-height:1.3}.road span{font-size:13px;color:var(--quiet);line-height:1.4;display:block}
+/* 읽기 */
+.pre{border:1.5px dashed var(--fc);border-radius:14px;padding:12px 16px;margin:0 0 14px}.pre h3{margin:0;color:var(--fc);font-size:16px}
+.choice{display:grid;gap:8px;margin:8px 0}.choice button{text-align:left;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:9px 12px;cursor:pointer}.choice button.on{border:2px solid var(--fc);background:var(--ft);font-weight:700}
+.words{font-size:13.5px;color:var(--quiet);padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 12px}.words b{color:var(--ink)}
+.scene{margin:0 0 16px}.scene h3{margin:0 0 2px;color:var(--fc);font-size:17px}.scene p{margin:0;font-size:16.5px;line-height:1.9}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:3px solid var(--fc);margin:6px 0 14px}.tl div{padding:8px 8px 0 0;font-size:13px;line-height:1.45}.tl b{display:block;color:var(--fc)}
+.know{background:var(--ft);border-radius:14px;padding:12px 16px;margin:0 0 12px}.know b{color:var(--fc)}
+/* 찾기 */
+.slots{display:grid;gap:8px;margin-bottom:14px}
+.slot{display:grid;grid-template-columns:126px minmax(0,1fr);gap:10px;align-items:center;background:var(--ft);border-radius:12px;padding:10px 12px;min-height:58px}
+.slot b,.fix b,.prompts label b{color:var(--fc);font-size:14px}
+.slot .in{border:2px dashed var(--line);border-radius:10px;padding:8px 10px;min-height:40px;color:var(--quiet);font-size:15px}
+.slot .in.full{border-style:solid;border-color:var(--fc);background:var(--card);color:var(--ink);cursor:pointer}
+.slot.bug .in{border-color:var(--red)}.slot.ok .in{border-color:var(--ok)}
+.tag{font-size:12px;font-weight:900;padding:1px 8px;border-radius:999px;margin-right:6px}.tag.bug{background:var(--red);color:#fff}.tag.ok{background:var(--ok);color:#fff}
+.box{display:grid;gap:8px}
+.blk{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:48px;box-shadow:0 2px 0 var(--line)}.blk[disabled]{opacity:.3;cursor:default;box-shadow:none}
+.note{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}.note li{margin:4px 0}
+.mascot{width:84px;height:auto;flex:none}
+/* 견주기 */
+.fix{background:var(--ft);border-radius:14px;padding:12px 14px;display:grid;gap:8px}.fix div{display:grid;grid-template-columns:126px minmax(0,1fr);gap:10px}
+u{text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.two div{border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14.5px;background:var(--card)}.two b{display:block}
+.again{border:1.5px solid var(--fc);border-radius:14px;padding:12px 16px;margin-top:14px}.again h3{margin:0 0 2px;color:var(--fc)}
+.prompts{display:grid;gap:8px;margin:8px 0 12px}.prompts label{display:grid;grid-template-columns:126px minmax(0,1fr);gap:10px;align-items:center}
+.more{background:var(--card);border-left:4px solid var(--gold);border-radius:4px 14px 14px 4px;padding:12px 16px;margin-top:14px}.more b{color:var(--gold)}
+/* 달기 */
+.beam{position:relative;height:120px;margin:6px auto 0;max-width:520px}.beam svg{width:100%;height:100%;overflow:visible}
+.pans{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;margin:0 auto 12px}
+.pan{border:2px solid var(--gold);border-top:none;border-radius:0 0 26px 26px;min-height:96px;padding:8px 12px 12px;background:var(--card)}
+.pan h3{margin:0 0 4px;font-size:15px;color:var(--gold)}.pan .chip{display:block;font-size:14px;padding:4px 8px;margin:4px 0;border-radius:8px;background:var(--tA)}
+.sents{display:grid;gap:8px}.sent{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.sent .row button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;font-weight:700}.sent .row button.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.sub{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:19px;font-weight:900;margin:24px 0 8px}.scale{background:var(--gold);color:#fff;padding:3px 14px;border-radius:999px;font-size:15px;font-weight:900}
+.opts{display:grid;gap:8px}.opts button{text-align:left;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:10px 12px;cursor:pointer}
+.opts button.right{border-color:var(--ok);border-width:2px}.opts button.wrong{border-color:var(--red)}
+/* 말하기 */
+.sec3{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 12px;background:var(--card)}.sec3.t{background:var(--ft);border-color:transparent}.sec3 h3{margin:0 0 4px}
+.clock{position:relative;width:min(220px,60vw);aspect-ratio:1;margin:8px auto}.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
+.clock .t{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.clock .t strong{font-size:clamp(40px,12vw,54px);line-height:1;font-weight:900}.clock .t span{font-size:14px;color:var(--quiet)}
+.cue{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0 12px}.cue div{border-radius:10px;padding:6px;text-align:center;font-size:13px;background:var(--ft);color:var(--fc);font-weight:700}.cue div.now{background:var(--fc);color:var(--bg)}
+.takes{display:grid;gap:8px;margin-top:10px}.take{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--card)}.take audio{max-width:100%;height:36px}
+.asks{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:700;font-size:14px;color:var(--quiet)}
+/* 남기기 · 도장 */
+.kcard{border:2px solid var(--green);border-radius:18px;padding:14px 18px;background:var(--card)}.kcard h3{margin:0 0 8px;color:var(--green)}
+.form{display:grid;gap:10px}.form label{display:grid;gap:4px;font-weight:700;font-size:15px}.form label span{font-weight:400;font-size:13px;color:var(--quiet)}
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
 .stamp{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--quiet);padding:8px}
 .stamp.got{border:3px solid var(--red);color:var(--red);font-weight:900;transform:rotate(-8deg);background:light-dark(#fff3f1,#2a1a18)}
-.saved{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--card)}
-.saved dt{font-size:13px;color:var(--quiet)}.saved dd{margin:0 0 6px}
-.part{margin:0 0 18px}
-.part h3{margin:0 0 2px;font-size:18px}
-.part .meta{font-size:13px;color:var(--quiet);margin:0 0 8px}
-.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.roomtile{display:block;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink);min-height:64px}
-.roomtile b{display:block;font-size:15px}
-.roomtile span{font-size:12.5px;color:var(--quiet)}
-.roomtile.open{border:2px solid var(--green)}
-.roomtile.soon{opacity:.55}
-.home-hero{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:center}
-.home-hero img{width:150px;height:auto}
-.mode{display:flex;gap:8px;margin:10px 0}
-.mode button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer}
-.mode button.on{background:var(--prep);color:#fff;border-color:var(--prep)}
+.saved{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--card)}.saved dt{font-size:13px;color:var(--quiet)}.saved dd{margin:0 0 6px}
+/* 읽을거리 */
+.read{font-size:16.5px;line-height:1.9}.read p{margin:0 0 14px}.read h3{margin:22px 0 8px;font-size:19px}
+.read blockquote{margin:14px 0;padding:4px 0 4px 18px;border-left:5px solid var(--gold);font-size:19px;font-weight:900;line-height:1.5;color:var(--gold)}
+.read .rbox,.read .eg{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0 0 14px;font-size:15.5px}.read .eg{border-left:4px solid var(--gold)}
+.read .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px}.read .three>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.55}.read .three>div>div:first-child{font-weight:900}.read .three>div>div:nth-child(2){font-weight:900;font-size:15.5px}.read .three span{font-size:11px;letter-spacing:1px}
+.read table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14.5px;line-height:1.55}.read th,.read td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.read th{background:var(--tA);font-weight:900}
+.tblw{overflow-x:auto;margin:0 0 14px}.tblw table{min-width:540px;margin:0}.read td:first-child,.read th:first-child{white-space:nowrap}.read .pic{display:none}.read .rbal{margin:0 0 14px}.read .rbal p{margin:0 0 6px}.read ul{padding-left:20px;margin:0 0 14px}
+.prevnext{display:flex;justify-content:space-between;gap:8px;margin-top:22px}
 details summary{cursor:pointer;font-weight:700;padding:6px 0}
-.story p{margin:6px 0}
-@media(max-width:600px){.slot,.fix div,.prompts label{grid-template-columns:minmax(0,1fr)}.part{margin:0 0 18px}
-.part h3{margin:0 0 2px;font-size:18px}
-.part .meta{font-size:13px;color:var(--quiet);margin:0 0 8px}
-.rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.roomtile{display:block;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);text-decoration:none;color:var(--ink);min-height:64px}
-.roomtile b{display:block;font-size:15px}
-.roomtile span{font-size:12.5px;color:var(--quiet)}
-.roomtile.open{border:2px solid var(--green)}
-.roomtile.soon{opacity:.55}
-.home-hero{grid-template-columns:minmax(0,1fr)}.home-hero img{width:110px;justify-self:center;grid-row:1}}
+@media(max-width:600px){.slot,.fix div,.prompts label{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.hero img{width:104px;justify-self:center;grid-row:1}.how,.read .three,.two{grid-template-columns:minmax(0,1fr)}.pans{gap:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .tilt{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><div><a href="#home" class="brand" aria-label="BALANCE 3 홈"><img src="logo.png" alt="" width="26" height="26">BALANCE&nbsp;3</a><p class="tagline">창업자처럼 말하기</p></div><nav class="nav" aria-label="메뉴"><a href="#home" id="nav-home">홈</a><a href="#room" id="nav-room">창업자 지도</a><a href="#stamps" id="navst">내 도장</a><a href="#guide" id="nav-guide">길잡이</a></nav></header>
+<header><div><a href="#home" class="brand" aria-label="BALANCE 3 홈"><img src="logo.png" alt="" width="26" height="26">BALANCE&nbsp;3</a><p class="tagline">창업자처럼 말하기</p></div><nav class="nav" aria-label="메뉴"><a href="#home" id="nav-home">창업자 지도</a><a href="#lib" id="nav-read">읽을거리</a><a href="#stamps" id="navst">내 도장</a><a href="#guide" id="nav-guide">길잡이</a></nav></header>
 <main id="view" aria-live="polite"></main>
-<p class="small" style="margin-top:28px">시범판이에요. 기록은 이 기기의 브라우저에만 남고, 녹음은 화면을 닫으면 사라져요. 방은 열린 창업자만 들어갈 수 있어요.</p>
+<p class="small" style="margin-top:32px">『삼장법사에게 배우는 AI시대 말하기의 기술』(초급)과 짝인 앱이에요. 기록은 이 기기의 브라우저에만 남고, 녹음은 화면을 닫으면 사라져요.</p>
 </div>
 <script>
 {
 const ALL = /*CONTENT*/null;
 const ROSTER = /*ROSTER*/null;
+const READING = /*READING*/null;
 const FORMS = {
-  PREP: {ko:'프렙', cells:['결론(주장)','근거','증명(사례)','결론(다시 주장)'], cue:['나는 ~라고 생각해요','왜냐하면 ~','실제로 ~','그래서 ~'], said:['주장','근거','증명','다시 주장']},
-  AHWA: {ko:'아하', cells:['결론(행동 제안)','이유','방법','결론(행동 요청)'], cue:['~해 주세요','왜냐하면 ~','이렇게 하면 ~','그러니 언제 ~'], said:['행동 제안','이유','방법','행동 요청']},
-  CRIB: {ko:'크립', cells:['문제 상황','손실 근거','결론(아이디어)','이익 근거'], cue:['지금 ~이 불편해요','그대로 두면 ~','그래서 ~하자','그러면 ~'], said:['문제','손실','아이디어','이익']}};
+  PREP: {ko:'프렙', en:'PREP', cells:['결론(주장)','근거','증명(사례)','결론(다시 주장)'], cue:['나는 ~라고 생각해요','왜냐하면 ~','예를 들면 ~','그래서 ~'], said:['주장','근거','증명','다시 주장'], purpose:'내 주장을 먼저 한 줄 적고, 그것이 맞는지 확인할 사실을 얻으려고 물어요.', ex:'“우리 반에서 바꾸면 좋을 규칙 세 가지를 알려 줘.”', chk:'내 증명 칸에 누가 확인해도 같은 사실이 있나요?'},
+  AHWA: {ko:'아하', en:'AWHA', cells:['결론(행동 제안)','이유','방법','결론(행동 요청)'], cue:['~해 주세요','왜냐하면 ~','이렇게 하면 ~','그러니 언제 ~'], said:['행동 제안','이유','방법','행동 요청'], purpose:'할 일을 정하려고 물어요. 할 일이 정해지면 질문을 멈춰요.', ex:'“우리 가족이 함께하면 좋을 일 세 가지를 알려 줘.”', chk:'내 마지막 칸에 언제, 무엇을 할지 있나요?'},
+  CRIB: {ko:'크립', en:'CRIB', cells:['문제 상황','손실 근거','결론(아이디어)','이익 근거'], cue:['지금 ~이 불편해요','그대로 두면 ~','그래서 ~하자','그러면 ~'], said:['문제','손실','아이디어','이익'], purpose:'아이디어를 찾으려고 물어요. 문제 상황과 잃는 것을 함께 알려 줘요.', ex:'“우리 동네에서 사람들이 불편해하는 것 세 가지를 알려 줘.”', chk:'내 손실 칸에 듣는 사람이 잃는 것이 있나요?'}};
 const SCALEQ = {'사실과 생각':['정말 확인했어?','정말 확인했나?'], '이해와 행동':['그래서 나는 뭘 하면 돼?','그래서 내가 무엇을 하면 되는가?'], '손실과 이익':['그게 나와 무슨 상관이야?','그것이 나와 무슨 상관인가?']};
 const SCALEHINT = {'사실과 생각':['누가 확인해도 같은 것이 사실이에요. 숫자로 확인할 수 있나 살펴봐요.','누가 확인해도 같은 것만 사실이다. 숫자나 기록으로 확인되는지 보자.'],
   '이해와 행동':['듣는 사람이 알게 되는 말은 이해, 듣는 사람이 하게 되는 말은 행동이에요. ‘~해 주세요’를 찾아봐요.','듣는 사람이 알게 되는 것은 이해, 하게 되는 것은 행동이다. 요청하는 문장을 찾자.'],
   '손실과 이익':['그대로 두면 잃는 것은 손실, 바꾸면 얻는 것은 이익이에요.','그대로 둘 때 잃는 것은 손실, 바꿀 때 얻는 것은 이익이다.']};
+const STEPS = [['read','읽기'],['find','찾기'],['compare','견주기'],['weigh','달기'],['speak','말하기'],['keep','남기기']];
+const STEPDESC = {read:['읽기 전에 내 생각을 적고, 이야기를 읽어요','읽기 3쪽'], find:['블록으로 네 칸을 찾아 조립해요','찾기'], compare:['삼장법사가 다듬은 네 칸과 견주어요','견주기'], weigh:['저울에 달고, 고른 것과 버린 것을 찾아요','달기'], speak:['내 아이디어를 네 칸으로 30초 말해요','말하기'], keep:['경험카드에 남기고 도장을 받아요','남기기']};
+const LISTEN = ['내 말에서 무엇이 가장 잘 들렸어?','더 알고 싶은 것은 뭐야?','그래서 너는 무엇을 하고 싶어졌어?'];
 let CUR = 'hassabis';
 try { CUR = localStorage.getItem('founder-rooms-cur') || CUR; } catch (e) {}
 try { const f = new URLSearchParams(location.search).get('f'); if (f && ALL[f]) CUR = f; } catch (e) {}
@@ -165,68 +168,91 @@ let C = ALL[CUR];
 const FM = () => FORMS[C.form];
 let CELLS = FM().cells, CUE = FM().cue;
 const partOf = id => ROSTER.founders.find(f => f.id === id) || {};
-const roomNo = id => { const f = partOf(id); return ROSTER.founders.filter(x => x.part === f.part).indexOf(f) + 1; };
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const partInfo = id => ROSTER.parts.find(p => p.name === partOf(id).part) || {};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const U = s => esc(s).replace(/&lt;u&gt;/g,'<u>').replace(/&lt;\/u&gt;/g,'</u>');
 const keyOf = id => `${id}-room-v1`;
-const loadOf = id => { try { return JSON.parse(localStorage.getItem(keyOf(id))) || null; } catch (e) { return null; } };
-let S = {mode:'elem', done:{}, cards:[], stamps:{}};
+const migrate = v => { if (v && v.done) { const d = v.done; if (d.build) { d.find = true; d.read = true; } if (d.scale) { d.weigh = true; d.compare = true; } if (d.card) d.keep = true; delete d.build; delete d.scale; delete d.card; } return v; };
+const loadOf = id => { try { return migrate(JSON.parse(localStorage.getItem(keyOf(id)))) || null; } catch (e) { return null; } };
+const blank = mode => ({mode, done:{}, cards:[], stamps:{}});
+let S = blank('elem');
 { const v = loadOf(CUR); if (v) S = Object.assign(S, v); }
 const save = () => { try { localStorage.setItem(keyOf(CUR), JSON.stringify(S)); localStorage.setItem('founder-rooms-cur', CUR); } catch (e) {} };
+const takes = [];
+let build = null, sift = null, chose = null, adultOpen = false, storyOpen = false;
 function openRoom(id) {
   if (!ALL[id]) return;
   const mode = S.mode; save();
   CUR = id; C = ALL[id]; CELLS = FM().cells; CUE = FM().cue;
-  S = Object.assign({mode, done:{}, cards:[], stamps:{}}, loadOf(id) || {}); S.mode = mode;
+  S = Object.assign(blank(mode), loadOf(id) || {}); S.mode = mode;
   build = null; sift = null; chose = null; storyOpen = false; takes.length = 0; save();
-  document.getElementById('nav-room').textContent = `${C.short}의 방`;
 }
 const L = () => C[S.mode];
 const T = (e, m) => S.mode === 'elem' ? e : m;
-const takes = [];
-let build = null, sift = null, chose = null, adultOpen = false, storyOpen = false;
+const BK = () => C.book || {};
+const doneN = id => STEPS.filter(([k]) => ((id === CUR ? S : loadOf(id) || {}).done || {})[k]).length;
+const pageOf = (k) => { const p = BK().page; if (!p) return ''; const o = {read:[0,2], find:[3,3], compare:[4,4], weigh:[5,5], speak:[6,6], keep:[7,7]}[k]; return o[0] === o[1] ? `책 ${p+o[0]}쪽` : `책 ${p+o[0]}~${p+o[1]}쪽`; };
 const view = document.getElementById('view');
+const today = () => { const d = new Date(); return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`; };
 
 function steps(cur) {
-  const st = [['build','1 조립'],['scale','2 저울'],['speak','3 말하기'],['card','4 경험카드']];
-  return '<nav class="steps" aria-label="단계">' + st.map(([k,n]) => `<a href="#${k}" class="${k===cur?'on':''} ${S.done[k]?'done':''}">${n}${S.done[k]?' ✓':''}</a>`).join('') + '</nav>';
+  const p = partInfo(C.id), n = ROSTER.founders.filter(f => f.part === p.name && f.book), i = n.findIndex(f => f.id === C.id);
+  return `<div class="crumb"><span><b>${esc((p.name||'').split(' ')[0])} ${FM().ko}</b> · <a href="#room" style="color:inherit">${esc(C.name)}의 방</a></span>${pageOf(cur) ? `<span class="pg">${pageOf(cur)}</span>` : '<span class="pg">앱에만 있는 방</span>'}</div>
+  <nav class="steps" aria-label="여섯 단계">${STEPS.map(([k,n],i) => `<a href="#${k}" class="${k===cur?'on':''} ${S.done[k]?'done':''}" ${k===cur?'aria-current="step"':''}><i>${i+1} </i>${n}${S.done[k]&&k!==cur?' ✓':''}</a>`).join('')}</nav>`;
 }
+const next = (k, label, ok = true) => `<div class="row end">${ok ? `<a class="btn fc" href="#${k}" data-done="1">${label}</a>` : `<button class="btn fc" disabled>${label}</button>`}</div>`;
 function monk(t) { return `<div class="monk"><div class="face" aria-hidden="true">삼장법사<br>그림</div><p>${t}</p></div>`; }
-function storyBox() {
-  return `<h2>이야기 다시 보기</h2><div class="row" style="margin-bottom:10px"><button class="btn sub" id="story" aria-expanded="${storyOpen}">${storyOpen ? '닫기' : '열기'}</button></div>${storyOpen ? `<div class="card story storybody">${L().story.map(s => `<p>${s.title ? `<b style="color:var(--prep)">${esc(s.title)}</b> ` : ''}${esc(s.text)}</p>`).join('')}</div>` : '<div class="storybody"></div>'}`;
-}
+const scenes = () => L().story.map((s,i) => `<div class="scene"><h3>${i+1}. ${esc(s.title || '')}</h3><p>${esc(s.text)}</p></div>`).join('');
 
 const R = {};
 R.home = () => {
-  const by = p => ROSTER.founders.filter(f => f.part === p.name);
-    return `<p class="small" style="margin:0">BALANCE 3 · 삼장법사에게 배우는 AI시대 말하기의 기술</p>
+  const by = p => ROSTER.founders.filter(f => f.part === p.name && ALL[f.id]);
+  const nb = ROSTER.founders.filter(f => f.book).length, na = ROSTER.founders.length - nb;
+  return `<div class="hero"><div><p class="kick">BALANCE 3 · 삼장법사에게 배우는 AI시대 말하기의 기술</p>
   <h1>창업자처럼 말하기</h1>
-  <p class="lead">책에 나오는 창업자 9명마다 방이 하나씩 있어요. 책의 QR을 찍으면 그 창업자의 방으로 바로 들어가고, 언제든 ‘홈’을 누르면 이 지도로 돌아와요.</p>
-  <p class="small">삼지작법 하나에 저울이 하나씩 있어요. 방마다 그 부의 저울로 창업자의 말을 달아 봐요. 저울은 점수를 매기지 않고, 두 접시를 다 채웠는지만 봐요.</p>
-  <div class="mode" role="group" aria-label="단계"><button data-mode="elem" class="${S.mode==='elem'?'on':''}">초급</button><button data-mode="ms" class="${S.mode==='ms'?'on':''}">중급</button></div>
+  <p class="promise">인공지능이 답을 대신 써 주는 시대,<br>내 생각을 내 말로.</p></div><img src="char/think.webp" alt="저울을 든 캐릭터가 생각하는 모습"></div>
+  <p class="lead">책에 나오는 창업자 ${nb}명의 방과, 앱에만 있는 방 ${na}개가 있어요. 방마다 책과 똑같은 여섯 단계(읽기 · 찾기 · 견주기 · 달기 · 말하기 · 남기기)를 걸어요.</p>
+  <div class="how"><div><b>① 책으로 읽고 써요</b>창업자 이야기를 읽고 네 칸을 손으로 적어요.</div><div><b>② 앱으로 맞춰 봐요</b>블록 조립과 저울로 내 답을 확인해요.</div><div><b>③ 소리 내어 말해요</b>30초로 말하고 경험카드와 도장을 남겨요.</div></div>
+  <div class="row"><a class="btn sub" href="#lib/together">책과 앱 함께 쓰는 법</a><a class="btn sub" href="#lib">읽을거리</a></div>
+  <div class="mode" role="group" aria-label="단계 고르기"><button data-mode="elem" class="${S.mode==='elem'?'on':''}">초급</button><button data-mode="ms" class="${S.mode==='ms'?'on':''}">중급</button></div>
   ${S.mode==='ms' ? '<p class="small">중급 원고는 허사비스·정주영·이병철의 방만 준비되어 있어요. 다른 방은 중급을 골라도 초급 내용으로 열려요.</p>' : ''}
-  ${ROSTER.parts.map(p => `<section class="part"><h3>${esc(p.name)}</h3><p class="meta">${esc(p.form)} · ${esc(p.use)} · 저울: ${esc(p.scales)}</p>
-    <div class="rooms">${by(p).map(f => f.id && ALL[f.id] ? `<a class="roomtile open" href="#room" data-room="${f.id}"><b>${esc(f.name)}</b><span>${esc(f.co)} · ${(n => n ? '진행 중 ' + n + '/4' : '열림')(Object.keys((f.id === CUR ? S : loadOf(f.id) || {}).done || {}).length)}</span></a>` : `<div class="roomtile soon" aria-disabled="true"><b>${esc(f.name)}</b><span>${esc(f.co)} · 준비 중</span></div>`).join('')}</div></section>`).join('')}`;
+  ${ROSTER.parts.map(p => `<section class="part f${p.key[0]}"><div class="ph"><h2>${esc(p.name)}</h2><span>${esc(p.use)}${p.page ? ` · 책 ${p.page}쪽` : ''}</span></div>
+    <p class="ask"><span class="pill">${esc(p.ko)} ${FORMS[p.key].en}</span> ${esc(p.ask)}에 답하는 말 · <b>${esc(p.scale)} 저울</b></p>
+    <div class="rooms">${by(p).map(f => { const D = ALL[f.id], n = doneN(f.id); return `<a class="roomtile" href="#room" data-room="${f.id}"><b>${esc(f.name)}</b><em>${esc(D.title[S.mode].main)}</em><span>${esc(f.co)}</span><span class="meta"><span>${f.book ? `책 ${f.page}쪽` : '앱에만 있는 방'}</span><span class="dots" aria-label="여섯 단계 가운데 ${n}단계 마침">${STEPS.map((_,i) => `<i class="${i<n?'on':''}"></i>`).join('')}</span></span></a>`; }).join('')}</div></section>`).join('')}
+  <h2 style="margin-top:28px">읽을거리</h2><p class="lead">책의 서문과 삼장법사 이야기를 앱에서도 읽을 수 있어요.</p>${readList(3)}
+  <div class="row" style="margin-top:10px"><a class="btn sub" href="#lib">읽을거리 모두 보기</a></div>`;
 };
-R.room = () => `
-  <div class="home-hero"><div>
-    <p class="small" style="margin:0">${esc(partOf(C.id).part || '')} · 창업자 ${roomNo(C.id)}</p>
-    <h1>${esc(C.name)}의 방</h1>
-    <p style="margin:2px 0 0;font-size:19px;font-weight:900;line-height:1.3">${esc(C.title[S.mode].main)}</p>
-    <p style="margin:0;color:var(--gold);font-weight:700">— ${esc(C.title[S.mode].sub)}</p>
-    <p class="lead">이 사람의 아이디어: ${esc(C.idea[S.mode])}</p>
-  </div><img src="char/think.webp" alt="저울을 든 캐릭터가 생각하는 모습"></div>
-  ${monk(T('책에서 쓴 네 칸을 여기서 조립하고, 저울에 달고, 30초로 말해 보시게. 답은 알려 주지 않는다네.','책에서 쓴 네 칸을 조립하고, 저울로 검증하고, 30초로 말해 보시게. 답은 주지 않는다네.'))}
-  <div class="mode" role="group" aria-label="단계"><button data-mode="elem" class="${S.mode==='elem'?'on':''}">초급</button><button data-mode="ms" class="${S.mode==='ms'?'on':''}">중급</button></div>
-  <div class="row"><a class="btn" href="#build" style="text-decoration:none;display:inline-flex;align-items:center">${Object.keys(S.done).length ? '이어서 하기' : '시작하기'}</a></div>
-  <p class="small">책에서 창업자마다 다섯째 쪽에 있는 QR을 찍으면 ‘창업자처럼 말하기’ 지도가 열려요. 거기서 이 방을 찾아 들어오면 돼요. 한 방에 10분 안팎이 걸려요.</p>`;
+const readList = n => `<div class="rlist">${READING.sections.slice(0, n || 99).map((s,i) => `<a href="#lib/${s.id}"><span class="n">${i+1}</span><span><b>${esc(s.title)}</b><span>${esc(s.sub)}</span></span><span class="small">${esc(s.who)}</span></a>`).join('')}</div>`;
+R.room = () => { const b = BK(), p = partInfo(C.id), started = Object.keys(S.done).length, nx = (STEPS.find(([k]) => !S.done[k]) || STEPS[0])[0];
+  return `<div class="fhero"><p class="crumb" style="margin:0"><span><b>${esc(p.name || '')}</b> · ${FM().ko} ${FM().en}</span><span class="pg">${b.page ? `책 ${b.page}~${b.page+7}쪽` : '앱에만 있는 방'}</span></p>
+    <p class="co"><span class="pill">${esc(C.company)}</span>${C.year}년 · ${esc(C.country)} · ${esc(C.field)}</p>
+    <p style="margin:6px 0 0;font-weight:900;color:var(--quiet)">${esc(C.name)}</p>
+    <h1>${esc(C.title[S.mode].main)}</h1><p class="sub2">— ${esc(C.title[S.mode].sub)}</p>
+    ${b.oneliner ? `<p class="lead" style="margin-top:8px">${esc(b.oneliner)}</p>` : ''}</div>
+  ${monk(T('책에서 읽고 쓴 것을 여기서 맞춰 보고, 저울에 달고, 30초로 말해 보시게. 답은 알려 주지 않는다네.','책에서 읽고 쓴 것을 여기서 검증하고, 30초로 말해 보시게. 답은 주지 않는다네.'))}
+  <div class="road">${STEPS.map(([k,n],i) => `<a href="#${k}" class="${S.done[k]?'done':''}"><span class="n">${S.done[k]?'✓':i+1}</span><span><b>${n}</b><span>${STEPDESC[k][0]}</span></span><span class="small">${pageOf(k)}</span></a>`).join('')}</div>
+  <div class="row"><a class="btn fc" href="#${nx}">${started ? '이어서 하기' : '1단계 읽기부터 시작하기'}</a><a class="btn sub" href="#home">창업자 지도</a></div>
+  <p class="small" style="margin-top:12px">책 남기기 쪽의 QR을 찍으면 이 앱의 지도가 열려요. 한 방에 15분 안팎이 걸리고, 하루에 한두 단계씩 해도 괜찮아요.</p>`; };
 
-R.build = () => {
+R.read = () => { const b = BK(), pre = b.pre, sp = S.pre || {};
+  return `${steps('read')}<h2>이야기 읽기</h2>
+  ${pre ? `<div class="pre"><div class="row" style="justify-content:space-between"><h3>읽기 전에</h3><span class="small">정답은 없어요. 떠오르는 대로 한두 줄이면 돼요.</span></div>
+    <p style="margin:4px 0 0;font-weight:700">${esc(pre.q)}</p>
+    <div class="choice">${pre.options.map((o,i) => `<button data-pre="${i}" class="${sp.pick===i?'on':''}" aria-pressed="${sp.pick===i}">${esc(o)}</button>`).join('')}</div>
+    <label class="small" for="prewhy" style="font-weight:700">나는 이렇게 생각해. 왜냐하면</label><input type="text" id="prewhy" data-s="pre.why" value="${esc(sp.why)}" placeholder="책에 적었다면 그대로 옮겨 적어요"></div>` : ''}
+  ${b.words ? `<p class="words"><b style="color:var(--fc)">미리 알아 두기</b>　${b.words.map(w => `<b>${esc(w[0])}</b> ${esc(w[1])}`).join(' · ')}</p>` : ''}
+  ${scenes()}
+  ${b.timeline ? `<h3 style="margin-top:0">한눈에 보는 이야기</h3><div class="tl">${b.timeline.map(t => `<div><b>${esc(t[0])}</b>${esc(t[1])}</div>`).join('')}</div>` : ''}
+  ${b.know ? `<div class="know"><b>지식 상자 · ${esc(b.know[0])}</b><br>${esc(b.know[1])}</div>` : ''}
+  ${b.adult ? `<div class="note" style="border-color:var(--gold)"><b style="color:var(--gold)">함께 이야기해요</b><ul>${b.adult.slice(0,2).map(q => `<li>${esc(q)}</li>`).join('')}</ul></div>` : ''}
+  ${b.src ? `<p class="small">이야기는 창업자가 한 말과 그때의 기록을 다룬 자료를 쉽게 간추렸어요: ${b.src.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(' · ')}</p>` : ''}
+  ${next('find','다 읽었어요 · 2단계 찾기로')}`; };
+
+R.find = () => {
   const b = L().blocks;
   if (!build || build.mode !== S.mode) {
     const pool = b.flatMap((x,i) => [{t:x.right, cell:i, ok:true}, {t:x.trap, cell:i, ok:false, why:x.trapWhy}]);
-    const order = [5,0,3,6,1,7,2,4];
-    build = {mode:S.mode, pool:order.map(i => pool[i]), slots:[null,null,null,null], checked:false, hint:0};
+    build = {mode:S.mode, pool:[5,0,3,6,1,7,2,4].map(i => pool[i]), slots:[null,null,null,null], checked:false, hint:0};
   }
   const g = build;
   const res = g.checked ? g.slots.map((p,i) => p !== null && g.pool[p].ok && g.pool[p].cell === i) : null;
@@ -237,161 +263,230 @@ R.build = () => {
     else if (!g.pool[p].ok) notes.push(`${CELLS[i]}: 함정 문장이에요. ${g.pool[p].why}`);
     else if (g.pool[p].cell !== i) notes.push(`${CELLS[i]}: 맞는 문장이지만 이 칸의 질문에 답하지 않아요. 순서를 바꿔 보세요.`);
   });
-  return `${steps('build')}
-  ${storyBox()}
-  <h2>네 칸을 조립해요</h2>
+  return `${steps('find')}<h2>네 칸 찾기</h2>
+  <p class="intro">${T(`${C.short}의 말을 ${FM().ko} 네 칸으로 나눠 볼 차례예요. 책에서는 삼장법사의 질문에 답을 적었지요. 여기서는 블록으로 맞춰 봐요.`,`${C.short}의 말을 ${FM().ko} 네 칸으로 나눈다. 책에 적은 답을 블록으로 검증하자.`)}</p>
   ${monk(T('블록을 누르면 빈칸에 차례로 들어간다네. 칸에 들어간 블록을 누르면 다시 빠지지. 함정 블록 넷이 섞여 있으니 잘 살피시게.','블록을 누르면 빈칸에 차례로 들어가네. 함정 블록 넷이 섞여 있으니, 칸마다 어느 질문의 답인지 따져 보시게.'))}
+  <div class="row" style="margin-bottom:10px"><button class="btn sub" id="story" aria-expanded="${storyOpen}">${storyOpen ? '이야기 닫기' : '이야기 다시 보기'}</button></div>
+  ${storyOpen ? `<div class="card storybody" style="margin-bottom:14px">${scenes()}</div>` : ''}
   <div class="slots">${g.slots.map((p,i) => `<div class="slot ${res ? (res[i]?'ok':'bug') : ''}"><b>${CELLS[i]}</b><div class="in ${p!==null?'full':''}" ${p!==null?`role="button" tabindex="0" data-out="${i}"`:''}>${res ? `<span class="tag ${res[i]?'ok':'bug'}">${res[i]?'OK':'버그'}</span>` : ''}${p!==null ? esc(g.pool[p].t) : CUE[i]}</div></div>`).join('')}</div>
   <div class="box" aria-label="블록 상자">${g.pool.map((x,i) => `<button class="blk" data-in="${i}" ${g.slots.includes(i)||all?'disabled':''}>${esc(x.t)}</button>`).join('')}</div>
   <div class="row" style="margin-top:14px"><button class="btn gold" id="check">논리 체크</button><button class="btn sub" id="reset">다시하기</button>${g.checked && !all ? `<button class="btn sub" id="hint">${g.hint<2?'힌트 '+(g.hint+1):'풀이 보기'}</button>` : ''}</div>
   ${notes.length ? `<div class="note"><b>논리 체크 결과</b><ul>${notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>${g.hint ? `<p><b>${g.hint<3?'힌트':'풀이'}</b><br>${g.hint<3 ? b.map((x,i) => res[i] ? '' : `${CELLS[i]}: ${esc(x.hint[g.hint-1])}`).filter(Boolean).join('<br>') : b.map((x,i)=>`${CELLS[i]}: ${esc(x.right)}`).join('<br>')}</p>` : ''}</div>` : ''}
-  ${all ? `<div class="note" style="border-color:var(--ok)"><div class="row"><img class="mascot" src="char/joy.webp" alt="기뻐하는 저울 캐릭터"><div><b>버그 없음!</b><br>${T(`${C.short}의 ${FM().ko}를 다 조립했어요. 이제 저울에 달아 봐요.`,`${C.short}의 ${FM().ko}를 조립했다. 이제 저울로 검증하자.`)}</div></div><div class="row" style="margin-top:10px"><a class="btn" href="#scale" style="text-decoration:none;display:inline-flex;align-items:center">저울로 가기</a></div></div>` : ''}`;
+  ${all ? `<div class="note" style="border-color:var(--ok)"><div class="row"><img class="mascot" src="char/joy.webp" alt="기뻐하는 저울 캐릭터"><div><b>버그 없음!</b><br>${T(`${C.short}의 ${FM().ko} 네 칸을 다 찾았어요. 이제 삼장법사의 네 칸과 견주어 봐요.`,`${C.short}의 ${FM().ko}를 조립했다. 삼장법사의 네 칸과 견주자.`)}</div></div></div>${next('compare','3단계 견주기로')}` : ''}`;
 };
+
+R.compare = () => { const b = BK(), sp = S.pre || {}, ag = S.again || [];
+  return `${steps('compare')}<h2>삼장법사의 네 칸과 견주기</h2>
+  <p class="intro">${T('내가 찾은 네 칸과 삼장법사가 다듬은 네 칸을 나란히 놓아 봐요. 똑같지 않아도 괜찮아요. 어디가 같고 어디가 다른지 찾는 것이 목표예요.','내가 찾은 네 칸과 삼장법사가 다듬은 네 칸을 견준다. 어디가 같고 어디가 다른지 찾자.')}</p>
+  <p class="small" style="margin:0 0 4px;font-weight:900;color:var(--fc)">${esc(C.short)}의 말을 삼장법사가 다듬은 네 칸</p>
+  <div class="fix">${L().cells.map((c,i) => `<div><b>${CELLS[i]}</b><span>${U(c)}</span></div>`).join('')}</div>
+  <div class="note"><b><u>밑줄</u>은 삼장법사가 교육용으로 고친 곳이에요. 창업자가 실제로 한 말이 아니에요.</b><ul>${L().added.map(a => `<li><u>${esc(a.text)}</u> <span class="tag" style="background:var(--gold);color:#fff">${esc(a.scale)}</span> ${esc(a.why)}</li>`).join('')}</ul></div>
+  ${b.real ? `<div class="two"><div><b>실제로 한 일</b>${esc(b.real)}</div><div style="border-color:var(--gold)"><b style="color:var(--gold)">삼장법사가 고친 곳</b>${esc(b.fixed)}</div></div>` : ''}
+  <div class="again"><h3>읽기 전 내 생각, 네 칸으로 다시 말하기</h3>
+    <p class="small" style="margin:0">${b.pre && sp.pick !== undefined ? `읽기 전에 고른 것: <b>${esc(b.pre.options[sp.pick])}</b>${sp.why ? ` · 왜냐하면 ${esc(sp.why)}` : ''}` : '읽기 전에 적은 내 생각을 떠올려 보세요.'}</p>
+    <p style="margin:4px 0 0;font-size:14.5px">그 생각을 이제 네 칸으로 다시 말해 봐요. 처음과 무엇이 달라졌나요?</p>
+    <div class="prompts">${CELLS.map((c,i) => `<label><b>${c}</b><input type="text" data-s="again.${i}" placeholder="${CUE[i]}" value="${esc(ag[i])}"></label>`).join('')}</div></div>
+  ${b.more ? `<div class="more"><b>한 걸음 더</b><p style="margin:2px 0 8px">${esc(b.more)}</p><input type="text" data-s="more" value="${esc(S.more)}" placeholder="내 생각을 한 줄로"></div>` : ''}
+  <div class="row end">${S.kept ? `<span class="tag ok">${T('내 경험카드에 담았어요','경험카드에 담았다')} · ${esc(S.kept)}</span>` : `<button class="btn sub" id="keep">${esc(C.short)}의 네 칸을 내 경험카드에 담기</button>`}<a class="btn fc" href="#weigh" data-done="1">4단계 달기로</a></div>`; };
 
 function beam(l, r) {
   const d = l === r ? 0 : (l > r ? -1 : 1) * Math.min(14, 6 + 4 * Math.abs(l - r));
   return `<div class="beam"><svg viewBox="0 0 520 120" role="img" aria-label="${d===0?'저울이 수평이에요':'저울이 한쪽으로 기울었어요'}"><path d="M260 30 L246 112 L274 112 Z" fill="var(--gold)"/><rect x="200" y="110" width="120" height="8" rx="4" fill="var(--gold)"/><g class="tilt" style="transform-origin:260px 30px;transform:rotate(${d}deg)"><rect x="60" y="26" width="400" height="8" rx="4" fill="var(--gold)"/><line x1="70" y1="34" x2="70" y2="96" stroke="var(--gold)" stroke-width="3"/><line x1="450" y1="34" x2="450" y2="96" stroke="var(--gold)" stroke-width="3"/><circle cx="260" cy="30" r="10" fill="var(--green)"/></g></svg></div>`;
 }
-R.scale = () => {
+R.weigh = () => {
   const it = L().sift;
   if (!sift || sift.mode !== S.mode) sift = {mode:S.mode, pick:it.map(() => null), checked:false};
   const fact = sift.pick.filter(p => p === true).length, op = sift.pick.filter(p => p === false).length;
   const right = sift.checked && sift.pick.every((p,i) => p === it[i].fact);
   const ch = C.choose[S.mode];
-  return `${steps('scale')}
-  <h2>저울에 달아 봐요</h2>
-  ${monk(T(`말을 들으면 나는 저울에 달아 본다네. 한쪽 접시만 채우면 저울이 기울지. 먼저 ${C.scales.form} 저울일세. 네 문장을 나눠 보시게.`,`먼저 ${C.scales.form} 저울일세. 한쪽 접시만 채운 말은 남을 움직이지 못하네. 네 문장을 나누어 보시게.`))}
+  return `${steps('weigh')}<h2>저울에 달기</h2>
+  ${monk(T(`이번에는 ${C.scales.form} 저울일세. 저울은 점수를 매기지 않는다네. 어느 접시가 비었는지만 알려 주지. 네 문장을 두 접시에 나눠 보시게.`,`${C.scales.form} 저울일세. 한쪽 접시만 채운 말은 남을 움직이지 못하네. 네 문장을 나누어 보시게.`))}
   <h3 class="sub"><span class="scale">${esc(C.scales.form)} 저울</span>${T(...(SCALEQ[C.scales.form] || ['','']))}</h3>
   ${beam(fact, op)}
   <div class="pans"><div class="pan"><h3>${C.pans[0]}</h3>${it.map((x,i) => sift.pick[i]===true ? `<span class="chip">${esc(x.text)}</span>` : '').join('')}</div><div class="pan"><h3>${C.pans[1]}</h3>${it.map((x,i) => sift.pick[i]===false ? `<span class="chip">${esc(x.text)}</span>` : '').join('')}</div></div>
   <div class="sents">${it.map((x,i) => `<div class="sent"><span>${esc(x.text)}${sift.checked ? (sift.pick[i]===x.fact ? ' <span class="tag ok">OK</span>' : ' <span class="tag bug">다시</span>') : ''}</span><div class="row"><button data-sift="${i}:1" class="${sift.pick[i]===true?'on':''}" aria-pressed="${sift.pick[i]===true}">${C.pans[0]}</button><button data-sift="${i}:0" class="${sift.pick[i]===false?'on':''}" aria-pressed="${sift.pick[i]===false}">${C.pans[1]}</button></div></div>`).join('')}</div>
-  <div class="row" style="margin-top:12px;justify-content:flex-end"><button class="btn okc" id="siftcheck" ${sift.pick.includes(null)?'disabled':''}>확인</button></div>
+  <div class="row end" style="margin-top:12px"><button class="btn okc" id="siftcheck" ${sift.pick.includes(null)?'disabled':''}>확인</button></div>
   ${sift.checked && !right ? `<div class="note"><div class="row"><img class="mascot" src="char/think.webp" alt="생각하는 저울 캐릭터"><span>${T(...(SCALEHINT[C.scales.form] || ['','']))}</span></div></div>` : ''}
   ${right ? `<div class="note" style="border-color:var(--ok)"><b>두 접시가 다 찼어요.</b> ${esc(C.scaleNote[S.mode])}</div>
   <h3 class="sub">고른 것과 버린 것</h3>
   <p class="lead" style="margin:0 0 8px">${T(`${C.short}${C.josa} 고른 것과 버린 것이 무엇인지 생각해 보세요. 인공지능 시대에는 무엇을 고르고 무엇을 버릴지 정하는 기준이 매우 중요해져요.`,`${C.short}${C.josa} 고른 것과 버린 것이 무엇인지 생각해 보자. 인공지능 시대에는 선택의 기준이 매우 중요한 가치가 된다.`)}</p>
-  <p style="margin:0 0 6px"><b>${T('고른 길','고른 길')}</b> ${esc(L().choose.chosen)}</p>
+  <p style="margin:0 0 6px"><b>고른 길</b> ${esc(L().choose.chosen)}</p>
   <p style="margin:0 0 6px"><b>${esc(ch.q)}</b></p>
   <div class="opts">${ch.options.map((o,i) => `<button data-choose="${i}" class="${chose===null?'':(i===ch.answer?'right':(i===chose?'wrong':''))}">${esc(o)}</button>`).join('')}</div>
   ${chose === null ? '' : chose === ch.answer
-    ? `<div class="note" style="border-color:var(--ok)"><b>${T('잘 찾았어요.','맞다.')}</b> ${esc(ch.why)} ${T('버린 길을 골랐다면 누가 무엇을 잃었을까요? 나라면 어떤 기준으로 골랐을지도 생각해 보세요.','버린 길을 골랐다면 누가 무엇을 얻고 잃었겠는가? 나라면 어떤 기준으로 골랐을지도 생각해 보자.')}</div>`
-    : `<div class="note"><div class="row"><img class="mascot" src="char/think.webp" alt="생각하는 저울 캐릭터"><span>${T(`다시 찾아봐요. 이야기에서 ${C.short}${C.josa} 하지 않은 쪽은 무엇일까요?`,`다시 찾자. 이야기에서 ${C.short}${C.josa} 하지 않은 쪽은 무엇인가?`)}</span></div></div>`}
-  ${chose === ch.answer ? `<h2 style="margin-top:22px">${esc(C.short)}처럼 말해보기</h2><p class="lead">삼장법사의 첨삭 버전이에요. 앞에서 조립한 말과 견주어 보세요.</p>
-  <div class="fix">${L().cells.map((c,i) => `<div><b>${CELLS[i]}</b><span>${U(c)}</span></div>`).join('')}</div>
-  <div class="note"><b>밑줄은 삼장법사가 고친 곳이에요. 꼭 필요한 곳만 고쳤어요.</b><ul>${L().added.map(a => `<li><u>${esc(a.text)}</u> <span class="tag" style="background:var(--gold);color:#fff">${esc(a.scale)}</span> ${esc(a.why)}</li>`).join('')}</ul></div>
-  <div class="row" style="margin-top:12px;justify-content:flex-end">${S.kept ? `<span class="tag ok" style="align-self:center">${T('내 경험카드에 담았어요','경험카드에 담았다')} · ${esc(S.kept)}</span>` : `<button class="btn sub" id="keep">${T(`${C.short}의 말하기를 내 경험카드에 담기`,`${C.short}의 말하기를 경험카드에 담기`)}</button>`}<a class="btn" href="#speak" style="text-decoration:none;display:inline-flex;align-items:center">말하러 가기</a></div>` : ''}` : ''}`;
+    ? `<div class="note" style="border-color:var(--ok)"><b>${T('잘 찾았어요.','맞다.')}</b> ${esc(ch.why)} ${T('버린 길을 골랐다면 누가 무엇을 잃었을까요? 나라면 어떤 기준으로 골랐을지도 생각해 보세요.','버린 길을 골랐다면 누가 무엇을 얻고 잃었겠는가? 나라면 어떤 기준으로 골랐을지도 생각해 보자.')}</div>
+       <label class="small" style="display:block;margin-top:10px;font-weight:700">나라면 어떤 기준으로 고르겠어요?<input type="text" data-s="rule" value="${esc(S.rule)}" placeholder="나만의 기준을 한 줄로"></label>${next('speak','5단계 말하기로')}`
+    : `<div class="note"><div class="row"><img class="mascot" src="char/think.webp" alt="생각하는 저울 캐릭터"><span>${T(`다시 찾아봐요. 이야기에서 ${C.short}${C.josa} 하지 않은 쪽은 무엇일까요?`,`다시 찾자. 이야기에서 ${C.short}${C.josa} 하지 않은 쪽은 무엇인가?`)}</span></div></div>`}` : ''}`;
 };
 
 let rec = null, timer = null, t0 = 0, mediaRec = null, chunks = [], micOK = null;
 R.speak = () => {
-  const n = takes.length, timed = n >= 1;
-  return `${steps('speak')}
-  <h2>30초로 말해요</h2>
-  ${monk(T(`${C.short}의 말을 조립하고 저울에도 달아 보았지. 이번에는 자네 아이디어를 ${FM().ko} 네 칸으로 말해 볼 차례일세. 책 다섯째 쪽 ‘둘째’에 쓴 네 칸을 아래에 옮겨 적거나, 아직 안 썼다면 낱말만 적어 두시게. 처음에는 시간을 재지 않고, 두 번째부터 30초 안에 말해 보세.`,`${C.short}의 말을 조립하고 저울로 검증해 보았지. 이번에는 자네 아이디어를 ${FM().ko} 네 칸으로 말할 차례일세. 책 4쪽에 쓴 네 칸을 아래에 옮기거나 낱말만 적어 두시게. 면접관 앞이라고 여기고, 처음에는 시간 없이, 두 번째부터 30초 안에 말해 보세.`))}
-  <ol class="small" style="margin:0 0 12px;padding-left:20px"><li>네 칸에 낱말을 적는다</li><li>말하기를 누르고 네 칸을 차례로 말한다</li><li>녹음을 듣고, 한 번 더 말한다</li></ol>
-  <div class="prompts">${CELLS.map((c,i) => `<label><b>${c}</b><input type="text" data-p="${i}" placeholder="${CUE[i]}" value="${esc((S.prompts||[])[i]||'')}"></label>`).join('')}</div>
-  <p class="small">말할 때 이 낱말을 보면서 해요.</p>
-  <div class="clock"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="var(--prep)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="${timed?0:276.5}"/></svg><div class="t"><div><strong id="sec">${timed?30:0}</strong><br><span id="cap">${timed?'초 남음':'시간 재지 않아요'}</span></div></div></div>
-  <div class="cue" id="cue">${FM().said.map(c => `<div>${c}</div>`).join('')}</div>
-  <div class="row" style="justify-content:center"><button class="btn" id="go">${n ? (n+1)+'번째 말하기' : '첫 번째 말하기'}</button><button class="btn sub" id="stop" disabled>멈추기</button></div>
-  <p class="small" id="micmsg" style="text-align:center">${micOK===false ? '이 화면에서는 마이크를 쓸 수 없어요. 시간은 그대로 재고, 녹음은 휴대폰 녹음기로 한 뒤 아래에서 올려 들어 보세요.' : '말하기를 누르면 녹음도 함께 시작해요.'}</p>
-  <div class="row" style="justify-content:center"><label class="btn sub" style="display:inline-flex;align-items:center">녹음 파일 올리기<input type="file" accept="audio/*" capture="user" id="file" hidden></label></div>
-  <div class="takes">${takes.map((k,i) => `<div class="take"><b>${i+1}번째</b><span class="small">${k.sec ? k.sec+'초' : '시간 기록 없음'}</span>${k.url ? `<audio controls src="${k.url}"></audio>` : '<span class="small">녹음 없음</span>'}</div>`).join('')}</div>
-  ${n >= 2 ? `<div class="note">${T('두 번 말해 봤어요. 두 번째가 더 짧고 또렷했나요? 네 칸을 다 말했나요?','두 녹음을 견주자. 네 칸을 다 말했나? 한쪽 접시만 채우지 않았나?')}<div class="row" style="margin-top:10px"><a class="btn" href="#card" style="text-decoration:none;display:inline-flex;align-items:center">경험카드에 기록하기</a></div></div>` : ''}`;
+  const n = takes.length, timed = n >= 1, pk = S.pick || {};
+  return `${steps('speak')}<h2>내 아이디어 말하기</h2>
+  <p class="intro">${T(`이번에는 내 차례예요. ${C.short}${C.josa} 처음 아이디어를 말로 꺼냈듯, 나도 내 아이디어를 ${FM().ko} 네 칸으로 짜서 소리 내어 말해 봐요. 글은 인공지능이 대신 써 줄 수 있어도, 마주 앉아 하는 말은 내가 해야 해요.`,`이번에는 내 차례다. 내 아이디어를 ${FM().ko} 네 칸으로 짜서 소리 내어 말한다.`)}</p>
+  <div class="sec3"><h3>첫째, 아이디어를 골라요</h3>
+    <p class="small" style="margin:0 0 8px"><b>묻기 전에 목적부터.</b> ${FM().purpose} 인공지능은 묻는 만큼 답해요. 예시 ${FM().ex} 인공지능 서비스는 대부분 만 13세가 넘어야 혼자 쓸 수 있으니 어른과 함께 물어보세요.</p>
+    <div class="form"><label>나는 무엇을 하려고 묻나요?<input type="text" data-s="pick.purpose" value="${esc(pk.purpose)}"></label>
+    <label>고른 것<input type="text" data-s="pick.chosen" value="${esc(pk.chosen)}"></label>
+    <label>버린 것과 그 까닭<input type="text" data-s="pick.dropped" value="${esc(pk.dropped)}"></label></div></div>
+  <div class="sec3 t"><h3>둘째, ${FM().ko} 네 칸으로 써요</h3>
+    <p class="small" style="margin:0">책 말하기 쪽에 쓴 네 칸을 옮겨 적거나, 낱말만 적어 두어도 돼요. 말할 때 이 낱말을 보면서 해요.</p>
+    <div class="prompts">${CELLS.map((c,i) => `<label><b>${c}</b><input type="text" data-p="${i}" placeholder="${CUE[i]}" value="${esc((S.prompts||[])[i]||'')}"></label>`).join('')}</div>
+    <p class="small" style="margin:0"><b class="scale" style="font-size:12.5px">${esc(C.scales.form)} 저울</b> ${FM().chk}</p></div>
+  <div class="sec3"><h3>셋째, 소리 내어 말하고 들어 봐요</h3>
+    <p class="small" style="margin:0">처음에는 시간을 재지 않고, 두 번째부터 30초 안에 말해요.</p>
+    <div class="clock"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="arc" cx="50" cy="50" r="44" fill="none" stroke="var(--fc)" stroke-width="8" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="${timed?0:276.5}"/></svg><div class="t"><div><strong id="sec">${timed?30:0}</strong><br><span id="cap">${timed?'초 남음':'시간 재지 않아요'}</span></div></div></div>
+    <div class="cue" id="cue">${FM().said.map(c => `<div>${c}</div>`).join('')}</div>
+    <div class="row" style="justify-content:center"><button class="btn" id="go">${n ? (n+1)+'번째 말하기' : '첫 번째 말하기'}</button><button class="btn sub" id="stop" disabled>멈추기</button></div>
+    <p class="small" id="micmsg" style="text-align:center">${micOK===false ? '이 화면에서는 마이크를 쓸 수 없어요. 시간은 그대로 재고, 녹음은 휴대폰 녹음기로 한 뒤 아래에서 올려 들어 보세요.' : '말하기를 누르면 녹음도 함께 시작해요. 녹음은 서버로 보내지 않아요.'}</p>
+    <div class="row" style="justify-content:center"><label class="btn sub">녹음 파일 올리기<input type="file" accept="audio/*" capture="user" id="file" hidden></label></div>
+    <div class="takes">${takes.map((k,i) => `<div class="take"><b>${i+1}번째</b><span class="small">${k.sec ? k.sec+'초' : '시간 기록 없음'}</span>${k.url ? `<audio controls src="${k.url}"></audio>` : '<span class="small">녹음 없음</span>'}</div>`).join('')}</div>
+    <p class="small" style="margin:12px 0 4px">가족이나 친구 한 명에게도 말해 보고, 들은 사람에게 물어보세요.</p><div class="asks">${LISTEN.map(q => `<span>“${q}”</span>`).join('')}</div>
+    <label class="small" style="display:block;margin-top:12px;font-weight:700"><b style="color:var(--ink)">크리에이터처럼.</b> 이 말을 영상이나 글로 많은 사람에게 내놓는다면, 첫 문장을 어떻게 시작할까요?<input type="text" data-s="first" value="${esc(S.first)}"></label></div>
+  ${n >= 2 ? `<div class="note">${T('두 번 말해 봤어요. 두 번째가 더 짧고 또렷했나요? 네 칸을 다 말했나요?','두 녹음을 견주자. 네 칸을 다 말했나? 한쪽 접시만 채우지 않았나?')}</div>${next('keep','6단계 남기기로')}` : ''}`;
 };
 
 function checkCard(f) {
   const out = [];
-  if (/때문|왜냐하면/.test(f.claim)) out.push(T('내 아이디어 칸에 ‘때문’이 있어요. 까닭은 까닭 칸에 옮겨 봐요.','아이디어 칸에 까닭이 섞였다. 까닭 칸으로 옮기자.'));
+  if (/때문|왜냐하면/.test(f.c0) && C.form !== 'CRIB') out.push(T('첫 칸에 ‘때문’이 있어요. 까닭은 둘째 칸에 옮겨 봐요.','첫 칸에 까닭이 섞였다. 둘째 칸으로 옮기자.'));
   if ((f.chosen && !f.dropped) || (!f.chosen && f.dropped)) out.push(T('고른 것과 버린 것을 둘 다 적어 봐요. 버린 것에는 그 까닭도 적어요.','고른 것과 버린 것을 둘 다 적자. 버린 것에는 까닭도 적는다.'));
   if (f.chosen && f.dropped && !/때문|서|까닭|니까|므로/.test(f.dropped)) out.push(T('버린 까닭이 보이지 않아요. 왜 버렸나요?','버린 까닭이 없다. 왜 버렸나?'));
   if (f.did && !f.changed) out.push(T('해 보니 무엇이 달라졌는지도 적어 봐요.','해 본 뒤 무엇이 달라졌는지도 적자.'));
-  if (f.fact && !/\d/.test(f.fact) && !/[“‘"]/.test(f.fact)) out.push(T('찾은 사실에 숫자가 없어요. 세어 본 수를 적어 볼까요?','찾은 사실에 숫자나 기록이 없다. 확인할 수 있는가?'));
+  if (C.form === 'PREP' && f.c2 && !/\d/.test(f.c2) && !/[“‘"]/.test(f.c2)) out.push(T('증명 칸에 숫자가 없어요. 세어 본 수를 적어 볼까요?','증명 칸에 숫자나 기록이 없다. 확인할 수 있는가?'));
   return out;
 }
-const keptAll = () => ROSTER.founders.filter(f => f.id && ALL[f.id]).map(f => ({id: f.id, date: (f.id === CUR ? S : loadOf(f.id) || {}).kept})).filter(x => x.date);
-const keptHTML = () => { const K = keptAll(); return K.length ? `<h2 style="margin-top:20px">${T('창업자에게 배운 말하기','창업자에게 배운 말하기')}</h2><p class="small">삼장법사의 첨삭 버전이에요. <u>밑줄</u>은 삼장법사가 고친 곳이며, 창업자가 실제로 한 말이 아니에요.</p>` + K.map(k => { const D = ALL[k.id], F = FORMS[D.form]; return `<dl class="saved"><dt>${esc(k.date)} · ${F.ko}</dt><dd><b>${esc(D.name)}</b> · ${esc(D.title[S.mode].main)}</dd>${D[S.mode].cells.map((c,i) => `<dt>${F.cells[i]}</dt><dd>${U(c)}</dd>`).join('')}</dl>`; }).join('') : ''; };
-const DV = (k, alt='') => esc((S.draft || {})[k] ?? alt);
-R.card = () => `${steps('card')}
-  <h2>경험카드</h2>
-  ${monk(T('책 다섯째 쪽에 쓴 것을 여기 옮겨 두시게. 사실을 찾고 나서 아이디어가 바뀌어도 괜찮다네.','책에 쓴 것을 옮겨 두시게. 사실을 찾은 뒤 주장이 바뀌어도 된다네.'))}
-  <form class="form card" id="cardf">
-    <fieldset class="balance"><legend><span class="tag" style="background:var(--gold);color:#fff">고른 것과 버린 것</span> ${T('인공지능에게 받은 아이디어 세 가지 (어른과 함께)','인공지능에게 받은 제안 세 가지')}</legend>
-    <div class="pans"><label class="pan">고른 것<input type="text" name="chosen" value="${DV('chosen')}"></label><label class="pan">버린 것과 그 까닭<textarea name="dropped" rows="2">${DV('dropped')}</textarea></label></div></fieldset>
-    <label>내 아이디어<span>${CUE[0]}</span><input type="text" name="claim" required value="${DV('claim', (S.prompts||[])[0]||'')}"></label>
-    <label>까닭<span>왜냐하면 ~</span><input type="text" name="why" value="${DV('why', (S.prompts||[])[1]||'')}"></label>
-    <label>찾은 사실<span>세어 보거나, 물어보거나, 찾아본 것</span><input type="text" name="fact" value="${DV('fact', (S.prompts||[])[2]||'')}"></label>
+const keptAll = () => ROSTER.founders.filter(f => ALL[f.id]).map(f => ({id: f.id, date: (f.id === CUR ? S : loadOf(f.id) || {}).kept})).filter(x => x.date);
+const keptHTML = () => { const K = keptAll(); return K.length ? `<h2 style="margin-top:22px">창업자에게 배운 말하기</h2><p class="small">삼장법사가 다듬은 네 칸이에요. <u>밑줄</u>은 삼장법사가 고친 곳이며, 창업자가 실제로 한 말이 아니에요.</p>` + K.map(k => { const D = ALL[k.id], F = FORMS[D.form]; return `<dl class="saved"><dt>${esc(k.date)} · ${F.ko}</dt><dd><b>${esc(D.name)}</b> · ${esc(D.title[S.mode].main)}</dd>${D[S.mode].cells.map((c,i) => `<dt>${F.cells[i]}</dt><dd>${U(c)}</dd>`).join('')}</dl>`; }).join('') : ''; };
+const cardHTML = c => `<dl class="saved"><dt>${esc(c.date)}${c.form ? ' · ' + esc(c.form) : ''}</dt>${c.cells ? c.cells.map((x,i) => x ? `<dt>${esc((c.labels||[])[i]||'')}</dt><dd>${i===0?'<b>':''}${esc(x)}${i===0?'</b>':''}</dd>` : '').join('') : `<dd><b>${esc(c.claim)}</b></dd>${c.why?`<dt>까닭</dt><dd>${esc(c.why)}</dd>`:''}${c.fact?`<dt>찾은 사실</dt><dd>${esc(c.fact)}</dd>`:''}`}${c.chosen||c.dropped?`<dt>고른 것과 버린 것</dt><dd>${esc(c.chosen||'')} / ${esc(c.dropped||'')}</dd>`:''}${c.did?`<dt>해 본 일</dt><dd>${esc(c.did)}</dd>`:''}${c.react?`<dt>들은 사람의 반응</dt><dd>${esc(c.react)}</dd>`:''}${c.changed?`<dt>달라진 점</dt><dd>${esc(c.changed)}</dd>`:''}${c.next?`<dt>다음에 고칠 점</dt><dd>${esc(c.next)}</dd>`:''}</dl>`;
+R.keep = () => { const pk = S.pick || {}, pr = S.prompts || [], dr = S.draft || {}; const DV = (k, alt='') => esc(dr[k] ?? alt);
+  return `${steps('keep')}<h2>경험카드 남기기</h2>
+  <p class="intro">${T('말해 본 것을 그냥 흘려보내면 금방 잊어요. 무엇을 해 보았고 해 보니 무엇이 달라졌는지까지 적으면, 내 말은 내 경험이 돼요. 책 남기기 쪽에 쓴 것을 옮겨 적어도 좋아요.','말해 본 것을 기록한다. 해 본 일과 달라진 점까지 적으면 말이 경험이 된다.')}</p>
+  <form class="form kcard" id="cardf"><h3>나의 경험카드 · ${esc(C.short)}처럼 말하기</h3>
+    <label>고른 것<input type="text" name="chosen" value="${DV('chosen', pk.chosen)}"></label>
+    <label>버린 것과 그 까닭<input type="text" name="dropped" value="${DV('dropped', pk.dropped)}"></label>
+    <p class="small" style="margin:4px 0 0;font-weight:900;color:var(--fc)">내 아이디어 (${FM().ko})</p>
+    ${CELLS.map((c,i) => `<label>${c}<input type="text" name="c${i}" ${i===0?'required':''} placeholder="${CUE[i]}" value="${DV('c'+i, pr[i])}"></label>`).join('')}
     <label>해 본 일<span>${T('내 아이디어로 작게 해 본 것','내 아이디어로 실행한 것')}</span><input type="text" name="did" value="${DV('did')}"></label>
-    <label>${T('해 보니 달라진 점','해 본 뒤 달라진 점')}<span>${T('무엇이 어떻게 달라졌는지, 셀 수 있으면 숫자로','무엇이 어떻게 달라졌는지, 가능하면 숫자로')}</span><input type="text" name="changed" value="${DV('changed')}"></label>
-    <label>다음에 고칠 점<textarea name="next">${DV('next')}</textarea></label>
+    <label>들은 사람의 반응<input type="text" name="react" value="${DV('react')}"></label>
+    <label>해 보니 달라진 점<span>무엇이 어떻게 달라졌는지, 셀 수 있으면 숫자로</span><input type="text" name="changed" value="${DV('changed')}"></label>
     <div id="cardmsg"></div>
     <div class="row"><button class="btn" type="submit">${T('카드 저장하고 도장 받기','카드 저장')}</button></div>
   </form>
   ${keptHTML()}
-  ${S.cards.length ? '<h2 style="margin-top:20px">저장한 경험카드</h2>' + S.cards.slice().reverse().map(c => `<dl class="saved"><dt>${esc(c.date)}</dt><dd><b>${esc(c.claim)}</b></dd>${c.why?`<dt>까닭</dt><dd>${esc(c.why)}</dd>`:''}${c.fact?`<dt>찾은 사실</dt><dd>${esc(c.fact)}</dd>`:''}${c.chosen||c.dropped?`<dt>고른 것과 버린 것</dt><dd>${esc(c.chosen||'')} / ${esc(c.dropped||'')}</dd>`:''}${c.did?`<dt>해 본 일</dt><dd>${esc(c.did)}</dd>`:''}${c.changed||c.before||c.after?`<dt>달라진 점</dt><dd>${esc(c.changed||((c.before||'')+' → '+(c.after||'')))}</dd>`:''}${c.next?`<dt>다음에 고칠 점</dt><dd>${esc(c.next)}</dd>`:''}</dl>`).join('') : ''}`;
+  ${S.cards.length ? '<h2 style="margin-top:22px">저장한 경험카드</h2>' + S.cards.slice().reverse().map(cardHTML).join('') : ''}`; };
 
 const stampOf = id => id === CUR ? (S.stamps || {})[id] : ((loadOf(id) || {}).stamps || {})[id];
-R.stamps = () => `<h2>${T('내 도장','내 기록')}</h2><p class="lead">창업자 ${ROSTER.founders.length}명 · 방을 마치면 ${T('도장이 찍혀요','기록이 남는다')}</p>
-  ${ROSTER.parts.map(p => `<h3 class="sub">${esc(p.name)}</h3><div class="stamps">${ROSTER.founders.filter(f => f.part === p.name).map(f => { const d = f.id && stampOf(f.id); const ko = f.id && ALL[f.id] ? FORMS[ALL[f.id].form].ko : ''; return `<div class="stamp ${d?'got':''}">${d ? T(`${ko}<br>${esc(ALL[f.id].short)}<br>`,`${esc(ALL[f.id].short)}<br>완료<br>`)+esc(d) : esc(f.name) + (f.id && ALL[f.id] ? '' : '<br>(준비 중)')}</div>`; }).join('')}</div>`).join('')}
-  <p class="small">시범판에는 열린 방만 들어갈 수 있어요.</p>`;
+R.stamps = () => `<h1>${T('내 도장','내 기록')}</h1><p class="lead">방의 여섯 단계를 마치고 경험카드를 저장하면 ${T('도장이 찍혀요','기록이 남는다')}.</p>
+  ${ROSTER.parts.map(p => `<section class="part f${p.key[0]}"><div class="ph"><h2>${esc(p.name)}</h2><span>${esc(p.ko)} · ${esc(p.scale)} 저울</span></div><div class="stamps" style="margin-top:12px">${ROSTER.founders.filter(f => f.part === p.name && ALL[f.id]).map(f => { const d = stampOf(f.id); return `<div class="stamp ${d?'got':''}">${d ? `${esc(p.ko)}<br>${esc(ALL[f.id].short)}<br>${esc(d)}` : esc(f.name)}</div>`; }).join('')}</div></section>`).join('')}
+  ${keptHTML()}`;
+
+R.reading = (id) => {
+  if (id === 'together') return `<p class="kick">읽을거리</p><h1>책과 앱 함께 쓰는 법</h1>
+    <div class="read"><p>책은 <b>읽고 손으로 쓰는 곳</b>이고, 앱은 <b>맞춰 보고 소리 내어 말하는 곳</b>이에요. 둘은 똑같은 여섯 단계로 짜여 있어서, 책의 쪽 맨 위에 있는 단계 표시와 앱의 단계 띠가 서로 짝이에요. 책 없이 앱만 써도 끝까지 할 수 있어요.</p>
+    <div class="tblw"><table><tr><th>단계</th><th>책에서</th><th>앱에서</th></tr>
+    <tr><td><b>1 읽기</b></td><td>‘읽기 전에’에 내 생각을 한두 줄 적고, 이야기 세 쪽을 읽어요.</td><td>같은 질문에 답을 고르고 이야기를 다시 읽어요. 출처 링크도 열어 볼 수 있어요.</td></tr>
+    <tr><td><b>2 찾기</b></td><td>삼장법사의 질문 네 개에 답을 적어 네 칸을 찾아요.</td><td>블록 여덟 개 가운데 네 개를 골라 네 칸을 조립해요. 함정 블록이 섞여 있어서 내 답을 확인할 수 있어요.</td></tr>
+    <tr><td><b>3 견주기</b></td><td>삼장법사가 다듬은 네 칸과 견주고, 읽기 전 내 생각을 네 칸으로 다시 써요.</td><td>같은 네 칸을 보고, 읽기 전 내 생각을 네 칸으로 다시 적어요. 마음에 들면 경험카드에 담아요.</td></tr>
+    <tr><td><b>4 달기</b></td><td>네 문장의 번호를 저울 접시에 적고, 고른 것과 버린 것을 써요.</td><td>문장을 접시에 올리면 저울이 기울어요. 두 접시가 다 차면 고른 것과 버린 것을 찾아요.</td></tr>
+    <tr><td><b>5 말하기</b></td><td>아이디어를 고르고 네 칸으로 써요.</td><td>쓴 네 칸을 보며 30초 시계에 맞춰 말하고, 녹음을 들어 봐요.</td></tr>
+    <tr><td><b>6 남기기</b></td><td>종이 경험카드에 적어요.</td><td>경험카드를 저장하고 도장을 받아요.</td></tr></table></div>
+    <h3>이렇게 해 보세요</h3>
+    <ul><li><b>책이 먼저, 앱이 다음.</b> 책에서 한 단계를 하고 나서 앱의 같은 단계를 열어 맞춰 보세요. 앱 화면 오른쪽 위에 그 단계가 책 몇 쪽인지 적혀 있어요.</li>
+    <li><b>하루에 한두 단계.</b> 창업자 한 명을 일주일에 걸쳐 천천히 해도 좋아요. 앱은 어디까지 했는지 기억해요.</li>
+    <li><b>QR로 바로 오기.</b> 책 남기기 쪽의 QR을 찍으면 이 앱의 창업자 지도가 열려요.</li>
+    <li><b>앱에만 있는 방.</b> 책에 없는 창업자의 방도 있어요. 책을 다 한 뒤에 더 연습할 때 써요. 방은 앞으로도 더해져요.</li>
+    <li><b>기록은 이 기기에만.</b> 적은 글과 도장은 이 기기의 브라우저에만 남고, 녹음은 화면을 닫으면 사라져요.</li></ul>
+    <h3>함께 읽는 어른께</h3>${READING.together}
+    <h3>세 가지 삼지작법과 세 개의 저울</h3>
+    <div class="tblw"><table><tr><th>삼지작법</th><th>저울</th><th>두 접시</th><th>무엇을 묻나요</th></tr>
+    <tr><td><b class="cP">프렙 PREP</b> · 1부</td><td>사실과 생각 저울</td><td>사실 · 생각</td><td>증명이 누가 확인해도 같은 사실인가요, 내 생각인가요?</td></tr>
+    <tr><td><b class="cA">아하 AWHA</b> · 2부</td><td>이해와 행동 저울</td><td>이해 · 행동</td><td>듣는 사람이 알아듣기만 하나요, 움직이게 되나요?</td></tr>
+    <tr><td><b class="cC">크립 CRIB</b> · 3부</td><td>손실과 이익 저울</td><td>손실 · 이익</td><td>듣는 사람이 잃는 것과 얻는 것을 나누어 말했나요?</td></tr></table></div></div>
+    <div class="prevnext"><a class="btn sub" href="#lib">읽을거리 목록</a><a class="btn" href="#home">창업자 지도로</a></div>`;
+  const i = READING.sections.findIndex(s => s.id === id);
+  if (i < 0) return `<p class="kick">BALANCE 3</p><h1>읽을거리</h1><p class="lead">책의 서문과 삼장법사 이야기를 그대로 옮겼어요. 왜 말하기인지, 왜 삼지작법과 저울인지, 왜 창업자인지 궁금할 때 읽어 보세요.</p>
+    ${readList()}<h2 style="margin-top:24px">책과 앱</h2><div class="rlist"><a href="#lib/together"><span class="n">★</span><span><b>책과 앱 함께 쓰는 법</b><span>여섯 단계를 책과 앱에서 어떻게 나눠 하는지</span></span><span class="small">처음이라면 여기부터</span></a></div>`;
+  const s = READING.sections[i], pv = READING.sections[i-1], nx = READING.sections[i+1];
+  return `<p class="kick">읽을거리 ${i+1} / ${READING.sections.length} · ${esc(s.who)}</p><h1>${esc(s.title)}</h1><p class="lead">${esc(s.sub)}</p>
+    <div class="read">${s.html.replace(/<table>/g,'<div class="tblw"><table>').replace(/<\/table>/g,'</table></div>')}</div>
+    <div class="prevnext">${pv ? `<a class="btn sub" href="#lib/${pv.id}">← ${esc(pv.title)}</a>` : '<a class="btn sub" href="#lib">목록</a>'}${nx ? `<a class="btn" href="#lib/${nx.id}">${esc(nx.title)} →</a>` : '<a class="btn" href="#lib/together">책과 앱 함께 쓰는 법 →</a>'}</div>`;
+};
 
 let lockQ = null;
 R.guide = () => {
   if (!adultOpen) {
     lockQ = lockQ || [6 + Math.floor(Math.random()*4), 7 + Math.floor(Math.random()*3)];
-    return `<h2>길잡이 화면</h2><p class="lead">부모님, 선생님, 멘토처럼 곁에서 이끄는 분을 위한 화면이에요.</p><form class="card form" id="lock"><label>${lockQ[0]} × ${lockQ[1]} = ?<input type="text" inputmode="numeric" name="a" autocomplete="off"></label><div class="row"><button class="btn">열기</button></div><p class="small" id="lockmsg"></p></form>`;
+    return `<h1>길잡이 화면</h1><p class="lead">부모님, 선생님, 멘토처럼 곁에서 이끄는 분을 위한 화면이에요.</p><form class="card form" id="lock"><label>${lockQ[0]} × ${lockQ[1]} = ?<input type="text" inputmode="numeric" name="a" autocomplete="off"></label><div class="row"><button class="btn">열기</button></div><p class="small" id="lockmsg"></p></form>
+    <p class="small" style="margin-top:14px">책의 서문은 <a href="#lib">읽을거리</a>에서 잠금 없이 읽을 수 있어요.</p>`;
   }
-  const q = C.adult;
-  return `<h2>길잡이 화면 · ${esc(C.name)}</h2>
-  <div class="card"><b>${T('아이의 진행','학생의 진행')}</b><p style="margin:4px 0">${['build','scale','speak','card'].map((k,i) => `${i+1} ${['조립','저울','말하기','경험카드'][i]} ${S.done[k]?'✓':'·'}`).join(' &nbsp; ')}</p>
+  const q = C.adult, sp = S.pre || {}, b = BK();
+  return `<h1>길잡이 화면</h1><p class="lead">${esc(C.name)}의 방 · ${b.page ? `책 ${b.page}~${b.page+7}쪽` : '앱에만 있는 방'}</p>
+  <div class="card"><b>${T('아이의 진행','학생의 진행')}</b><p style="margin:4px 0">${STEPS.map(([k,n],i) => `${i+1} ${n} ${S.done[k]?'✓':'·'}`).join(' &nbsp; ')}</p>
+  ${b.pre && sp.pick !== undefined ? `<p class="small" style="margin:0">읽기 전 생각: ${esc(b.pre.options[sp.pick])}${sp.why ? ' · 왜냐하면 ' + esc(sp.why) : ''}</p>` : ''}
+  ${(S.again||[]).some(Boolean) ? `<p class="small" style="margin:0">다시 말한 네 칸: ${(S.again||[]).map(esc).join(' / ')}</p>` : ''}
   <p class="small" style="margin:0">이번에 녹음한 것: ${takes.length}개${takes.length ? '' : ' (화면을 닫으면 녹음은 사라져요)'}</p>
   <div class="takes">${takes.map((k,i) => k.url ? `<div class="take"><b>${i+1}번째</b><audio controls src="${k.url}"></audio></div>` : '').join('')}</div></div>
-  <div class="card" style="margin-top:12px"><b>이 방의 저울</b><p class="small" style="margin:4px 0">${esc(C.scales.form)} 저울(${esc(C.pans.join(' · '))}). 점수를 매기지 않고 두 접시를 다 채웠는지만 봐 주세요. 저울을 마치면 ${esc(C.short)}${C.josa} 고른 것과 버린 것, 그리고 아이 자신의 선택 기준을 물어봐 주세요.</p></div>
+  <div class="card" style="margin-top:12px"><b>이 방의 저울</b><p class="small" style="margin:4px 0">${esc(C.scales.form)} 저울(${esc(C.pans.join(' · '))}). 점수를 매기지 않고 어느 접시가 비었는지만 봐 주세요. 저울을 마치면 ${esc(C.short)}${C.josa} 고른 것과 버린 것, 그리고 아이 자신의 선택 기준을 물어봐 주세요.</p></div>
   <div class="card" style="margin-top:12px"><b>물어볼 질문</b>
   <p class="small" style="margin:8px 0 2px">초급 · 3~4학년 권장</p><ol>${q.elem34.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
   <p class="small" style="margin:8px 0 2px">초급 · 5~6학년 권장</p><ol>${q.elem56.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
   <p class="small" style="margin:8px 0 2px">중급</p><ol>${q.ms.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div>
-  <div class="card" style="margin-top:12px"><b>${T('아이의 경험카드','학생의 경험카드')}</b>${keptAll().length ? `<p style="margin:6px 0">담아 둔 창업자의 말하기: ${keptAll().map(k => esc(ALL[k.id].short)).join(', ')}</p>` : ''}${S.cards.length ? S.cards.map(c => `<p style="margin:6px 0">${esc(c.date)} · ${esc(c.claim)}${c.chosen?` · 고른 것: ${esc(c.chosen)} / 버린 것: ${esc(c.dropped||'?')}`:''}${c.changed?` · 달라진 점: ${esc(c.changed)}`:''}</p>`).join('') : '<p class="small">아직 없어요.</p>'}</div>
-  <div class="card" style="margin-top:12px"><b>이 책의 약속</b><ul><li>밑줄은 삼장법사가 교육용으로 고친 곳이며, 창업자의 말이 아니에요.</li><li>이 책은 인물을 평가하지 않아요. 창업 당시의 아이디어와 그것을 말로 옮긴 한 장면만 다뤄요.</li><li>목소리는 서버에 보내지 않아요.</li></ul>
-  <p class="small">출처: ${C.sources.map(u => `<a href="${esc(u)}">${esc(u.replace(/^https:\/\/(www\.)?/,'').split('/')[0])}</a>`).join(' · ')}</p></div>
-  <div class="row" style="margin-top:12px"><button class="btn sub" id="wipe">이 기기의 기록 지우기</button><span class="small" id="wipemsg"></span></div>`;
+  <div class="card" style="margin-top:12px"><b>${T('아이의 경험카드','학생의 경험카드')}</b>${S.cards.length ? S.cards.map(cardHTML).join('') : '<p class="small">아직 없어요.</p>'}</div>
+  <div class="card" style="margin-top:12px"><b>이 책의 약속</b><ul><li>밑줄은 삼장법사가 교육용으로 고친 곳이며, 창업자의 말이 아니에요.</li><li>이 책은 인물을 평가하지 않아요. 창업 당시의 아이디어와 그것을 말로 옮긴 장면만 다뤄요.</li><li>목소리는 서버에 보내지 않아요.</li></ul>
+  <p class="small">출처: ${C.sources.map(u => `<a href="${esc(u)}">${esc(u.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a>`).join(' · ')}</p></div>
+  <div class="row" style="margin-top:12px"><a class="btn sub" href="#lib/together">책과 앱 함께 쓰는 법</a><button class="btn sub" id="wipe">이 방의 기록 지우기</button><span class="small" id="wipemsg"></span></div>`;
 };
-
+const ALIAS = {build:'find', scale:'weigh', card:'keep', adult:'guide'};
+const ROOMK = ['room','read','find','compare','weigh','speak','keep'];
 function show(toTop) {
-  let k = (location.hash || '#home').slice(1), y = window.scrollY;
-  if (k === 'adult') k = 'guide';
-  const grp = k === 'home' ? 'home' : k === 'stamps' ? 'navst' : k === 'guide' ? 'nav-guide' : 'nav-room';
-  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.id === (grp === 'home' ? 'nav-home' : grp)));
-  view.innerHTML = (R[k] || R.home)();
-  document.getElementById('nav-room').textContent = ['home','stamps'].includes(k) || !R[k] ? '창업자 지도' : `${C.short}의 방`;
+  let [k, arg] = (location.hash || '#home').slice(1).split('/'), y = window.scrollY;
+  k = ALIAS[k] || k;
+  let html;
+  if (k === 'lib') { html = R.reading(arg); k = 'reading'; }
+  else html = (R[k] || (k = 'home', R.home))();
+  const inRoom = ROOMK.includes(k);
+  document.body.dataset.form = inRoom ? C.form : '';
+  const grp = k === 'reading' ? 'nav-read' : k === 'stamps' ? 'navst' : k === 'guide' ? 'nav-guide' : 'nav-home';
+  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.id === grp));
+  document.getElementById('nav-home').textContent = inRoom ? '← 창업자 지도' : '창업자 지도';
+  view.innerHTML = html;
   const st = document.getElementById('navst'); if (st) st.textContent = T('내 도장','내 기록');
   if (k !== 'speak') stopAll();
   window.scrollTo(0, toTop ? 0 : y);
 }
 function stopAll() { clearInterval(timer); timer = null; if (mediaRec && mediaRec.state === 'recording') mediaRec.stop(); }
+const setS = (path, v) => { const [a, b] = path.split('.'); if (b === undefined) S[a] = v; else { if (a === 'again') { S.again = S.again || []; S.again[+b] = v; } else { S[a] = S[a] || {}; S[a][b] = v; } } save(); };
 
 view.addEventListener('click', async e => {
   const rt = e.target.closest('a[data-room]');
   if (rt) { if (rt.dataset.room !== CUR) openRoom(rt.dataset.room); return; }
+  const dn = e.target.closest('a[data-done]');
+  if (dn) { const cur = (location.hash || '').slice(1).split('/')[0]; S.done[ALIAS[cur] || cur] = true; save(); return; }
   const t = e.target.closest('button,[data-out]');
   if (!t) return;
   if (t.dataset.mode) { S.mode = t.dataset.mode; build = null; sift = null; chose = null; storyOpen = false; save(); show(); return; }
+  if (t.dataset.pre !== undefined) { S.pre = S.pre || {}; S.pre.pick = +t.dataset.pre; save(); show(); return; }
   if (t.dataset.in !== undefined && build) { const i = +t.dataset.in, j = build.slots.indexOf(null); if (j >= 0) { build.slots[j] = i; build.checked = false; } show(); return; }
   if (t.dataset.out !== undefined && build) { build.slots[+t.dataset.out] = null; build.checked = false; show(); return; }
-  if (t.id === 'check') { build.checked = true; const ok = build.slots.every((p,i) => p !== null && build.pool[p].ok && build.pool[p].cell === i); if (ok) { S.done.build = true; save(); } show(); return; }
-  if (t.id === 'reset') { build = null; show(); return; }
   if (t.id === 'story') { storyOpen = !storyOpen; show(); return; }
+  if (t.id === 'check') { build.checked = true; if (build.slots.every((p,i) => p !== null && build.pool[p].ok && build.pool[p].cell === i)) { S.done.find = true; save(); } show(); return; }
+  if (t.id === 'reset') { build = null; show(); return; }
   if (t.id === 'hint') { build.hint = Math.min(3, build.hint + 1); show(); return; }
   if (t.dataset.sift) { const [i,v] = t.dataset.sift.split(':'); sift.pick[+i] = v === '1'; sift.checked = false; show(); return; }
   if (t.id === 'siftcheck') { sift.checked = true; show(); return; }
-  if (t.dataset.choose !== undefined) { chose = +t.dataset.choose; if (chose === C.choose[S.mode].answer) { S.done.scale = true; save(); } show(); return; }
+  if (t.dataset.choose !== undefined) { chose = +t.dataset.choose; if (chose === C.choose[S.mode].answer) { S.done.weigh = true; save(); } show(); return; }
   if (t.id === 'go') return startTake();
   if (t.id === 'stop') return endTake();
-  if (t.id === 'keep') { const d = new Date(); S.kept = `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`; save(); show(false); return; }
-  if (t.id === 'wipe') { S = {mode:S.mode, done:{}, cards:[], stamps:{}}; save(); document.getElementById('wipemsg').textContent = '지웠어요.'; return; }
+  if (t.id === 'keep') { S.kept = today(); save(); show(false); return; }
+  if (t.id === 'wipe') { S = blank(S.mode); save(); document.getElementById('wipemsg').textContent = '지웠어요.'; return; }
 });
 view.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset.out !== undefined) { e.preventDefault(); e.target.click(); } });
-view.addEventListener('input', e => { if (e.target.dataset.p !== undefined) { S.prompts = S.prompts || []; S.prompts[+e.target.dataset.p] = e.target.value; save(); } });
+view.addEventListener('input', e => {
+  const d = e.target.dataset;
+  if (d.p !== undefined) { S.prompts = S.prompts || []; S.prompts[+d.p] = e.target.value; save(); }
+  else if (d.s) setS(d.s, e.target.value);
+  else if (e.target.form && e.target.form.id === 'cardf') { S.draft = Object.fromEntries(new FormData(e.target.form)); save(); }
+});
 view.addEventListener('change', e => {
   if (e.target.id === 'file' && e.target.files[0]) { const url = URL.createObjectURL(e.target.files[0]), last = takes[takes.length-1]; if (last && !last.url) last.url = url; else takes.push({url, sec:0}); if (takes.length >= 2) { S.done.speak = true; save(); } show(); }
 });
@@ -402,8 +497,8 @@ view.addEventListener('submit', e => {
     const f = Object.fromEntries(new FormData(e.target));
     const msgs = checkCard(f), box = document.getElementById('cardmsg');
     if (msgs.length && !e.target.dataset.warned) { e.target.dataset.warned = '1'; box.innerHTML = `<div class="note"><div class="row"><img class="mascot" src="char/compare.webp" alt="두 가지를 견주는 저울 캐릭터"><div><b>저울에 달아 보니</b><ul>${msgs.map(m => `<li>${esc(m)}</li>`).join('')}</ul><span class="small">고치거나, 그대로 한 번 더 누르면 남겨요.</span></div></div></div>`; return; }
-    const d = new Date(), date = `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
-    S.cards.push(Object.assign(f, {date})); delete S.draft; S.stamps[C.id] = date; S.done.card = true; save(); location.hash = '#stamps';
+    S.cards.push({date: today(), form: FM().ko, labels: CELLS, cells: [f.c0, f.c1, f.c2, f.c3], chosen: f.chosen, dropped: f.dropped, did: f.did, react: f.react, changed: f.changed});
+    delete S.draft; S.stamps[C.id] = today(); S.done.keep = true; save(); location.hash = '#stamps';
   }
 });
 
@@ -436,7 +531,7 @@ function endTake() {
   if (micOK === false && cur) { document.getElementById('go').disabled = false; document.getElementById('stop').disabled = true; takes.push(cur); cur = null; if (takes.length >= 2) { S.done.speak = true; save(); } show(); return; }
 }
 
-document.getElementById('nav-room').textContent = `${C.short}의 방`;
+
 addEventListener('hashchange', () => show(true));
 try { const q = new URLSearchParams(location.search); if (q.get('lv') === 'm') S.mode = 'ms'; if (q.get('f') && ALL[q.get('f')] && !location.hash) location.replace('#room'); } catch (e) {}
 show(true);

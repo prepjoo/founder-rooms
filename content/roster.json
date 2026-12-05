@@ -1,79 +1,115 @@
 {
- "source": "초급 개정본 9명 (2026-12-04, 공모전 응모용)",
+ "source": "초급 확장본 7명 (2026-12-05) + 앱에만 있는 방 3",
+ "bookPages": 76,
  "parts": [
   {
-   "name": "1부 프렙",
-   "form": "프렙 PREP",
+   "name": "1부 믿게 하는 말",
+   "key": "PREP",
+   "ko": "프렙",
    "use": "내 생각이 옳다고 말할 때",
-   "scales": "사실/생각"
+   "scale": "사실과 생각",
+   "ask": "“왜 그렇게 생각해?”",
+   "page": 13
   },
   {
-   "name": "2부 아하",
-   "form": "아하 AWHA",
+   "name": "2부 움직이게 하는 말",
+   "key": "AHWA",
+   "ko": "아하",
    "use": "상대에게 할 일을 권할 때",
-   "scales": "이해/행동"
+   "scale": "이해와 행동",
+   "ask": "“그래서 나는 뭘 하면 돼?”",
+   "page": 39
   },
   {
-   "name": "3부 크립",
-   "form": "크립 CRIB",
+   "name": "3부 귀 기울이게 하는 말",
+   "key": "CRIB",
+   "ko": "크립",
    "use": "문제를 찾아서 알릴 때",
-   "scales": "손실/이익"
+   "scale": "손실과 이익",
+   "ask": "“그게 왜 문제야?”",
+   "page": 57
   }
  ],
  "founders": [
   {
-   "part": "1부 프렙",
+   "part": "1부 믿게 하는 말",
    "name": "데미스 허사비스",
    "co": "DeepMind",
-   "id": "hassabis"
+   "id": "hassabis",
+   "book": true,
+   "page": 15
   },
   {
-   "part": "1부 프렙",
+   "part": "1부 믿게 하는 말",
    "name": "제임스 다이슨",
    "co": "Dyson 다이슨",
-   "id": "dyson"
+   "id": "dyson",
+   "book": true,
+   "page": 23
   },
   {
-   "part": "1부 프렙",
+   "part": "1부 믿게 하는 말",
+   "name": "최종건",
+   "co": "SK 선경직물",
+   "id": "choi",
+   "book": true,
+   "page": 31
+  },
+  {
+   "part": "1부 믿게 하는 말",
    "name": "살 칸",
    "co": "Khan Academy 칸 아카데미",
-   "id": "khan"
+   "id": "khan",
+   "book": false,
+   "page": null
   },
   {
-   "part": "2부 아하",
+   "part": "2부 움직이게 하는 말",
    "name": "정주영",
    "co": "현대 울산조선소(현 HD현대중공업)",
-   "id": "chung"
+   "id": "chung",
+   "book": true,
+   "page": 41
   },
   {
-   "part": "2부 아하",
+   "part": "2부 움직이게 하는 말",
    "name": "보얀 슬랫",
    "co": "The Ocean Cleanup 오션 클린업",
-   "id": "slat"
+   "id": "slat",
+   "book": true,
+   "page": 49
   },
   {
-   "part": "2부 아하",
+   "part": "2부 움직이게 하는 말",
    "name": "멜라니 퍼킨스",
    "co": "Canva 캔바",
-   "id": "perkins"
+   "id": "perkins",
+   "book": false,
+   "page": null
   },
   {
-   "part": "3부 크립",
+   "part": "3부 귀 기울이게 하는 말",
    "name": "이병철",
    "co": "제일제당(현 CJ제일제당)",
-   "id": "leebc"
+   "id": "leebc",
+   "book": true,
+   "page": 59
   },
   {
-   "part": "3부 크립",
-   "name": "구인회",
-   "co": "락희화학 (현 LG화학)",
-   "id": "koo"
-  },
-  {
-   "part": "3부 크립",
+   "part": "3부 귀 기울이게 하는 말",
    "name": "안도 모모후쿠",
    "co": "닛신식품",
-   "id": "ando"
+   "id": "ando",
+   "book": true,
+   "page": 67
+  },
+  {
+   "part": "3부 귀 기울이게 하는 말",
+   "name": "구인회",
+   "co": "락희화학 (현 LG화학)",
+   "id": "koo",
+   "book": false,
+   "page": null
   }
  ]
 }

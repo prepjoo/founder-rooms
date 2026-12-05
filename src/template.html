@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>창업자처럼 말하기 · BALANCE 3</title>
-<meta name="description" content="『삼장법사의 삼지작법으로 창업자처럼 말하기』와 짝인 앱. 창업자의 방에서 읽기·찾기·견주기·달기·말하기·남기기 여섯 단계를 걸어요.">
+<meta name="description" content="『삼지작법으로 창업자처럼 말하기』와 짝인 앱. 창업자의 방에서 읽기·찾기·견주기·달기·말하기·남기기 여섯 단계를 걸어요.">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -197,9 +197,9 @@ img,svg,audio,video{max-width:100%}
 </head>
 <body>
 <div class="wrap">
-<header><div><a href="#home" class="brand" aria-label="BALANCE 3 홈"><img src="logo.png" alt="" width="26" height="26">BALANCE&nbsp;3</a><p class="tagline">AI시대 말하기의 기술</p></div><div class="hright"><div class="lv" role="group" aria-label="단계 고르기"><button type="button" data-lv="elem">초급</button><button type="button" data-lv="ms">중급</button><button type="button" data-lv="adv">고급</button></div><nav class="nav" aria-label="메뉴"><a href="#home" id="nav-home">창업자 목록</a><a href="#lib" id="nav-read">읽을거리</a><a href="#stamps" id="navst">내 도장</a><a href="#guide" id="nav-guide">길잡이</a></nav></div></header>
+<header><div><a href="#home" class="brand" aria-label="BALANCE 3 홈"><img src="logo.png" alt="" width="26" height="26">BALANCE&nbsp;3</a><p class="tagline">삼장법사의 AI시대 말하기 기술</p></div><div class="hright"><div class="lv" role="group" aria-label="단계 고르기"><button type="button" data-lv="elem">초급</button><button type="button" data-lv="ms">중급</button><button type="button" data-lv="adv">고급</button></div><nav class="nav" aria-label="메뉴"><a href="#home" id="nav-home">창업자 목록</a><a href="#lib" id="nav-read">읽을거리</a><a href="#stamps" id="navst">내 기록</a><a href="#guide" id="nav-guide">길잡이</a></nav></div></header>
 <main id="view" aria-live="polite"></main>
-<p class="small" style="margin-top:32px">『삼장법사의 삼지작법으로 창업자처럼 말하기』(초급)와 짝인 앱이에요. 기록은 이 기기의 브라우저에만 남고, 녹음은 화면을 닫으면 사라져요.</p>
+<p class="small" style="margin-top:32px">『삼지작법으로 창업자처럼 말하기』(초급)와 짝인 앱이에요. 기록은 이 기기의 브라우저에만 남고, 녹음은 화면을 닫으면 사라져요.</p>
 </div>
 <script>
 {
@@ -270,9 +270,9 @@ R.home = () => {
   const nb = ROSTER.founders.filter(f => f.book).length, na = ROSTER.founders.length - nb;
   const LVN = {elem:'초급', ms:'중급', adv:'고급'}[LV];
   const note = LV === 'ms' ? '중급 원고는 허사비스·정주영·이병철의 방에 준비되어 있어요. 다른 방은 초급 내용으로 열려요.' : LV === 'adv' ? '고급(대학생·취업 준비생, 면접과 꼬리 질문)은 준비 중이에요. 지금은 중급 원고로 열려요.' : '';
-  return `<section class="cover" aria-label="책 표지"><div><p class="bal">BALANCE 3</p><p class="kick2">AI시대 말하기의 기술</p>
+  return `<section class="cover" aria-label="책 표지"><div><p class="bal">BALANCE 3</p><p class="kick2">삼장법사의 AI시대 말하기 기술</p>
   <span class="lvpill">${LVN}</span>
-  <h1>삼장법사의 삼지작법으로<br>창업자처럼 말하기</h1><div class="rule"></div>
+  <h1>삼지작법으로<br>창업자처럼 말하기</h1><div class="rule"></div>
   <p class="promise2">인공지능이 답을 대신 써 주는 시대,<br>내 생각을 내 말로 설명하는 아이로.</p>
   <p class="blurb">생각과 글이 사라지는 AI 시대, 이제는 <b>문제를 정의</b>하고 <b>말로 증명</b>하는 힘이 필요해요. 세상을 바꾼 창업자의 <b>생각과 선택</b>을 <b>삼지작법</b> 네 칸으로 읽고, 내 아이디어를 30초로 말해 봐요.</p>
   <div class="forms">${['PREP','AHWA','CRIB'].map(k => `<span class="pill f${k[0]}">${FORMS[k].ko}<small>${FORMS[k].en}</small></span>`).join('')}<em>세 가지 삼지작법 · 세 개의 저울</em></div>
@@ -444,9 +444,13 @@ R.keep = () => { const pk = S.pick || {}, pr = S.prompts || [], dr = S.draft || 
   ${keptHTML()}
   ${S.cards.length ? '<h2 style="margin-top:22px">저장한 경험카드</h2>' + S.cards.slice().reverse().map(cardHTML).join('') : ''}`; };
 
+const allCardsHTML = () => { const A = ROSTER.founders.filter(f => ALL[f.id]).map(f => ({f, cards: ((f.id === CUR ? S : loadOf(f.id)) || {}).cards || []})).filter(x => x.cards.length);
+  return `<h2 style="margin-top:22px">내가 만든 경험카드</h2>` + (A.length ? A.map(x => `<p class="small" style="margin:12px 0 4px;font-weight:900">${esc(x.f.name)}의 방 · ${x.cards.length}장</p>` + x.cards.slice().reverse().map(cardHTML).join('')).join('') : '<p class="small">아직 없어요. 방의 6단계 남기기에서 경험카드를 저장하면 여기에 모여요.</p>'); };
 const stampOf = id => id === CUR ? (S.stamps || {})[id] : ((loadOf(id) || {}).stamps || {})[id];
-R.stamps = () => `<h1>${T('내 도장','내 기록')}</h1><p class="lead">방의 여섯 단계를 마치고 경험카드를 저장하면 ${T('도장이 찍혀요','기록이 남는다')}.</p>
+R.stamps = () => `<h1>내 기록</h1><p class="lead">방의 여섯 단계를 마치고 경험카드를 저장하면 도장이 찍혀요. 내가 만든 경험카드는 이 쪽 아래에 모두 모여요. 초급·중급·고급을 바꿔도 기록은 그대로 남아요.</p>
+  <h2>내 도장</h2>
   ${ROSTER.parts.map(p => `<section class="part f${p.key[0]}"><div class="ph"><h2>${esc(p.name)}</h2><span>${esc(p.ko)} · ${esc(p.scale)} 저울</span></div><div class="stamps" style="margin-top:12px">${ROSTER.founders.filter(f => f.part === p.name && ALL[f.id]).map(f => { const d = stampOf(f.id); return `<div class="stamp ${d?'got':''}">${d ? `${esc(p.ko)}<br>${esc(ALL[f.id].short)}<br>${esc(d)}` : esc(f.name)}</div>`; }).join('')}</div></section>`).join('')}
+  ${allCardsHTML()}
   ${keptHTML()}`;
 
 R.reading = (id) => {
@@ -521,7 +525,7 @@ function show(toTop) {
   document.getElementById('nav-home').textContent = inRoom ? '← 창업자 목록' : '창업자 목록';
   view.className = 'v-' + k; document.body.dataset.view = k;
   view.innerHTML = html;
-  const st = document.getElementById('navst'); if (st) st.textContent = T('내 도장','내 기록');
+  
   if (k !== 'speak') stopAll();
   window.scrollTo(0, toTop ? 0 : y);
 }
